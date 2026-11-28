@@ -15,7 +15,7 @@ Sommaire : Temps 1 · Temps 2 · Fin de bloc · Course A ou B à J-7 · Bilan de
    - temps en bande Facile (Z1 + Z2 de `get_activity_hr_in_timezones`) pour les séances de course et de vélo, plafond lu dans l'onglet Repères ; si c'est trop coûteux, omets-le.
    Séance clé déjà commentée (avant la « Dernière séance analysée » du Plan) : une ligne de rappel, sans nouvelle question.
 4. **Plage personnelle** : `get_sleep_summary_range` sur les 30 dernières nuits (un seul appel ; `get_hrv_trend` sur 30 jours si la VFC y manque). Pour la VFC, la FC de repos et la durée de sommeil : ligne de base = moyenne sur 28–30 j, SWC = 0,5 × écart-type, plage = ligne de base ± SWC. Compare la moyenne des 7 derniers jours. Mets à jour l'onglet Repères (référentiel 08, règles 1, 4 et 9). Moins de 28 nuits ou pas de mesures : dis-le ; les questions de ressenti portent la récupération.
-5. Calcule les **indicateurs**, commentés mais jamais décisifs seuls : hausse du volume de course face à la **semaine réellement précédente**, reprise comprise (repères 10 / 15 / 20 % selon le niveau), cumul sur 2 semaines (garde-fou de 30 %, référence du tableau du temps 2), hausse de la charge RPE totale, part de la sortie longue, répartition en bande Facile (≈ 80/20, jusqu'à 70/30 sous 5 h/semaine). Compare avec le suivi hebdomadaire de l'onglet Plan.
+5. Calcule les **indicateurs**, commentés mais jamais décisifs seuls : hausse du volume de course face à la **semaine réellement précédente**, reprise comprise (repères 10 / 15 / 20 % selon le niveau), cumul sur 2 semaines (garde-fou de 30 %, référence du tableau du temps 2), hausse de la charge RPE totale, part de la sortie longue (repère selon le volume, 05, règle 4 ; au-dessus, propose d'allonger les autres sorties, jamais de couper la sortie longue), répartition en bande Facile (≈ 80/20, jusqu'à 70/30 sous 5 h/semaine). Compare avec le suivi hebdomadaire de l'onglet Plan.
 6. Message format B : tableau prévu / fait, points saillants (séances clés, indicateurs, récupération, imprévus ouverts, notes de l'athlète), puis les questions. **Aucune adaptation à ce stade.** Écart entre prévu et fait sans explication dans les données (séance absente du calendrier, activité manquante) : « cause inconnue », et demande à l'athlète.
 
 **Questions** (format ❓, toutes les échelles 5 = au mieux ; réponse possible en une ligne, dans l'ordre des numéros, puis texte libre facultatif) :
@@ -35,7 +35,7 @@ Seulement sur signal (durée de sommeil hors plage, ou forme ≤ 2) : sommeil re
 2. Dis clairement si une adaptation est nécessaire ou non, et pourquoi.
 3. **Séance à la carte** : si l'athlète y a droit (référentiel 01, règle 8 : intermédiaire ou confirmé, ≈ 3 h 30/semaine et au moins 4 séances, après 4 semaines avec une séance dure bien tolérée), **recommande une option d'après les réponses du temps 1**. Dérive en cours : Aucune ou Légère seulement. Intermédiaire dont la sortie longue contient de l'allure spécifique : Aucune ou Légère. Jamais d'endurance de vitesse en à la carte. L'athlète choisit avant le GO ; seule l'option retenue est créée. S'il n'y a pas droit : « pas encore disponible », sans recommander d'option.
    **Ouverture de l'à la carte** (premier bilan où l'athlète y a droit), et chaque fois que Moyenne ou Soutenue est retenue : c'est un jour dur. Relis la semaine-type (onglet Plan) : un renfo jambes la veille de ce jour se déplace au lendemain d'un jour dur ou au même jour après lui (07, règle 6), ou l'option se limite à Aucune ou Légère. Semaine-type changée : écris-la au carnet et annonce-le.
-4. Construis la semaine à partir du bloc détaillé (onglet Plan) et des contraintes annoncées, puis vérifie chaque garde-fou **sur la semaine construite, jour par jour**. Le message liste chaque contrôle avec ce qui a été comparé (ex. « Renfo jambes mar → mer EF ✅ », « SL 1 h 20 ≤ 1,10 × 1 h 15 (sortie du 09/11) = 1 h 22 ✅ », « cumul 2 sem. : 38 km → 46 km = +21 % ✅ »). Un garde-fou que tu n'as pas comparé ne s'affiche pas comme respecté.
+4. Construis la semaine à partir du bloc détaillé (onglet Plan) — pendant une reprise après course, à partir de la ligne « Calcul de la reprise » recopiée telle quelle — et des contraintes annoncées, puis vérifie chaque garde-fou **sur la semaine construite, jour par jour**. Le message liste chaque contrôle avec ce qui a été comparé (ex. « Renfo jambes mar → mer EF ✅ », « SL 1 h 20 ≤ 1,10 × 1 h 15 (sortie du 09/11) = 1 h 22 ✅ », « cumul 2 sem. : 38 km → 46 km = +21 % ✅ »). Un garde-fou que tu n'as pas comparé ne s'affiche pas comme respecté.
 
    | Garde-fou | Référentiel |
    |---|---|
@@ -44,9 +44,9 @@ Seulement sur signal (durée de sommeil hors plage, ou forme ≤ 2) : sommeil re
    | Pas de renfo lourd des jambes ni de pliométrie dans les 24 h avant une séance dure (principale, à la carte Moyenne ou Soutenue, course, test) | 07, règle 6 |
    | Chaque sortie de course ≤ 1,10 × la plus longue des 30 derniers jours, séance entière (jamais face à la sortie de la semaine d'avant) | 03, règle 1 |
    | Débutant : course-marche, 1,10 × sur la séance entière marche comprise, pas de plafond sous 30 min de séance, temps couru + 10–15 %/semaine | 03, règle 10 |
-   | Cumul de hausse ≤ 30 % sur 2 semaines : semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée, d'affûtage ou de récupération **prévue au plan** (y compris la récupération après une course B ou C) ne sert jamais de référence : on la remplace par la dernière semaine pleine d'avant elle (Q100, Q102 ; habitude de coach, non prouvée). Une semaine réduite par un imprévu, ou la reprise après une course A, relève de la règle 8 | 03, règles 2 et 8 |
-   | Premier bloc après la reprise d'une course : 70–80 % du volume habituel d'avant la course | 03, règle 8 |
-   | Une seule hausse forte par semaine | 03, règle 6 |
+   | Cumul de hausse ≤ 30 % sur 2 semaines : semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée, d'affûtage ou de récupération **prévue au plan** (y compris la récupération après une course B ou C) ne sert jamais de référence : on la remplace par la dernière semaine pleine d'avant elle (Q100, Q102 ; habitude de coach, non prouvée). La semaine de course A compte comme une semaine d'affûtage. Une semaine réduite par un imprévu, ou la reprise après une course A, relève de la règle 8 | 03, règles 2 et 8 |
+   | Reprise après course : volume, sortie longue et EF du tableau ; semaine du retour de l'intensité : une seule séance dure (option Moyenne), volume ≤ +10 %, sortie longue en petite hausse ; bloc 1 à 75 % du volume de référence | 06, règle 1 ; 03, règle 8 |
+   | Une seule hausse forte par semaine (reprise après course : montées hors règle avant le retour de l'intensité) | 03, règle 6 |
    | Plafond de durée de la sortie longue | 05, règle 3 |
    | Rappel glucides dans la description au-delà de 75 min | 09, règles 1 et 10 |
 
@@ -79,7 +79,11 @@ Au bilan ou au check qui tombe à J-7, remets un **plan de course** (référenti
 Après une course objectif :
 1. Lis l'activité (`get_activity`, découpage) et le profil de course.
 2. Questions ❓ : ressenti, ce qui a marché, ce qui n'a pas marché, douleur.
-3. **Reprise** : tableau du référentiel 06 (règle 1) selon la distance et le dénivelé ; haut des fourchettes pour un débutant ou sur critère observé. Fixe la date de retour de l'intensité. Séances de reprise créées après GO. Ensuite, le **premier bloc repart à 70–80 % du volume habituel d'avant la course** (03, règle 8), puis garde-fou des 30 % sur 2 semaines, contrôlé depuis la dernière semaine de reprise.
+3. **Reprise après course** (06, règle 1) : tout se calcule, rien ne se choisit, sauf les footings.
+   - **Course A** : catégorie (distance ; trail en km-effort), volume et sortie longue de référence (fenêtre de 06.1), puis chaque semaine de reprise jusqu'au bloc 1 : volume, sortie longue, EF, jour du retour de l'intensité et sa séance (option Moyenne). Haut des fourchettes pour un débutant ou sur critère observé. Chaque chiffre montré avec son calcul en une ligne et écrit au carnet (Plan, ligne « Calcul de la reprise »).
+   - **Footings de la première semaine** (marathon, ultra) : propose-les en ❓, sans douleur seulement.
+   - **Course B** : délais −30 %, puis semaine(s) de récupération à −30 % du volume prévu ; effort perçu ≥ 9/10 sur une longue B : délais d'intensité de la A. **Course C** : aucune reprise.
+   - Séances de reprise créées après GO. Le bloc 1 part de 75 % du volume de référence et de la dernière sortie longue de la reprise.
 4. Le résultat devient la meilleure donnée de recalage (02, règle 10), appliquée au retour de l'intensité, pas avant.
 5. Carnet : résultat dans Objectifs, bloc terminé vers Archives, « Dernière séance analysée » = date de la course (le check suivant ne la réanalyse pas).
 6. Relance le démarrage **à l'étape 2** (objectifs) : demarrage.md.
@@ -161,7 +165,7 @@ Chiffres inventés pour montrer la forme ; les vrais viennent du carnet (onglet 
 > | 0–10 km | 4'42 | 4'45 |
 > | 10–21 km | 4'45 | 4'45 |
 >
-> **Verdict :** course maîtrisée, départ bien tenu. Reprise : EF dès jeudi, intensité à partir du 2/12 ; premier bloc à 70–80 % de ton volume d'avant course.
+> **Verdict :** course maîtrisée, départ bien tenu. Reprise : EF dès mercredi ; semaine du 23/11 : 24 km (60 % de tes 40 km d'avant course) ; semaine du 30/11 : 26 km, retour de l'intensité mercredi 2/12 (3 × 4' au Seuil) ; bloc 1 le 7/12 à 30 km (75 %).
 >
 > ❓ **Q1 – Ressenti** : comment l'as-tu vécue ?
 > ❓ **Q2 – Ce qui a marché, ce qui a coincé** ?

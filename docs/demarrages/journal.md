@@ -38,7 +38,8 @@ Les trois erreurs de fond (D1, D2, D3) ont été repérées par l'athlète, pas 
 - **D6 Valeurs périmées au carnet** (C4) : ancien calcul de sortie longue (3 h 53) resté dans l'onglet Objectifs alors que le Plan dit 3 h 45 ; texte d'attente « Verdict du calendrier entier : … ».
 - **D7 Format** (C3) : une phrase de travail interne, en anglais, affichée à l'athlète ; message des allures corrigées sans verdict.
 - **D8 Mineurs** (C5) : VMA notée sans le test qui l'a donnée (02, règle 4) ; consentements notés « oui » pour des données qui ne concernent pas l'athlète, au lieu de « sans objet ».
-- **D9 Référentiel ambigu** : 02, règle 9 (quand baisser les repères de 5–10 %) ; 01, règle 8 (les 4 semaines avec une séance dure avant d'ouvrir l'à la carte comptent-elles depuis une reprise ?).
+- **D9 Référentiel ambigu** : 02, règle 9 (quand baisser les repères de 5–10 %) ; 01, règle 8 (les 4 semaines avec une séance dure avant d'ouvrir l'à la carte comptent-elles depuis une reprise ?). **Réglé** (Q160 du 28/11/2026) : 02.9 par Q126 (v0.4.1) ; 01.8 par Q134, les « 2 premières semaines du retour de l'intensité » étant la semaine du retour et la suivante (06, règle 1).
+- **D3 et D4, suite** (28/11/2026) : la sortie longue, les EF et le volume de la reprise après course sont désormais chiffrés semaine par semaine (06, règle 1, Q155–Q170) ; la semaine du retour de l'intensité n'admet plus d'autre hausse forte.
 
 ## Athlète 2 : démarrage en cours (skill v0.4, compte Free)
 

@@ -92,6 +92,39 @@ Suites de la relecture du 17/11/2026 (points ouverts 1–15 de [relecture-2026-1
 | cadrage | Validé le 17/11/2026 ; calendrier : rédaction des skills, puis répétition à blanc, puis démarrages réels, à partir de la fin de la rédaction |
 | `recherches/` | Chaque note commence par « Instantané de recherche ; les fichiers 01–09 du référentiel font foi » |
 
+Suites données le 28/11/2026 (ticket « Sortie longue et répartition du volume : quelles règles chiffrées ? », décisions Q147–Q154, sources de [recherches/sortie-longue-et-volume.md](recherches/sortie-longue-et-volume.md)) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 03.1 | Plafond, pas rythme ; zone +1 à +10 % (HRR 1,19, IC 0,90–1,57) et avertissement des auteurs sur les pas successifs ajoutés | B — règle |
+| 03.6 | Hausse forte de sortie longue : > 10 % ou > 15 min | D — valeur de départ |
+| 05.1 | Pic visé d'abord ; hausses égales en minutes par semaine de charge (arrondi 5 min) ; « départ × 1,10ⁿ » proscrit ; pic inatteignable = signal du Verdict | B (plafond) — règle ; D — valeur de départ |
+| 05.3 | Course < 5 h : pic ≤ 75 % de la durée estimée (Knopp 2024 : pic marathon 30–32 km) | D — valeur de départ |
+| 05.4 | Repères par volume : ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties | D — indicateur |
+| 05.11 | Sorties par semaine : repère 4, 3 acceptées, plus accepté en EF dans les garde-fous | D — valeur de départ |
+| 05.11 | < 30 km/semaine avant un marathon : signal du Verdict (Rasmussen 2013) | C — indicateur |
+| 05.12 | Départ = médiane des plus longues sorties hebdomadaires des 4 dernières semaines courues, courses exclues ; plafond sur la plus longue séance des 30 j, courses comprises | B (plafond) — règle ; D (départ) — valeur de départ |
+
+Sources ajoutées : Knopp et al. 2024 (92 plans marathon), Knechtle et al. 2011 (24 h), Tan et al. 2017 (161 km), Abrahamson et al. 2025 (Garmin-RUNSAFE), Yamaguchi et al. 2023, Rasmussen et al. 2013.
+
+Suites données le 28/11/2026 (ticket « Reprise après une course : quelle règle chiffrée ? », décisions Q155–Q170, sources de [recherches/reprise-apres-course.md](recherches/reprise-apres-course.md)) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 06.1 | Délais en semaines de reprise (R1 = semaine qui suit la semaine de course) ; intensité = 1re principale de la semaine indiquée, jamais avant le bas de l'ancienne fourchette | C — garde-fou de prudence, non prouvé |
+| 06.1 | Tableau de volume en % du volume de référence (médiane des 4 semaines courues avant les 3 dernières), bloc 1 à 75 % ; semaine de course = affûtage pour les contrôles | D — valeur de départ |
+| 06.1 | Sortie longue = référence × % de la semaine, petite hausse les semaines chargées ; EF = reste du volume à parts égales ; une seule séance dure (option Moyenne) la semaine du retour | D — valeur de départ |
+| 06.1 | Footings en option la 1re semaine : marathon 3 × 30 min à J+2, J+4, J+6 (Martínez-Navarro) ; pas de course quotidienne (Sherman) | B — règle |
+| 06.1 | Ultra : footings de 20 min en R1, sortie longue ≤ 60 min jusqu'à R3 (Koop, source secondaire) ; « 7–10 j sans course » retiré (point « Ultra trop prudent » de l'audit) | D — valeur de départ |
+| 06.1 | Trail classé en km-effort (km + D+ / 100, convention de l'ITRA) ; course B : délais −30 %, 1–2 semaines de récupération à −30 %, effort ≥ 9/10 sur une longue B = délais d'intensité de la A | D — valeur de départ |
+| 03.2 | Semaine de course A remplacée par la dernière semaine pleine dans le garde-fou des 30 % | D — garde-fou de prudence, non prouvé |
+| 03.6 | Reprise après course : montées hors règle avant le retour de l'intensité, intensité seule hausse forte la semaine du retour | D — valeur de départ |
+| 03.8 | Premier bloc à 75 % du volume de référence (milieu de 70–80 %) | D — garde-fou de prudence, non prouvé |
+| 01.8 | « 2 premières semaines du retour de l'intensité » = semaine du retour et la suivante (défaut D9 réglé) | D — habitude de coach |
+| 05.12 | Après une reprise après course, départ = dernière sortie longue de la reprise | D — valeur de départ |
+
+Sources ajoutées : Houmard et al. 1990 (volume réduit, intensité gardée) ; pratiques de Pfitzinger, Higdon et Koop (**sources secondaires**).
+
 Exclu par l'utilisateur : tout conseil de transition vers des chaussures minimalistes. Hors périmètre (une ligne dans le fichier concerné) : altitude (04), surface de course et réglage du vélo (06), bicarbonate et vitamine D (09).
 
 L'audit ci-dessous est conservé tel quel, comme instantané du 16/11/2026. Ses identifiants suivent l'ancienne numérotation : « 03.9 » y désigne le D+ en trail (aujourd'hui dans le tableau des décisions du fichier 03) et « 05.10 » le week-end choc (aujourd'hui dans « Ce qui ne fait pas consensus » du fichier 05) ; les règles 03.9 et 05.10 actuelles sont celles du tableau ci-dessus.

@@ -21,6 +21,10 @@ _À éviter_ : but, cible
 Description du parcours d'un objectif A ou B, recueillie au démarrage et stockée dans le carnet : distance, D+ et D−, D+/km, catégorie (plat, vallonné, accidenté, montagne) et montées et descentes principales. Elle oriente le travail spécifique et le plan de course.
 _À éviter_ : parcours, tracé, profil altimétrique (seulement une partie)
 
+**Km-effort** :
+Distance d'un trail corrigée du dénivelé : km + D+ / 100. Elle classe un trail parmi les distances de route pour la reprise après course.
+_À éviter_ : distance équivalente, km plat
+
 **Verdict** :
 Avis franc du coach sur la faisabilité d'un objectif : Facile, Réaliste, Ambitieux ou Difficile en l'état. L'athlète décide toujours.
 _À éviter_ : évaluation, faisabilité
@@ -70,6 +74,14 @@ _À éviter_ : entraînement important, séance qualité
 **Séance dure** :
 Séance qui consomme le budget hebdomadaire d'intensité (course et vélo confondus) : fractionné (dont les répétitions en côte de plus de 15 s), tempo, seuil, test, course, et sortie longue contenant de l'allure spécifique. Toute séance dure est une séance clé ; l'inverse est faux (une sortie longue en endurance est clé sans être dure).
 _À éviter_ : séance intense, séance de qualité
+
+**Pic de sortie longue** :
+Sortie longue la plus longue que le plan vise pour un objectif, fixée d'après l'objectif et le niveau. Le plan y monte par des hausses régulières depuis le départ, chacune sous le plafond de 1,10 × ; s'il est impossible à atteindre sous ce plafond, c'est un signal du verdict.
+_À éviter_ : sortie longue max, plafond (le plafond de 1,10 × est une limite de sécurité, pas un but)
+
+**Hausse forte** :
+Hausse de charge qui compte dans la limite d'une par semaine : séance dure ajoutée, volume de course en hausse de plus de 10 %, sortie longue en hausse de plus de 10 % ou de plus de 15 min. Les autres hausses sont des petites hausses et peuvent tomber la même semaine qu'elle.
+_À éviter_ : grosse hausse, saut
 
 **Allure nommée** :
 Allure de référence en course, désignée par son nom plutôt que par une valeur, recalée à chaque fin de bloc ou après une course. Les allures nommées forment une table de correspondance avec les autres méthodes ; seul un sous-ensemble sert dans les séances : EF, Seuil, Seuil haut, VMA et allure objectif.
@@ -137,6 +149,10 @@ _À éviter_ : incident, aléa
 **Bilan de course** :
 Retour après une course objectif : ressenti, ce qui a marché, reprise, puis relance du démarrage à l'étape des objectifs.
 _À éviter_ : bilan de fin d'objectif, débrief
+
+**Reprise après course** :
+Période qui va du lendemain d'une course objectif A au premier jour du bloc 1. Elle se découpe en semaines de reprise (R1, R2…), suit un tableau fixe de volume et contient le retour de l'intensité. « Reprise » seul désigne le retour après un arrêt (maladie, blessure, interruption).
+_À éviter_ : récupération (c'est l'état de l'athlète, pas une période du plan), reverse taper
 
 ### Méthode
 

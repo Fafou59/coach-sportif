@@ -1,14 +1,21 @@
 # 05 — Sortie longue (course et vélo)
 
-Ce fichier fixe comment le coach prescrit la sortie longue en course (route et trail) et à vélo : durée maximale, part du volume hebdomadaire, progression, dénivelé et pratique de l'alimentation à l'effort. Toute sortie longue est une Séance clé ; elle devient Séance dure si elle contient de l'allure spécifique (fichier 01). Les preuves directes sur la sortie longue sont rares : la plupart des valeurs sont des conventions de pratique, encadrées par les garde-fous du fichier 03.
+Ce fichier fixe comment le coach prescrit la sortie longue en course (route et trail) et à vélo : durée maximale, part du volume hebdomadaire, progression, point de départ, nombre de sorties par semaine, dénivelé et pratique de l'alimentation à l'effort. Toute sortie longue est une Séance clé ; elle devient Séance dure si elle contient de l'allure spécifique (fichier 01). Les preuves directes sur la sortie longue sont rares : la plupart des valeurs sont des conventions de pratique, encadrées par les garde-fous du fichier 03.
 
 ## Règles
 
-**1. Progression : le plafond 1,10 × s'applique toujours**
-- **Règle** : la sortie longue de course progresse dans la limite du fichier 03 règle 1 (≤ 1,10 × la plus longue sortie des 30 derniers jours), qui **prime** en cas de conflit, et ne progresse pas la même semaine qu'une autre hausse forte (fichier 03 règle 6).
-- **Valeur par défaut** : progression dans la limite de 1,10 × ; les repères « +10 % » ou « +10–15 min par Bloc de charge » n'en sont qu'une traduction et ne s'appliquent que s'ils restent sous 1,10 × (pour une sortie courte, +15 min peut dépasser 1,10 ×). Maintien ou −20 à −30 % en semaine allégée.
-- **Indice** : B (plafond 1,10 ×) — règle ; D (+10–15 min par Bloc) — valeur de départ.
-- **Niveau de preuve** : Moyen pour le plafond 1,10 × (cohorte Frandsen 2025, voir fichier 03) ; Faible pour les repères en minutes (convention ; abaissé le 17/11/2026, le fichier disait Moyen pour l'ensemble).
+**1. Progression : pic visé d'abord, hausses régulières, 1,10 × en plafond** (révisée le 28/11/2026, décisions Q147–Q149)
+- **Règle** :
+  - Le coach fixe d'abord le **Pic de sortie longue** d'après l'objectif et le niveau (règle 3), puis répartit les hausses **régulièrement** entre le départ (règle 12) et ce pic.
+  - 1,10 × la plus longue séance des 30 derniers jours (fichier 03 règle 1) est un **plafond**, contrôlé à chaque hausse, jamais le rythme par défaut : le calcul « départ × 1,10 à chaque hausse » est proscrit. Le plafond **prime** en cas de conflit.
+  - Un pic visé impossible à atteindre sous 1,10 × dans les semaines disponibles est un signal du Verdict.
+- **Valeur par défaut** :
+  - Hausses **égales en minutes**, à chaque semaine de charge, arrondies à 5 min ; le pourcentage de hausse baisse donc au fil du plan.
+  - Le pic est atteint à la date que fixe la périodisation (marathon : 2–3 sorties au pic, la dernière à J-21, règle 3).
+  - Semaine allégée : sortie longue maintenue ou −20 à −30 %, sans hausse.
+  - Une hausse de sortie longue de **≤ 10 % et ≤ 15 min** est une petite hausse, compatible avec une hausse forte la même semaine ; au-delà, c'est une **hausse forte** (fichier 03 règle 6).
+- **Indice** : B (plafond 1,10 ×) — règle ; D (pic visé, hausses égales en minutes, seuil de la hausse forte) — valeur de départ.
+- **Niveau de preuve** : Moyen pour le plafond 1,10 × (cohorte Frandsen 2025, voir fichier 03). Faible pour le rythme : aucune étude ne compare deux rythmes de progression de la sortie longue ; Frandsen et ses auteurs préviennent qu'une hausse de 1 à 10 % n'est « pas forcément sûre » et que des pas de +10 % successifs peuvent devenir excessifs (`recherches/sortie-longue-et-volume.md`).
 - **Sources** : Frandsen et al., 2025, *Br J Sports Med* 59:1203–1210, doi:10.1136/bjsports-2024-109380.
 
 **2. Raisonner en durée plutôt qu'en distance**
@@ -33,19 +40,26 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 
   - Nombre de sorties au plafond avant un marathon : 2–3, la dernière 3 semaines avant la course.
   - Marathonien visant plus de 4 h 30 (révisé le 17/11/2026) : sortie longue jusqu'à 3 h 30 en course-marche, toujours dans la limite de 1,10 × (fichier 03 règle 1).
-- **Indice** : D — valeur de départ.
-- **Niveau de preuve** : Faible. Conventions de plans publiés (**sources secondaires**, dont Daniels). Doherty et al. (2020, méta-régression) montrent que la longueur de la plus longue sortie est associée au chrono marathon, sans établir de dose optimale ni de plafond.
+  - **Course de moins de 5 h** (décision Q150 du 28/11/2026) : le pic ne dépasse pas non plus **75 % de la durée de course estimée** (le plus petit des deux plafonds s'applique). Au-delà de 5 h de course, le tableau s'applique seul.
+- **Indice** : D — valeur de départ (tableau et garde-fou des 75 %).
+- **Niveau de preuve** : Faible. Conventions de plans publiés (**sources secondaires**, dont Daniels). Doherty et al. (2020, méta-régression) montrent que la longueur de la plus longue sortie est associée au chrono marathon, sans établir de dose optimale ni de plafond. Knopp et al. (2024) : 92 plans marathon publiés convergent vers un pic de 30–32 km quel que soit le volume, soit ≈ 75 % de la distance, origine du repère des 75 % ; aucune étude ne fixe le pic en part de la durée de course. Ultra : la plus longue sortie va avec une meilleure performance (Knechtle 2011 sur 24 h ; Tan 2017 sur 161 km, non significatif), ce qui ne pousse pas à plafonner plus bas.
 - **Sources** :
   - Doherty et al., 2020, *J Sci Med Sport* 23:182–188, doi:10.1016/j.jsams.2019.09.013
+  - Knopp et al., 2024, *Sports Med Open*, doi:10.1186/s40798-024-00717-5
+  - Knechtle et al., 2011, *J Strength Cond Res*, doi:10.1519/JSC.0b013e3181f6b0c7
+  - Tan, Tan & Bosch, 2017, *Int J Exerc Sci*, PMC5609674
   - Daniels, *Daniels' Running Formula*, Human Kinetics (livre, **source secondaire**)
 
 **4. Part du volume hebdomadaire**
-- **Règle** (révisée le 17/11/2026) : la part de la sortie longue dans le volume hebdomadaire est un **indicateur** suivi au bilan, pas une règle. Les limites effectives sont la règle 1,10 × et le plafond de durée.
-- **Valeur par défaut** (repères) :
-  - 10 km et semi : ≈ 30 % du volume hebdomadaire de course.
-  - Marathon et trail : ≈ 35 % ; 40–45 % courant chez l'amateur à faible volume (≤ 3 sorties/semaine).
+- **Règle** (révisée le 17/11/2026, puis le 28/11/2026, décision Q151) : la part de la sortie longue dans le volume hebdomadaire est un **indicateur** suivi au bilan, pas une règle. Les limites effectives sont la règle 1,10 × et le plafond de durée.
+- **Valeur par défaut** (repères **par volume** hebdomadaire de course, tous objectifs) :
+  - moins de 45 km/semaine : ≈ 45–50 % ;
+  - autour de 60 km/semaine : ≈ 40 % ;
+  - plus de 100 km/semaine : ≈ 25 %.
+  - Au-dessus du repère, le réflexe est d'**allonger peu à peu les autres sorties** (dans les garde-fous du fichier 03), pas de couper la sortie longue.
 - **Indice** : D — indicateur.
-- **Niveau de preuve** : Faible. Le « 25–30 % » circule depuis Daniels (**source secondaire**, non vérifiée dans le texte). Aucune étude ne relie ce ratio aux blessures.
+- **Niveau de preuve** : Faible. Aucune étude ne relie ce ratio aux blessures ni à la performance ; Frandsen (2025) ne trouve aucun lien entre blessures et mesures hebdomadaires. Repères calculés à partir des 92 plans marathon de Knopp et al. (2024) : ≈ 46–51 % à faible volume (4,1 sorties/semaine), ≈ 40 % au volume moyen, ≈ 25 % au gros volume. Le « 25–30 % » attribué à Daniels (**source secondaire**) ne vaut que pour les gros volumes.
+- **Sources** : Knopp et al., 2024, *Sports Med Open*, doi:10.1186/s40798-024-00717-5.
 
 **5. Contenu : EF par défaut, allure spécifique dosée**
 - **Règle** : la sortie longue se court en EF. L'allure spécifique (Marathon, Semi) y est ajoutée en phase spécifique uniquement ; elle fait alors de la sortie une Séance dure (fichier 01).
@@ -107,22 +121,51 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
   - Hyldahl, Chen & Nosaka, 2017, *Exerc Sport Sci Rev* 45:24–33, doi:10.1249/JES.0000000000000095
   - Bontemps et al., 2025, *Eur J Sport Sci* 25, doi:10.1002/ejsc.12240
 
+**11. Nombre de sorties par semaine** (décisions Q152 et Q154 du 28/11/2026)
+- **Règle** : le nombre de sorties de course est un **repère**, jamais imposé ; les Contraintes de l'athlète passent avant.
+- **Valeur par défaut** :
+  - Marathon ou trail : le coach propose **4 sorties** si les contraintes le permettent ; 3 sont acceptées.
+  - Moins de 3 sorties, ou moins de 30 km/semaine avant un marathon : signal du Verdict, pas un blocage.
+  - L'athlète qui veut courir **plus** que le repère le peut : sorties en plus en EF, budget de séances dures inchangé (fichier 01), volume ajouté soumis aux garde-fous du fichier 03 (règles 1 et 2). Ni signal ni blocage.
+- **Indice** : D (4 sorties, 3 acceptées) — valeur de départ ; C (30 km/semaine avant un marathon, Rasmussen) — indicateur.
+- **Niveau de preuve** : Faible. Les revues sur fréquence et blessures sont contradictoires (Nielsen 2012, Hulme 2017, Fredette 2022). Garmin-RUNSAFE (Abrahamson 2025) : moins de blessés à 1 000 km quand la fréquence monte jusqu'à 6 sorties (chiffres bruts, non ajustés). À volume égal, la fréquence ne prédit pas le chrono marathon (Yamaguchi 2023). 4,1 sorties/semaine dans les plans à faible volume (Knopp 2024). Moins de 30 km/semaine avant un marathon : risque relatif de blessure 2,02 (Rasmussen 2013, cohorte rétrospective).
+- **Sources** :
+  - Abrahamson et al., 2025, *Scand J Med Sci Sports*, doi:10.1111/sms.70004
+  - Yamaguchi et al., 2023, *Eur J Appl Physiol*, doi:10.1007/s00421-022-05062-7
+  - Rasmussen et al., 2013, *Int J Sports Phys Ther*, PMC3625790
+  - Knopp et al., 2024, *Sports Med Open*, doi:10.1186/s40798-024-00717-5
+
+**12. Point de départ du plan** (décision Q153 du 28/11/2026)
+- **Règle** : on sépare le **départ** du plan et la **référence du plafond**.
+  - Référence du plafond 1,10 × : la plus longue séance de course des 30 derniers jours, courses comprises (fichier 03 règle 1, comme Frandsen).
+  - Départ : la **sortie longue habituelle**.
+- **Valeur par défaut** : sortie longue habituelle = **médiane des plus longues sorties de chaque semaine**, sur les 4 dernières semaines où l'athlète a couru, **courses exclues**. Après une course récente ou un arrêt, la reprise passe d'abord par les fichiers 06 (règle 1) et 03 (règle 8) ; après une Reprise après course, le départ est la **dernière sortie longue de la reprise** (fichier 06, règle 1 ; Q161 du 28/11/2026), pas cette médiane, que les semaines de reprise feraient baisser.
+- **Indice** : B (référence du plafond, Frandsen) — règle ; D (médiane sur 4 semaines, courses exclues) — valeur de départ.
+- **Niveau de preuve** : Faible pour le départ : aucune étude sur le bon point de départ d'un plan ni sur le traitement d'une valeur hors norme. Raisonnement de prudence : une course ou une sortie exceptionnelle gonfle le départ, et Frandsen prévient que des pas successifs depuis une valeur haute peuvent devenir excessifs.
+- **Sources** : Frandsen et al., 2025, *Br J Sports Med* 59:1203–1210, doi:10.1136/bjsports-2024-109380.
+
 ## Ce qui ne fait pas consensus
 
 - **Plafond de 3 h pour le marathon** : très répandu, mais sans étude dédiée ; le seul signal (Doherty 2020, observationnel) associe une plus longue sortie plus longue à un meilleur chrono. Certains plans pour amateurs lents vont au-delà de 3 h ; depuis le 17/11/2026, ce référentiel autorise jusqu'à 3 h 30 en course-marche au-delà de 4 h 30 visées (règle 3).
 - **Ratio sortie longue / volume hebdomadaire** : aucune preuve ; il entre en conflit pratique avec les faibles volumes amateurs, d'où son statut d'indicateur (règle 4).
+- **Pic en part de la durée de course** : aucune étude, pour aucune distance ; le garde-fou des 75 % (règle 3) est une convention tirée de la pratique marathon. Trail de 30 à 80 km : aucune donnée sur l'entraînement qui prédit l'arrivée ou le chrono.
+- **Rythme de progression** : aucun modèle ne dit combien de petites hausses successives sont sûres ; la zone +1 à +10 % de Frandsen montre une tendance non significative à plus de blessures.
 - **Courses comme référence de la règle 1,10 ×** : une course longue (semi, trail) entre dans la plus longue sortie des 30 derniers jours et relève mécaniquement le plafond. Frandsen ne distingue pas courses et entraînements.
 - **Seuil de marche en côte** : il dépend de la pente, de la vitesse et du niveau ; les données viennent de tapis à pente unique.
 - **Week-end choc** (deux sorties longues samedi + dimanche ; indice D — valeur de départ) : **retiré des méthodes proposées** le 16/11/2026. Aucune preuve directe d'efficacité ; arguments indirects non transposables (voir `recherches/week-end-choc-et-allures.md`). Si un athlète le demande, le coach l'accepte en expliquant l'absence de preuve, avec garde-fous : intermédiaire ou confirmé seulement, J2 compté dans la charge hebdomadaire, alimentation normale entre les deux jours.
 
-## Décisions validées (14/11/2026, révisées le 17/11/2026)
+## Décisions validées (14/11/2026, révisées le 17/11/2026 et le 28/11/2026)
 
 | Paramètre | Recommandation |
 |---|---|
-| Progression | Dans la limite de 1,10 × (fichier 03 règle 1), qui prime ; « + 10–15 min par Bloc » n'en est qu'une traduction (17/11) |
+| Progression | Pic visé d'abord, hausses égales en minutes à chaque semaine de charge (arrondi 5 min), 1,10 × en plafond contrôlé, jamais en rythme ; pic inatteignable = signal du Verdict (Q147, Q149, 28/11) |
+| Hausse forte de sortie longue | Au-delà de 10 % ou de 15 min ; en deçà, petite hausse (Q148, 28/11) |
+| Pic et durée de course | Course < 5 h : pic ≤ 75 % de la durée estimée, en plus du tableau de la règle 3 (Q150, 28/11) |
+| Sorties par semaine | Repère 4 (marathon, trail), 3 acceptées ; < 3 ou < 30 km/sem. avant un marathon = signal ; plus que le repère accepté en EF, dans les garde-fous (Q152, Q154, 28/11) |
+| Départ du plan | Médiane des plus longues sorties hebdomadaires des 4 dernières semaines courues, courses exclues ; plafond calculé sur la plus longue séance des 30 j, courses comprises (Q153, 28/11) ; après une reprise après course, dernière sortie longue de la reprise (Q161, 28/11) |
 | Unité de prescription | Durée (distance vérifiée seulement pour la règle 1,10 ×) ; durée + D+ en trail |
 | Plafonds de durée | Tableau de la règle 3, valeur de départ (marathon : 3 h ; jusqu'à 3 h 30 en course-marche au-delà de 4 h 30 visées, 17/11) |
-| Part du volume hebdomadaire | Indicateur, pas règle : repères ≈ 30 % (10 km, semi) ; ≈ 35 % (marathon, trail), 40–45 % courant à faible volume (17/11) |
+| Part du volume hebdomadaire | Indicateur, pas règle : repères par volume ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties (Q151, 28/11) |
 | Allure spécifique en sortie longue | Phase spécifique, selon le plan (pas de fréquence imposée), 20–40 % du temps, compte comme séance dure |
 | Marche en côte (trail) | Dès ≈ 15–20 % de pente ou FC hors de la bande visée |
 | Week-end choc | Non proposé (aucune preuve) ; accepté à la demande de l'athlète avec garde-fous |

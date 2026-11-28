@@ -8,6 +8,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Règle** : vérifier avant chaque séance de course que sa distance prévue ne dépasse pas de plus de 10 % la plus longue sortie des 30 derniers jours.
 - **Valeur par défaut** :
   - Plafond = 1,10 × la sortie la plus longue des 30 derniers jours. Il prime sur toute autre règle de progression (fichier 05 règle 1).
+  - C'est un **plafond, pas un rythme** (précisé le 28/11/2026, Q147) : la sortie longue monte par hausses régulières vers un pic visé (fichier 05, règles 1 et 12), chacune contrôlée sous 1,10 ×.
   - Au-delà de 1,30, alerte forte. Ce seuil est un repère de convention : le risque observé ne croît pas régulièrement au-delà de 1,10 (HRR 1,64 à +10–30 %, 1,52 à +30–100 %, 2,28 au-delà de × 2).
   - Ne jamais doubler la distance de la plus longue sortie.
 - **Indice** : B (1,10 × et jamais × 2, Frandsen) — règle ; D (alerte à 1,30) — indicateur.
@@ -15,9 +16,9 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - +10 à 30 % : HRR 1,64
   - +30 à 100 % : HRR 1,52
   - plus de +100 % : HRR 2,28
-  - +1 à 10 % : HRR 1,19, non significatif
+  - +1 à 10 % : HRR 1,19 (IC 95 % 0,90–1,57, p = 0,22), non significatif, comparé à une baisse ou à moins de +1 %
 
-  Étude observationnelle, blessures auto-déclarées.
+  Étude observationnelle, blessures auto-déclarées. Les auteurs écrivent qu'une hausse jusqu'à 10 % n'est « pas forcément sûre », que des pas de +10 % successifs peuvent devenir excessifs (leur modèle ne suit pas les enchaînements), et suggèrent d'envisager un seuil sous 10 % ; la partie Résultats et la Discussion se contredisent sur la zone +1 à +10 % (texte intégral lu le 28/11/2026, `recherches/sortie-longue-et-volume.md`).
 - **Sources** : Frandsen, Hulme, Parner, Møller et al., 2025, *Br J Sports Med* 59:1203–1210, doi:10.1136/bjsports-2024-109380, PMC12421110.
 - **Adaptation par niveau** : identique pour tous. Chez le débutant, raisonner aussi en durée, quand les sorties font moins de 30 min.
 
@@ -26,7 +27,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Valeur par défaut** :
   - Repère de hausse : 5–10 % par semaine ; au-delà des repères par niveau (ci-dessous), le coach le signale au bilan et ajuste d'après ce qu'il observe.
   - Garde-fou : jamais plus de 30 % cumulés sur 2 semaines.
-  - Lecture du garde-fou : semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée, d'affûtage ou de récupération **prévue au plan** (y compris la récupération après une course B ou C) ne sert jamais de référence : on la remplace par la dernière semaine pleine d'avant elle (Q100, Q102 ; habitude de coach, non prouvée). Une semaine réduite par un imprévu, ou la reprise après une course A, relève de la règle 8 (décisions Q99, Q100, Q102 des 20/11/2026 ; convention, indice D : aucune étude sur le retour après allègement, Nielsen 2014 portait sur des débutants sans semaine allégée).
+  - Lecture du garde-fou : semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée, d'affûtage ou de récupération **prévue au plan** (y compris la récupération après une course B ou C) ne sert jamais de référence : on la remplace par la dernière semaine pleine d'avant elle (Q100, Q102 ; habitude de coach, non prouvée). La semaine d'une course A compte comme une semaine d'affûtage (Q164). Une semaine réduite par un imprévu, ou la reprise après une course A, relève de la règle 8 (décisions Q99, Q100, Q102 des 20/11/2026 ; convention, indice D : aucune étude sur le retour après allègement, Nielsen 2014 portait sur des débutants sans semaine allégée).
 - **Indice** : D (repères 10 / 15 / 20 %, Buist : sans effet) — indicateur ; C (cumul ≤ 30 % sur 2 semaines, Nielsen ; Frandsen ne trouve pas de lien avec le ratio hebdomadaire) — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible à Moyen.
   - Buist et al. (2008, essai randomisé) : un programme progressif selon la règle des 10 % n'a pas réduit les blessures (20,8 % contre 20,3 %).
@@ -91,7 +92,8 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 
 **6. Une seule variable à la fois**
 - **Règle** (révisée le 17/11/2026) : sur une même semaine, éviter d'augmenter fortement à la fois le volume, la sortie longue et l'intensité (ou le dénivelé en trail).
-- **Valeur par défaut** : une seule hausse **forte** par semaine (ex. ajouter une séance dure). Les petites hausses (lignes droites, renfo d'apprentissage, + 5–10 % de volume) peuvent coexister avec elle.
+- **Valeur par défaut** : une seule hausse **forte** par semaine (ex. ajouter une séance dure, monter le volume de plus de 10 %, monter la sortie longue de plus de 10 % ou de plus de 15 min). Les petites hausses (lignes droites, renfo d'apprentissage, + 5–10 % de volume, sortie longue + 10 % au plus **et** + 15 min au plus, Q148 du 28/11/2026) peuvent coexister avec elle.
+  - **Reprise après course** (Q157 du 28/11/2026) : avant le retour de l'intensité, les montées du tableau de reprise (fichier 06, règle 1) ne comptent pas comme hausses fortes ; la semaine du retour de l'intensité, l'intensité est la seule hausse forte ; ensuite, la règle s'applique sans exception.
 - **Indice** : D — valeur de départ.
 - **Niveau de preuve** : Faible. C'est une déduction logique des règles 1 et 2 et une pratique de coaching courante, sans essai dédié. Fredette et al. (2022) soulignent les interactions entre paramètres d'entraînement.
 
@@ -112,7 +114,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - Arrêt de 1–2 semaines : reprise à 70–80 % du volume précédent.
   - Arrêt de 3–4 semaines : reprise à 50 %.
   - Arrêt de plus de 4 semaines : reprise à 30–50 %, sans intensité pendant 1–2 semaines.
-  - **Après la reprise qui suit une course** (décision Q93 du 18/11/2026) : le premier bloc repart à **70–80 % du volume habituel d'avant la course** ; ensuite, le garde-fou des 30 % cumulés sur 2 semaines (règle 2) s'applique normalement, contrôlé depuis la semaine réellement précédente, reprise comprise. Raison : le garde-fou vient d'une étude sur des débutants (Nielsen 2014), mais rien ne prouve qu'un coureur entraîné puisse s'en passer en revenant vers un volume déjà toléré.
+  - **Après une course A** (décision Q93 du 18/11/2026, chiffrée le 28/11/2026, Q155–Q170) : la Reprise après course suit le tableau semaine par semaine du fichier 06 (règle 1), et le premier bloc repart à **75 % du volume de référence d'avant la course** (milieu de 70–80 %). Ensuite, le garde-fou des 30 % cumulés sur 2 semaines (règle 2) s'applique normalement, contrôlé depuis la semaine réellement précédente, reprise comprise ; le tableau du fichier 06 est construit pour le respecter. Raison : le garde-fou vient d'une étude sur des débutants (Nielsen 2014), mais rien ne prouve qu'un coureur entraîné puisse s'en passer en revenant vers un volume déjà toléré. Course B ou C : fichier 06, règle 1.
 - **Indice** : D — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible. Ce sont des conventions de pratique, sans étude vérifiée.
 
@@ -184,4 +186,5 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 | Progression du dénivelé en trail | ≈ +10–15 % de D+ hebdomadaire, **provisoire, sans preuve** (indice D — valeur de départ) |
 | Temps disponible réduit (Imprévu) | Dose minimale : intensité gardée, ≥ 2 séances/semaine, volume −1/3 à −2/3, renfo 1 séance (B) (17/11) |
 | Progression du débutant | Course-marche ; 1,10 × sur la séance entière, sans plafond sous 30 min ; temps couru + 10–15 %/sem. (règle 10, 19/11) |
-| Garde-fou des 30 % après une semaine allégée | Semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée prévue au plan n'est jamais la référence (dernière semaine pleine d'avant) ; imprévu ou reprise après course A : règle 8 (20/11) |
+| Garde-fou des 30 % après une semaine allégée | Semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée prévue au plan n'est jamais la référence (dernière semaine pleine d'avant) ; imprévu ou reprise après course A : règle 8 (20/11) ; semaine de course A = semaine d'affûtage (Q164, 28/11) |
+| Reprise après une course A | Tableau semaine par semaine du fichier 06 (règle 1), bloc 1 à 75 % du volume de référence ; montées de la reprise hors règle 6 avant le retour de l'intensité (Q155–Q170, 28/11) |
