@@ -73,14 +73,22 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 - **Règle** :
   - Prescrire en durée + D+ ; le D+ progresse selon le fichier 03 (repère ≈ +10–15 % de D+ hebdomadaire, provisoire).
   - Marcher activement dans les pentes raides, et s'entraîner à le faire.
-- **Valeur par défaut** :
-  - Marche : dès que la pente dépasse ≈ 15–20 % ou que la FC sort de la bande FC visée ; bâtons si l'objectif les autorise.
-  - En phase spécifique, la sortie longue a un D+ comparable à celui de la course, repère ≥ 50 % du D+/km de la course (harmonisé le 17/11/2026 ; D+/km lu dans le Profil de course du Carnet, fichier 04 règle 8), avec de la descente travaillée progressivement (préconditionnement : règle 10).
-- **Indice** : C (économie de la marche en très forte pente, Ortiz) — valeur de départ ; D (seuil de 15–20 %) — valeur de départ.
-- **Niveau de preuve** (abaissé le 17/11/2026) :
-  - Faible pour l'économie de la marche en côte : Ortiz, Giovanelli & Kram (2017) montrent qu'à 30° (≈ 58 % de pente) et à faible vitesse, marcher coûte moins d'énergie que courir (≈ −9 % à 0,7 m/s) ; la mesure ne porte pas sur des pentes de 15–20 %.
-  - Le seuil de 15–20 % est une convention de terrain, sans étude (**sources secondaires**).
-- **Sources** : Ortiz, Giovanelli & Kram, 2017, *Eur J Appl Physiol*, doi:10.1007/s00421-017-3677-y.
+- **Valeur par défaut** (révisée le 28/11/2026, décision Q180) :
+  - Marche : dès que la FC sort de la bande FC visée (critère principal) ; repère de pente ≈ 25 % (le fichier disait 15–20 %).
+  - Trail de 30 km-effort ou plus (fichier 06 règle 1) : marche active pratiquée en sortie longue avec D+.
+  - Bâtons : le coach demande si l'athlète en a et si la course les autorise ; option, présentée avec ses gains (effort perçu plus bas, moins de charge sur les jambes, surtout en fin de course longue ; un peu plus de vitesse à fond) et ses inconvénients (aucun gain à effort modéré, technique à apprendre, encombrants sur les parties courues, interdits sur certaines courses).
+  - En phase spécifique, la sortie longue a un D+ comparable à celui de la course, repère ≥ 50 % du D+/km de la course (harmonisé le 17/11/2026 ; D+/km lu dans le Profil de course du Carnet, fichier 04 règle 8), avec la descente en EF de la règle 10.
+- **Indice** : C (économie de la marche en forte pente, Giovanelli 2016, Ortiz ; bâtons, Giovanelli 2019–2026) — valeur de départ ; D (critère FC, marche en sortie longue) — valeur de départ.
+- **Niveau de preuve** (abaissé le 17/11/2026, revu le 28/11/2026) :
+  - Faible pour l'économie de la marche en côte : à vitesse verticale modérée, aucune différence à ≈ 16,5 % de pente, marche ≈ 8,5 % moins coûteuse dès ≈ 28 % (Giovanelli 2016, n = 15) ; à 30° (≈ 58 %) et faible vitesse, ≈ −9 % (Ortiz 2017). Le critère FC n'est pas mesuré : il protège la bande visée.
+  - Faible pour les bâtons : coût −2 à −3 % seulement entre 25° et 35°, effort perçu plus bas (Giovanelli 2019) ; plus rapide à fond, aucune différence à 80 % (2022) ; force sous le pied −2,4 à −5,2 % (2023) ; coût plus bas après 31 km de course (2026). Aucun essai sur l'apprentissage de la marche ou des bâtons.
+- **Sources** :
+  - Ortiz, Giovanelli & Kram, 2017, *Eur J Appl Physiol*, doi:10.1007/s00421-017-3677-y
+  - Giovanelli et al., 2016, *J Appl Physiol* 120:370–375, doi:10.1152/japplphysiol.00546.2015
+  - Giovanelli et al., 2019, *Eur J Appl Physiol* 119:1557–1563, doi:10.1007/s00421-019-04145-2
+  - Giovanelli et al., 2022, *IJSPP* 17:1037–1043, doi:10.1123/ijspp.2021-0274
+  - Giovanelli et al., 2023, *Eur J Appl Physiol* 123:2803–2812, doi:10.1007/s00421-023-05254-9
+  - Giovanelli et al., 2026, *Eur J Appl Physiol* 126:249–258, doi:10.1007/s00421-025-05881-4
 
 **7. Sortie longue à vélo**
 - **Règle** : construire la base d'endurance à vélo par une sortie longue hebdomadaire en bande Facile (zones Z1–Z2 de Coggan, < 75 % FTP), dont la durée progresse par paliers.
@@ -108,18 +116,23 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 - **Niveau de preuve** : Moyen pour l'adaptation du tube digestif à l'entraînement (revue de Jeukendrup, 2017) ; Faible pour la durée minimale de pratique.
 - **Sources** : Jeukendrup, 2017, *Sports Med* 47(S1):101–110, doi:10.1007/s40279-017-0690-6.
 
-**10. Préconditionnement en descente avant un trail**
-- **Règle** : avant un trail à fort D− (catégorie accidenté ou montagne du Profil de course, fichier 04 règle 8), placer une première séance de descente modérée **1 à 6 semaines avant** la course, jamais dans les 7 derniers jours (courbatures), puis des rappels réguliers.
+**10. Descente en EF avant un trail** (révisée le 28/11/2026, décisions Q174, Q181 et Q183)
+- **Règle** : pour un trail accidenté ou montagne (Profil de course, fichier 04 règle 8), la descente se pratique **en EF**, intégrée aux EF vallonnées et aux sorties longues, **dès le bloc 1 de la base**, puis à un rythme régulier jusqu'à l'affûtage. Elle est hors budget de séances dures. La descente **rapide** est une autre chose : séance dure, en option (fichier 01 règles 3 et 8).
 - **Valeur par défaut** :
-  - Première séance : descente modérée en EF, jusqu'à ≈ 30 min de descente cumulée ; courbatures attendues les jours suivants, à placer loin d'une séance dure.
-  - Rappels : descentes intégrées aux sorties longues et aux EF vallonnées, selon le dosage par catégorie (fichier 04 règle 8).
-- **Indice** : B (une séance protège jusqu'à ≈ 6 semaines, Byrnes, Bontemps 2020, Hyldahl) — règle ; D (pas dans les 7 derniers jours, rythme des rappels) — garde-fou de prudence, non prouvé.
-- **Niveau de preuve** : Moyen. 30 min de descente à −10° protègent des courbatures et des marqueurs de lésion musculaire jusqu'à 6 semaines, plus à 9 (Byrnes 1985) ; revue de Bontemps (2020) ; effet de la répétition (Hyldahl 2017). Limite : dix séances de descente réduisent les courbatures, pas la fatigue neuromusculaire (Bontemps 2025, n = 12).
+  - 1re exposition : **10 min** de descente cumulée ; elle compte comme une **hausse forte** (fichier 03 règle 6) et se place **≥ 48 h avant** une séance dure.
+  - Ensuite **+5 min par exposition**, jusqu'à **30 min**.
+  - Rythme : chaque semaine de charge (montagne), une semaine de charge sur deux (accidenté) ; jamais plus de **3 semaines** sans descente.
+  - Affûtage : dernière longue descente (≥ 20 min) entre **J-14 et J-10** ; rien de long en descente dans les 7 derniers jours (courbatures).
+  - Plat et vallonné : aucune descente prescrite.
+- **Indice** : B (une séance protège jusqu'à ≈ 6 semaines, Byrnes, Bontemps 2020, Hyldahl ; effet confirmé à 3 semaines, Khassetarash) — règle ; D (doses de 10 à 30 min, rythme, délais d'affûtage) — valeur de départ ; D (rien dans les 7 derniers jours) — garde-fou de prudence, non prouvé.
+- **Niveau de preuve** : Moyen. 30 min de descente à −10° protègent des courbatures et des marqueurs de lésion musculaire jusqu'à 6 semaines, plus à 9 (Byrnes 1985) ; revue de Bontemps (2020) ; effet de la répétition (Hyldahl 2017). Limite : dix séances de descente réduisent les courbatures, pas la fatigue neuromusculaire (Bontemps 2025, n = 12). Deux descentes de 30 min à 3 semaines d'écart : perte de force et foulée moins dégradées à la 2e (Khassetarash 2023, n = 11). Les traileurs qui font régulièrement de la descente encaissent mieux une descente standard (Martínez-Navarro 2026, n = 36, transversal). Aucune étude ne dit s'il faut commencer en base ou en spécifique.
 - **Sources** :
   - Byrnes et al., 1985, *J Appl Physiol*, doi:10.1152/jappl.1985.59.3.710
   - Bontemps et al., 2020, *Sports Med*, doi:10.1007/s40279-020-01355-z
   - Hyldahl, Chen & Nosaka, 2017, *Exerc Sport Sci Rev* 45:24–33, doi:10.1249/JES.0000000000000095
   - Bontemps et al., 2025, *Eur J Sport Sci* 25, doi:10.1002/ejsc.12240
+  - Khassetarash et al., 2023, *Eur J Sport Sci* 23:510–519, doi:10.1080/17461391.2022.2048083
+  - Martínez-Navarro et al., 2026, *Sports (Basel)* 14:12, doi:10.3390/sports14010012
 
 **11. Nombre de sorties par semaine** (décisions Q152 et Q154 du 28/11/2026)
 - **Règle** : le nombre de sorties de course est un **repère**, jamais imposé ; les Contraintes de l'athlète passent avant.
@@ -167,7 +180,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 | Plafonds de durée | Tableau de la règle 3, valeur de départ (marathon : 3 h ; jusqu'à 3 h 30 en course-marche au-delà de 4 h 30 visées, 17/11) |
 | Part du volume hebdomadaire | Indicateur, pas règle : repères par volume ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties (Q151, 28/11) |
 | Allure spécifique en sortie longue | Phase spécifique, selon le plan (pas de fréquence imposée), 20–40 % du temps, compte comme séance dure |
-| Marche en côte (trail) | Dès ≈ 15–20 % de pente ou FC hors de la bande visée |
+| Marche en côte (trail) | FC hors de la bande visée (critère principal), repère ≈ 25 % de pente ; marche active en sortie longue dès 30 km-effort ; bâtons en option, gains et inconvénients dits (Q180, 28/11) |
 | Week-end choc | Non proposé (aucune preuve) ; accepté à la demande de l'athlète avec garde-fous |
 | Sortie longue vélo (cyclosportive) | 75–100 % de la durée de l'épreuve, 3–4 semaines avant |
 | Course + vélo le même week-end | Autorisé, sortie de l'objectif principal le jour le plus frais |
@@ -175,4 +188,4 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 | Course comptée dans la référence 1,10 × | Oui, mais la sortie longue suivante ne dépasse pas le plafond de durée de la règle 3 |
 | Test de l'alimentation | Toute sortie longue > 90 min dans les 6–8 semaines avant un objectif > 2 h ; rappel nutrition seul au-delà de 75 min (fichier 09) (17/11) |
 | D+ de la sortie longue de trail | D+ comparable à celui de la course, repère ≥ 50 % du D+/km de la course, lu dans le Profil de course du Carnet (fichier 04 règle 8) (17/11) |
-| Préconditionnement en descente | Trail à fort D− : 1re séance 1 à 6 semaines avant (B), jamais dans les 7 derniers jours (garde-fou), puis rappels (17/11) |
+| Descente en EF | Accidenté, montagne : dès le bloc 1, 10 min (hausse forte, ≥ 48 h avant une séance dure) puis +5 min jusqu'à 30 ; chaque semaine (montagne), une sur deux (accidenté), jamais 3 semaines sans ; dernière longue entre J-14 et J-10 ; descente rapide = séance dure, en option (Q181, Q183, 28/11) |

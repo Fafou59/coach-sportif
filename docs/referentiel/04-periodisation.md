@@ -12,6 +12,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
   - vitesse courte : lignes droites, hors budget de séances dures (Paavolainen 1999).
   - Par niveau : débutant = lignes droites et renfo d'apprentissage ; intermédiaire = sprints en côte (≤ 15 s, récupération complète, hors budget comme les lignes droites ; les répétitions en côte de plus de 15 s sont une séance dure, fichier 01 règle 3), puis 1 séance dure à partir du 2e bloc ; confirmé = endurance de vitesse (en séance principale seulement, jamais en à la carte, pour un objectif 5–10 km ; fichier 01 règle 8) ou VMA, 1 à 2 séances dures.
   - La VMA est de la puissance aérobie, pas de la vitesse : la placer en fin de base ou en phase spécifique est un choix de coaching fait dans le plan macro.
+  - **Trail** : la qualité de chaque bloc suit l'escalier de paliers de la règle 11, qui prime sur les lignes par niveau ci-dessus pour les séances dures (volume, force et vitesse courte restent ceux de la base). Route : ticket de suite (#56).
   - Mettre l'intensité tôt ne nuit pas à court terme (Bradbury 2020, Clemente-Suárez 2019, González-Ravé 2022), mais ces études ne prouvent pas l'équivalence des modèles (petites, courtes, sans suivi des blessures).
 - **Valeur par défaut** : base ≈ 40–60 % de la durée du plan, spécifique ≈ 30–50 %, affûtage 1–3 semaines.
 - **Indice** : B (général → spécifique → affûtage, Bradbury ; volume facile jamais réduit, Doherty, Casado ; force en base, Rønnestad, Beattie) — règle ; C (lignes droites en base, Paavolainen) — valeur de départ ; D (proportions des phases) — valeur de départ.
@@ -115,13 +116,13 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
     4. à défaut, distance et D+ officiels.
   - Contenu du Profil de course : distance, D+ et D−, D+/km, catégorie, montées et descentes principales (longueur, pente moyenne, durée estimée), source et précision du profil.
   - Catégorie selon le D+/km : plat < 5 m/km ; vallonné 5–15 ; accidenté 15–30 ; montagne > 30.
-  - Dosage en phase spécifique : **co-construit avec l'athlète** (décision du 17/11/2026). Le coach présente le profil et une fourchette ; l'athlète choisit à l'étape de la semaine-type, selon son envie ; son choix est noté comme **préférence** dans le Carnet et revu aux bilans de fin de bloc. Le coach ne challenge que si l'écart est significatif. Fourchettes de départ :
+  - Dosage : **valeur par défaut** = le terrain de chaque qualité et le rythme des descentes fixés par catégorie (règle 11 ; fichier 05 règle 10 ; décision Q177 du 28/11/2026). Le coach montre aussi la fourchette ci-dessous à l'étape de la semaine-type ; un autre choix de l'athlète est noté comme **préférence** dans le Carnet et revu aux bilans de fin de bloc (co-construction du 17/11/2026). Le coach ne challenge que si l'écart est significatif. Fourchettes montrées :
     - plat : côtes facultatives (force en phase de base) ;
     - vallonné : de simples parcours vallonnés en EF, jusqu'à des côtes une semaine sur deux ;
     - accidenté : des côtes une semaine sur deux, jusqu'à chaque semaine, plus de la descente ;
     - montagne : côtes et descente chaque semaine recommandées, rythme à convenir.
-  - Pour un Profil de course accidenté ou montagne, le coach recommande au minimum la préparation aux descentes (fichier 05 règle 10, indice B) ; l'athlète décide.
-  - Fractionnés en côte d'une durée proche de celle des montées principales de la course, à l'effort prévu en course : proposés par défaut, l'athlète peut les refuser.
+  - Pour un Profil de course accidenté ou montagne, le coach recommande au minimum la descente en EF (fichier 05 règle 10, indice B) ; l'athlète décide.
+  - Fractionnés en côte d'une durée proche de celle des montées principales de la course, à l'effort prévu en course : palier 4 de la règle 11 (durée de fraction chiffrée), proposé par défaut, l'athlète peut le refuser.
   - Sortie longue de trail : D+ comparable à celui de la course, repère ≥ 50 % du D+/km de la course (fichier 05 règle 6).
   - Durée estimée des montées : fondée sur le coût énergétique selon la pente (Minetti) ; les allures ajustées à la pente de Garmin et Strava ne sont pas validées (`recherches/construction-tableau-allures.md`), d'où une estimation annoncée comme approximative.
 - **Indice** : S (recueil du profil, ordre de préférence) — choix de conception ; D (catégories par D+/km, fourchettes de dosage) — valeur de départ, co-construite ; C (fractionnés calqués sur la durée des montées : principe de spécificité ; coût énergétique selon la pente, Minetti, qui mesure un coût et non un effet d'entraînement) — valeur de départ (abaissé le 17/11/2026 : le fichier disait B) ; C (fractionné en côte ≈ fractionné sur le plat, Ferley ; montée et descente reposent sur des qualités différentes, écarts relatifs plus grands en descente, Lemire, Dolomyths) — valeur de départ.
@@ -171,6 +172,69 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
   - Blanchfield et al., 2014, *Med Sci Sports Exerc*, doi:10.1249/MSS.0000000000000184
   - McCormick et al., 2015, *Sports Med*, doi:10.1007/s40279-015-0319-6
 
+**11. Qualités par phase pour un trail : escalier de paliers** (décisions Q171–Q193 du 28/11/2026, voir `recherches/qualites-par-phase-trail.md`)
+- **Règle** : pour un objectif A trail, le plan macro donne à chaque bloc une qualité principale (séance principale) et une qualité d'entretien (séance à la carte, fichier 01 règle 8), tirées d'un **tableau par défaut** : mêmes données (niveau, Profil de course, nombre de blocs par phase), même proposition. Le coach la propose en question à l'étape 6 du Démarrage ; un autre choix de l'athlète est une **préférence** notée au Carnet.
+- **Valeur par défaut** :
+  - **Qualités : liste fermée.** Une qualité se définit par ce qu'elle développe ; le terrain est une modalité (tableau des terrains). Le même travail sur deux terrains est une seule qualité ; « deux qualités différentes » (fichier 01 règle 8) = deux lignes différentes.
+
+    | Qualité | Contenu type | Séance dure |
+    |---|---|---|
+    | Puissance en côte | 6–10 × 20–45 s en côte raide, récupération ≥ 2 min | Oui |
+    | VMA | 30/30, fractions de 1–3 min | Oui |
+    | Seuil haut | fractions de 3–10 min (≈ vitesse critique) | Oui |
+    | Seuil | fractions de 10–20 min, tempo | Oui |
+    | Effort spécifique | effort de course sur des montées calquées sur la course (ci-dessous) | Oui |
+    | Endurance de vitesse | route 5–10 km seulement (règle 1) | Oui |
+    | Descente rapide | option, jamais par défaut (fichier 01 règle 8) | Oui |
+
+    Hors liste, hors budget de séances dures : lignes droites, sprints courts ≤ 15 s, force, descente en EF (fichier 05 règle 10).
+  - **Paliers** : 3 phases, 2 paliers en base (1, 2) et 2 en spécifique (3, 4), au moins 1 Bloc par palier. Phase plus longue que ses paliers : les blocs en plus vont au **dernier** palier de la phase. Phase plus courte : on retire les paliers en commençant par le **premier**. Un bloc sans séance dure n'est pas un palier.
+
+    | Distance (km-effort, fichier 06 règle 1) | Palier 1 | Palier 2 | Palier 3 | Palier 4 |
+    |---|---|---|---|---|
+    | < 30 | Puissance en côte | VMA | Seuil haut | Effort spécifique |
+    | 30–60 | Puissance en côte | VMA | Seuil | Effort spécifique |
+    | > 60 ou > 8 h | Puissance en côte | VMA | Seuil | Effort spécifique dans la sortie longue |
+
+  - **Niveau** : le budget de séances dures du fichier 01 (règle 3) décide où l'escalier commence : bloc 1 (confirmé) ; bloc 2 (intermédiaire : bloc 1 en sprints en côte, règle 1) ; premier bloc avec une séance dure (débutant, sans à la carte). Débutant sur un trail de 30 km-effort ou plus (déconseillé, règle 7) qui maintient son objectif : principale de la phase spécifique = sortie longue avec D+, sans autre séance dure.
+  - **À la carte** (si l'athlète y a droit) : le palier précédent ; au palier 1, le palier suivant.
+  - **Effort spécifique (palier 4)** :
+    - durée d'une fraction = **médiane** des durées estimées des montées principales du Profil de course (règle 8), bornée entre **3 et 30 min** ;
+    - médiane sous 3 min, ou aucune montée principale : **séance continue sur parcours vallonné** à l'effort de course ;
+    - plus longue côte accessible (Contrainte notée au Démarrage) plus courte que la fraction : montées enchaînées, la redescente servant de récupération, jusqu'à la durée de la fraction, ou tapis incliné ;
+    - montées inconnues (Profil réduit à la distance et au D+) : **4 min** sous 30 km-effort, **8 min** au-delà ;
+    - au-delà de 60 km-effort ou 8 h : montées à l'effort de course **en fin de sortie longue** ; la sortie compte alors comme séance dure (fichier 01, comme une sortie longue avec allure spécifique).
+  - **Terrain** par qualité, quel que soit le créneau (principale ou à la carte) :
+
+    | Catégorie | Puissance en côte | VMA | Seuil haut, Seuil | Effort spécifique |
+    |---|---|---|---|---|
+    | Plat | côte | plat | plat | plat |
+    | Vallonné | côte | plat | plat | parcours vallonné |
+    | Accidenté, montagne | côte | côte (≈ 6–10 %) | côte | côte, pente des montées de la course |
+
+  - **Affûtage** (règle 4) : principale = effort spécifique raccourci ; à la carte = palier 3 raccourci (plus rapide que l'effort de course). Dernière longue descente : fichier 05 règle 10.
+  - **Endurance musculaire lestée** (montées raides avec sac lesté) : non proposée. Acceptée à la demande d'un confirmé qui prépare un trail montagne, en disant qu'aucune étude ne la soutient : séance dure, suivie de 2 jours faciles.
+- **Indice** : C (VMA en base : facteur le plus constant jusqu'à ≈ 100 km ; terrain en côte au-delà de ±10 % de pente, Espeit, Panthong ; affûtage avec intensité au-delà de l'allure de course, Shepley) — valeur de départ ; D (escalier, répartition des blocs, contenu des paliers 1, 3 et 4 selon la distance, bornes de 3 et 30 min, valeurs pour montées inconnues, pentes) — valeur de départ ; D (lestage, Uphill Athlete, **source secondaire**) — option sur demande.
+- **Niveau de preuve** : Faible. Aucun essai ne compare des contenus de phase ni des enchaînements de qualités pour un trail.
+  - VO2max ou VMA prédisent le chrono de 21 à ≈ 100 km dans 6 petites études corrélationnelles (Sabater-Pastor 2022, Coates 2021, Alvero-Cruz 2019, Balducci 2017, Fornasiero 2018, Ehrström 2018) ; les seuils sont un prédicteur inconstant ; sur 75 km, la fraction de VMA tenue prédit le mieux (Balducci 2017, r = −0,89) ; à 160 km, aucun déterminant (Coates).
+  - Un trail de montagne de 65 km se court à 86 % sous le 1er seuil (Fornasiero 2018), d'où le Seuil plutôt que le Seuil haut au palier 3 des trails longs.
+  - L'économie à plat ne renseigne plus sur l'économie au-delà de ±10 % de pente (Espeit 2026, 23 études) ; sur pente douce, elle reste liée (Breiner 2019, r = 0,83–0,91). Fractionné en côte ≈ fractionné à plat sur les qualités aérobies (Ferley 2013, 2014) ; seul essai sur des traileurs (Panthong 2026, n = 40, 12 sem.) : le fractionné en côte améliore le chrono en montagne, la musculation seule non.
+  - Ordre des qualités : neutre dans les essais (Bradbury 2020, González-Ravé 2022, Sylta 2016) ; la pratique publiée monte du général au spécifique (Daniels ; Koop : VMA tôt, montées à l'effort de course à la fin ; **sources secondaires**).
+  - Affûtage : intensité maintenue (Bosquet 2007, Mujika & Padilla 2003) ; 7 j à faible volume et haute intensité : temps limite +22 %, contre +6 % à basse intensité et −3 % au repos (Shepley 1992, 9 demi-fondeurs, essai croisé).
+  - Montées à l'effort de course en fin de sortie longue : hypothèse sur la résistance à la fatigue (Jones & Kirby 2025), non testée.
+- **Sources** :
+  - Sabater Pastor et al., 2022, *IJSPP* 17:844–851, doi:10.1123/ijspp.2021-0362
+  - Coates et al., 2021, *IJSPP* 16:1454–1461, doi:10.1123/ijspp.2020-0766
+  - Balducci et al., 2017, *Int J Sports Med* 38:819–826, doi:10.1055/s-0043-112342
+  - Fornasiero et al., 2018, *J Sports Sci* 36:1287–1295, doi:10.1080/02640414.2017.1374707
+  - Espeit et al., 2026, *Sports Med* 56:1273–1282, doi:10.1007/s40279-025-02381-5
+  - Breiner, Ortiz & Kram, 2019, *Eur J Appl Physiol* 119:257–264, doi:10.1007/s00421-018-4021-x
+  - Panthong et al., 2026, *J Strength Cond Res*, doi:10.1519/JSC.0000000000005622
+  - Shepley et al., 1992, *J Appl Physiol* 72:706–711, doi:10.1152/jappl.1992.72.2.706
+  - Mujika & Padilla, 2003, *Med Sci Sports Exerc* 35:1182–1187, doi:10.1249/01.MSS.0000074448.73931.11
+  - Jones & Kirby, 2025, *Scand J Med Sci Sports* 35:e70032, doi:10.1111/sms.70032
+  - Ferley 2013, 2014 et Bosquet 2007 : voir règles 4 et 8
+
 ## Hors périmètre
 
 - **Altitude** (stage ou course en altitude) : non traitée dans ce référentiel ; le coach le dit si l'athlète en parle.
@@ -182,8 +246,9 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 - **Durée d'affûtage du marathon** : 2 semaines selon Bosquet, 3 semaines selon Smyth & Lawlor (observationnel, non causal).
 - **Cycle 2:1 ou 3:1** : convention de pratique, pas un résultat d'essai.
 - **Durées minimales de préparation** : aucune source primaire ; ce sont des fourchettes de bon sens.
+- **Qualités d'un trail** : aucun essai ne compare des contenus de phase ou des enchaînements de qualités pour un trail ; côtes courtes contre côtes longues, D+ d'entraînement et affûtage propre au trail ne sont pas étudiés. L'escalier de la règle 11 suit la pratique publiée (**sources secondaires**).
 
-## Décisions validées (14/11/2026, révisées le 17/11/2026)
+## Décisions validées (14/11/2026, révisées le 17/11/2026 et le 28/11/2026)
 
 | Paramètre | Recommandation |
 |---|---|
@@ -198,4 +263,5 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 | Durée du Plan macro | 12–24 semaines |
 | Profil de course (Q54) | Recueilli au Démarrage pour chaque objectif A et B (Garmin Connect > GPX analysé > capture > distance et D+ officiels), stocké dans le Carnet ; catégorie plat / vallonné / accidenté / montagne (D) ; côtes et descente dosées par catégorie (D) ; fractionnés calqués sur la durée des montées (C, valeur de départ) ; sortie longue de trail : D+ comparable à celui de la course, repère ≥ 50 % du D+/km de la course (17/11) |
 | Course chaude | Acclimatation 1–2 semaines (A), allure ajustée ; bain chaud en option sur demande, avec consignes de sécurité (17/11) |
+| Qualités par phase en trail (Q171–Q193) | Tableau par défaut, liste fermée de qualités (le terrain est une modalité) ; escalier de 4 paliers (2 en base, 2 en spécifique) selon le km-effort ; début selon le niveau ; à la carte = palier précédent ; terrain par qualité et catégorie ; palier 4 calqué sur la médiane des montées (3–30 min) ; affûtage : effort spécifique + palier 3 (28/11) |
 | Plan de course à J-7 | Segments (effort, ravitaillement, marche), départ à l'allure objectif ou un peu en dessous (C), réglages PacePro proposés et saisis par l'athlète, ou envoi du parcours sur la montre par l'athlète ; le connecteur ne peut ni importer ni envoyer un parcours (17/11) |

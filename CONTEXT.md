@@ -59,6 +59,14 @@ _À éviter_ : plan global, programme
 Première partie du plan macro, consacrée aux qualités fondamentales : volume en endurance qui progresse (jamais réduit au profit de la vitesse), force (renfo) et vitesse courte (lignes droites). Suivie de la phase spécifique puis de l'affûtage.
 _À éviter_ : foncier, phase générale
 
+**Palier** :
+Qualité principale d'un ou de plusieurs blocs dans l'escalier qui va du général au spécifique : 2 paliers en phase de base, 2 en phase spécifique ; l'à la carte reprend le palier précédent. Pour un trail : puissance en côte, VMA, Seuil haut ou Seuil, effort spécifique.
+_À éviter_ : marche, étape (réservé aux étapes du démarrage), step
+
+**Qualité** :
+Ce qu'une séance dure développe, choisi dans une liste fermée : puissance en côte, VMA, Seuil haut, Seuil, effort spécifique, endurance de vitesse, descente rapide. Le terrain (plat, côte) n'est pas une qualité : le même travail en côte et à plat est une seule qualité.
+_À éviter_ : séance qualité, VMA en côte comme qualité à part
+
 **Bloc** :
 Unité de planification : 2 à 3 semaines de charge suivies d'une semaine d'allègement. Un bloc est détaillé séance par séance et validé à son démarrage.
 _À éviter_ : cycle, mésocycle
@@ -72,7 +80,7 @@ Séance qui appelle une analyse et un échange avec l'athlète : tout fractionn�
 _À éviter_ : entraînement important, séance qualité
 
 **Séance dure** :
-Séance qui consomme le budget hebdomadaire d'intensité (course et vélo confondus) : fractionné (dont les répétitions en côte de plus de 15 s), tempo, seuil, test, course, et sortie longue contenant de l'allure spécifique. Toute séance dure est une séance clé ; l'inverse est faux (une sortie longue en endurance est clé sans être dure).
+Séance qui consomme le budget hebdomadaire d'intensité (course et vélo confondus) : fractionné (dont les répétitions en côte de plus de 15 s), tempo, seuil, test, course, descente rapide, et sortie longue contenant de l'allure spécifique ou de l'effort spécifique. La descente en EF n'en est pas une. Toute séance dure est une séance clé ; l'inverse est faux (une sortie longue en endurance est clé sans être dure).
 _À éviter_ : séance intense, séance de qualité
 
 **Pic de sortie longue** :
@@ -107,8 +115,12 @@ Répétitions à fond ou presque, d'environ 20 secondes à 1 min 30. Toujours un
 _À éviter_ : endurance de force (sens Campus Coach), résistance
 
 **Endurance de force** :
-Travail musculaire prolongé contre une résistance : côtes (répétitions de plus de 15 s, donc séance dure), bondissements, vélo à basse cadence.
+Travail musculaire prolongé contre une résistance : côtes (répétitions de plus de 15 s, donc séance dure), bondissements, vélo à basse cadence. Sa forme en côte (20–45 s, récupération ≥ 2 min) est la qualité « puissance en côte ».
 _À éviter_ : force-endurance, renfo spécifique
+
+**Puissance en côte** :
+Qualité : 6 à 10 répétitions de 20 à 45 s en côte raide, récupération d'au moins 2 min. Séance dure ; travail de force et de puissance, pas de VMA (le cœur redescend entre les répétitions).
+_À éviter_ : côtes courtes (trop vague), VMA en côte
 
 **Séance principale** :
 Séance dure prioritaire de la semaine : elle porte la qualité du bloc et c'est elle qu'on protège en premier quand la semaine se complique.

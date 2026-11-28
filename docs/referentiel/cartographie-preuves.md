@@ -125,6 +125,24 @@ Suites données le 28/11/2026 (ticket « Reprise après une course : quelle règ
 
 Sources ajoutées : Houmard et al. 1990 (volume réduit, intensité gardée) ; pratiques de Pfitzinger, Higdon et Koop (**sources secondaires**).
 
+Suites données le 28/11/2026 (ticket « Qualités par phase pour un trail », décisions Q171–Q193, sources de [recherches/qualites-par-phase-trail.md](recherches/qualites-par-phase-trail.md)) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 04.11 | Tableau par défaut ; liste fermée de qualités, le terrain est une modalité (même travail sur deux terrains = une qualité, Ferley 2014) | S — choix de conception |
+| 04.11 | VMA en base (palier 2) pour tout trail : facteur le plus constant jusqu'à ≈ 100 km (6 études corrélationnelles) | C — valeur de départ |
+| 04.11 | Escalier de 4 paliers (puissance en côte, VMA, Seuil haut ou Seuil, effort spécifique) selon le km-effort ; blocs en plus au dernier palier, paliers retirés depuis le premier ; début selon le niveau ; à la carte = palier précédent | D — valeur de départ |
+| 04.11 | Terrain par qualité et catégorie : côte en accidenté et montagne (Espeit 2026 : économie à plat non transposable au-delà de ±10 % ; Panthong 2026, seul essai sur des traileurs) ; plat en vallonné, sauf l'effort spécifique (Breiner 2019, Ferley) | C — valeur de départ |
+| 04.11 | Effort spécifique : fraction = médiane des montées principales, 3–30 min ; séance continue en dents de scie ; montées enchaînées si la côte est trop courte ; 4 / 8 min si les montées sont inconnues ; ultra : en fin de sortie longue | D — valeur de départ |
+| 04.11, 01.8 | Affûtage trail : principale = effort spécifique, à la carte = palier 3, raccourcis (Shepley 1992, Mujika & Padilla 2003 : intensité maintenue) | C — valeur de départ |
+| 04.11 | Endurance musculaire lestée : non proposée, acceptée à la demande (confirmé, montagne) comme séance dure suivie de 2 jours faciles (Uphill Athlete, **source secondaire**) | D — option sur demande |
+| 04.8 | Fourchettes de côtes et de descente : montrées ; la valeur par défaut vient de 04.11 et 05.10, l'autre choix est une préférence | S — choix de conception |
+| 01.3, 01.8 | Descente rapide = séance dure (Lemire 2021b, Giandolini 2016), option d'à la carte, confirmé, spécifique, accidenté ou montagne | C — garde-fou de prudence, non prouvé |
+| 05.6 | Marche : FC d'abord, repère ≈ 25 % (Giovanelli 2016 ; le fichier disait 15–20 %) ; marche en sortie longue dès 30 km-effort ; bâtons en option, gains et inconvénients dits (Giovanelli 2019–2026) | C — valeur de départ |
+| 05.10 | Descente en EF dès le bloc 1 : 10 min (hausse forte, ≥ 48 h avant une séance dure), +5 min jusqu'à 30, rythme par catégorie, jamais 3 semaines sans (Khassetarash 2023) ; dernière longue entre J-14 et J-10 | B (effet de répétition) — règle ; D (doses, rythme) — valeur de départ |
+
+Sources ajoutées : Sabater Pastor 2022, Coates 2021, Balducci 2017, Fornasiero 2018, Espeit 2026, Breiner 2019, Panthong 2026, Shepley 1992, Mujika & Padilla 2003, Jones & Kirby 2025, Giovanelli 2016–2026, Khassetarash 2023, Martínez-Navarro 2026, Lemire 2021b, Giandolini 2016 ; Koop et Uphill Athlete (**sources secondaires**). Suites ouvertes : qualités par phase pour la route (#56), dose des séances par qualité (#57).
+
 Exclu par l'utilisateur : tout conseil de transition vers des chaussures minimalistes. Hors périmètre (une ligne dans le fichier concerné) : altitude (04), surface de course et réglage du vélo (06), bicarbonate et vitamine D (09).
 
 L'audit ci-dessous est conservé tel quel, comme instantané du 16/11/2026. Ses identifiants suivent l'ancienne numérotation : « 03.9 » y désigne le D+ en trail (aujourd'hui dans le tableau des décisions du fichier 03) et « 05.10 » le week-end choc (aujourd'hui dans « Ce qui ne fait pas consensus » du fichier 05) ; les règles 03.9 et 05.10 actuelles sont celles du tableau ci-dessus.

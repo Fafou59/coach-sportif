@@ -89,11 +89,12 @@ Demande « pourquoi ? » pour avoir l'étude derrière un conseil.
 | Jours disponibles | |
 | Durée max par séance (semaine / week-end) | |
 | Vacances, déplacements | |
+| Trail : plus longue côte accessible, tapis, bâtons | |
 
 ## Préférences
 | Préférence | Détail | Revue le |
 |---|---|---|
-| Dosage côtes et descente | | |
+| Terrain et descente (trail) | | |
 
 ## État du démarrage
 Étape : 1/8 — <date>
@@ -168,8 +169,10 @@ Autres : sudation (L/h), tolérance digestive.
 Dernière séance analysée : <date> (check, bilan ou bilan de course ; le check suivant n'analyse que les séances clés postérieures)
 
 ## Plan macro
-| Bloc | Semaines | Phase | Qualité principale | Volume/sem. |
-|---|---|---|---|---|
+| Bloc | Semaines | Phase | Palier (trail) | Qualité principale | Qualité d'entretien | Volume/sem. |
+|---|---|---|---|---|---|---|
+
+Calcul des paliers (trail, sinon supprimer la ligne) : <km-effort>, <catégorie>, <niveau> · base <n> blocs : <paliers> · spécifique <n> blocs : <paliers, durée de fraction du palier 4 et sa source> · à la carte : palier précédent · affûtage : palier 4 + palier 3 raccourcis.
 
 Calcul de la sortie longue : départ <durée> (médiane des 4 semaines au <date>) · pic visé <durée> (borne : plafond 05.3 / 75 % de la course / contrainte) · <n> semaines de charge, <m> allégées · + <x> min par semaine, chaque hausse ≤ 1,10 × (pic inatteignable : <valeur atteinte>). Le bloc détaillé et les bilans suivent ce calcul ; un changement passe par une correction validée.
 
