@@ -141,7 +141,23 @@ Suites données le 28/11/2026 (ticket « Qualités par phase pour un trail », d
 | 05.6 | Marche : FC d'abord, repère ≈ 25 % (Giovanelli 2016 ; le fichier disait 15–20 %) ; marche en sortie longue dès 30 km-effort ; bâtons en option, gains et inconvénients dits (Giovanelli 2019–2026) | C — valeur de départ |
 | 05.10 | Descente en EF dès le bloc 1 : 10 min (hausse forte, ≥ 48 h avant une séance dure), +5 min jusqu'à 30, rythme par catégorie, jamais 3 semaines sans (Khassetarash 2023) ; dernière longue entre J-14 et J-10 | B (effet de répétition) — règle ; D (doses, rythme) — valeur de départ |
 
-Sources ajoutées : Sabater Pastor 2022, Coates 2021, Balducci 2017, Fornasiero 2018, Espeit 2026, Breiner 2019, Panthong 2026, Shepley 1992, Mujika & Padilla 2003, Jones & Kirby 2025, Giovanelli 2016–2026, Khassetarash 2023, Martínez-Navarro 2026, Lemire 2021b, Giandolini 2016 ; Koop et Uphill Athlete (**sources secondaires**). Suites ouvertes : qualités par phase pour la route (#56), dose des séances par qualité (#57).
+Sources ajoutées : Sabater Pastor 2022, Coates 2021, Balducci 2017, Fornasiero 2018, Espeit 2026, Breiner 2019, Panthong 2026, Shepley 1992, Mujika & Padilla 2003, Jones & Kirby 2025, Giovanelli 2016–2026, Khassetarash 2023, Martínez-Navarro 2026, Lemire 2021b, Giandolini 2016 ; Koop et Uphill Athlete (**sources secondaires**). Suites ouvertes : qualités par phase pour la route (#56, donnée ci-dessous), dose des séances par qualité (#57).
+
+Suites données le 29/11/2026 (ticket « Qualités par phase pour la route », décisions Q194–Q207, sources de [recherches/qualites-par-phase-route.md](recherches/qualites-par-phase-route.md)) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 04.12 | Même mécanique que le trail (04.11) : tableau par défaut, liste fermée, 4 paliers, à la carte = palier précédent de la ligne, même retiré comme principale ; terrain par catégorie | S — choix de conception |
+| 04.12 | Ligne selon la distance officielle : < 15 km / 15–25 km / > 25 km (5–10 km, semi, marathon) ; pas selon la durée estimée, qui bouge au recalage | S — choix de conception |
+| 04.12 | VMA au palier 2 pour toutes les distances : moteur majeur sur 3–5 km (Esfarjani 2007, Denadai 2006), secondaire au marathon (Billat 2001) ; 1 séance/sem. suffit (Billat 1999) | C — valeur de départ |
+| 04.12 | Palier 3 = qualité la plus proche de l'allure objectif sans s'y confondre : Seuil (5–10 km, marathon), Seuil haut (semi) ; seuil = déterminant (Grant 1997, Farrell 1979, Gordon 2017) | C (qualité) ; S (fixée par la ligne) |
+| 04.12, 05.5 | Effort spécifique = allure objectif (même qualité qu'en trail) ; marathon : en fin de sortie longue, qui devient la principale (durabilité, Smyth 2022 ; Haugen 2022) ; débutant marathon : séance courte, sortie longue en EF | C — valeur de départ ; D (débutant) |
+| 04.12, 01.8 | Affûtage route : effort spécifique en dernière séance (Spilsbury 2019) + palier 3, sauf 5–10 km : VMA (Houmard 1994, Shepley 1992, Spilsbury 2015) ; exception « deux séances à l'allure de course » retirée | C — valeur de départ |
+| 04.1, 04.12, 01.8 | Endurance de vitesse hors du tableau, sur demande (confirmé 5–10 km, principale) : effet seulement à volume réduit chez l'entraîné (Bangsbo, Iaia), fractions ≥ 4 min +2 % (Rosenblat 2020) | C — option sur demande |
+| 04.12 | Côtes longues = VMA ou Seuil haut en côte (Ferley 2014) ; endurance de force au sens strict non proposée sur route (aucune étude ; Kristoffersen 2014 à vélo : sans effet) | C — valeur de départ |
+| 04.12 | Pas de plafond de semaines au palier 4 (pratique publiée : ≈ 4 sem. 5–10 km, 6–8 marathon, **sources secondaires**) | D — valeur de départ |
+
+Sources ajoutées : Haugen 2022 (texte intégral), Billat 1999, Esfarjani & Laursen 2007, Denadai 2006, Grant 1997, Gordon 2017, Smyth 2022, Rosenblat 2020, Houmard 1994, Spilsbury 2015, 2019 ; Canova, Daniels, Hansons, Pfitzinger (**sources secondaires**). Suite ouverte : découpage du plan macro en phases et blocs (Q207).
 
 Exclu par l'utilisateur : tout conseil de transition vers des chaussures minimalistes. Hors périmètre (une ligne dans le fichier concerné) : altitude (04), surface de course et réglage du vélo (06), bicarbonate et vitamine D (09).
 

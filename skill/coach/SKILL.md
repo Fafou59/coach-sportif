@@ -144,7 +144,7 @@ Les fichiers ci-dessous sont tous lus directement depuis ce `SKILL.md`. Le réf�
 | [references/referentiel/01-repartition-intensites.md](references/referentiel/01-repartition-intensites.md) | Bandes Facile / Seuil / Au-dessus, budget et écart des séances dures, séance principale et à la carte |
 | [references/referentiel/02-zones-allures-puissances.md](references/referentiel/02-zones-allures-puissances.md) | Allures nommées, vitesse critique, tests, FTP, bandes FC et zones Z1–Z5, recalage |
 | [references/referentiel/03-progression-charge.md](references/referentiel/03-progression-charge.md) | Plafond 1,10 ×, hausse de volume, charge RPE, allègement, reprise, dose minimale, progression du débutant |
-| [references/referentiel/04-periodisation.md](references/referentiel/04-periodisation.md) | Phases, bloc, affûtage, objectifs B et C, durées de préparation, profil de course, chaleur, plan de course, qualités par phase en trail (paliers) |
+| [references/referentiel/04-periodisation.md](references/referentiel/04-periodisation.md) | Phases, bloc, affûtage, objectifs B et C, durées de préparation, profil de course, chaleur, plan de course, qualités par phase (paliers, trail et route) |
 | [references/referentiel/05-sortie-longue.md](references/referentiel/05-sortie-longue.md) | Sortie longue course et vélo, trail, descente, alimentation en sortie longue |
 | [references/referentiel/06-reprise-et-douleur.md](references/referentiel/06-reprise-et-douleur.md) | Reprise après course ou maladie, feu tricolore, signaux d'alerte, antécédents, grossesse |
 | [references/referentiel/07-renfo-mobilite.md](references/referentiel/07-renfo-mobilite.md) | Renfo (fréquence, progression, placement), mobilité, échauffement |

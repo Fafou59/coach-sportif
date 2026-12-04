@@ -60,7 +60,7 @@ Première partie du plan macro, consacrée aux qualités fondamentales : volume 
 _À éviter_ : foncier, phase générale
 
 **Palier** :
-Qualité principale d'un ou de plusieurs blocs dans l'escalier qui va du général au spécifique : 2 paliers en phase de base, 2 en phase spécifique ; l'à la carte reprend le palier précédent. Pour un trail : puissance en côte, VMA, Seuil haut ou Seuil, effort spécifique.
+Qualité principale d'un ou de plusieurs blocs dans l'escalier qui va du général au spécifique : 2 paliers en phase de base, 2 en phase spécifique ; l'à la carte reprend le palier précédent. Pour un trail : puissance en côte, VMA, Seuil haut ou Seuil, effort spécifique. Pour la route : puissance en côte, VMA, Seuil (5–10 km, marathon) ou Seuil haut (semi), effort spécifique.
 _À éviter_ : marche, étape (réservé aux étapes du démarrage), step
 
 **Qualité** :
@@ -111,16 +111,20 @@ Efforts à fond de 15 secondes au plus, avec récupération complète (au moins 
 _À éviter_ : sprint pour un effort de plus de 15 s (endurance de vitesse ou répétitions en côte), lignes droites (qui ne vont pas à fond)
 
 **Endurance de vitesse** :
-Répétitions à fond ou presque, d'environ 20 secondes à 1 min 30. Toujours une séance dure, jamais en séance à la carte ; possible en séance principale pour un confirmé qui prépare un 5–10 km.
+Répétitions à fond ou presque, d'environ 20 secondes à 1 min 30. Toujours une séance dure, jamais en séance à la carte ; hors du tableau par défaut, possible en séance principale à la demande d'un confirmé qui prépare un 5–10 km.
 _À éviter_ : endurance de force (sens Campus Coach), résistance
 
 **Endurance de force** :
-Travail musculaire prolongé contre une résistance : côtes (répétitions de plus de 15 s, donc séance dure), bondissements, vélo à basse cadence. Sa forme en côte (20–45 s, récupération ≥ 2 min) est la qualité « puissance en côte ».
+Travail musculaire prolongé contre une résistance : côtes (répétitions de plus de 15 s, donc séance dure), bondissements, vélo à basse cadence. Sa forme en côte (20–45 s, récupération ≥ 2 min) est la qualité « puissance en côte » ; des côtes de 1 à 5 min courues fort sont de la VMA ou du Seuil haut. Ce n'est pas une qualité de la liste.
 _À éviter_ : force-endurance, renfo spécifique
 
 **Puissance en côte** :
 Qualité : 6 à 10 répétitions de 20 à 45 s en côte raide, récupération d'au moins 2 min. Séance dure ; travail de force et de puissance, pas de VMA (le cœur redescend entre les répétitions).
 _À éviter_ : côtes courtes (trop vague), VMA en côte
+
+**Effort spécifique** :
+Qualité : tenir l'intensité de la course visée sur des durées proches de celles de la course. Sur route, à l'allure objectif ; en trail, à l'effort de course sur des montées calquées sur la course. Une seule qualité : la route et le trail n'en changent que la modalité.
+_À éviter_ : allure spécifique comme qualité à part (le mot reste pour la part d'allure objectif d'une sortie longue)
 
 **Séance principale** :
 Séance dure prioritaire de la semaine : elle porte la qualité du bloc et c'est elle qu'on protège en premier quand la semaine se complique.

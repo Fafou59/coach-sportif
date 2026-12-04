@@ -65,9 +65,11 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 - **Règle** : la sortie longue se court en EF. L'allure spécifique (Marathon, Semi) y est ajoutée en phase spécifique uniquement ; elle fait alors de la sortie une Séance dure (fichier 01).
 - **Valeur par défaut** :
   - Débutant : 100 % EF.
-  - Intermédiaire et confirmé, phase spécifique : sorties longues avec allure spécifique **selon le plan**, sans fréquence imposée ; repère quand on en programme : 20–40 % du temps en allure Marathon (ou Semi), souvent en fin de sortie.
-- **Indice** : D — valeur de départ.
-- **Niveau de preuve** : Faible. Pratique de coaching répandue (plans marathon publiés, **sources secondaires**), sans consensus sur la fréquence ; cohérent avec le budget de séances dures validé.
+  - Intermédiaire et confirmé : allure spécifique en sortie longue **au palier 4 d'un marathon seulement** (fichier 04 règle 12, décision Q204 du 29/11/2026) : la sortie longue est alors la séance principale de chaque semaine du palier ; repère : 20–40 % du temps en allure Marathon, en blocs de fin de sortie. Semi, 5–10 km : sortie longue en EF ; de l'allure semi en sortie longue est une préférence de l'athlète.
+  - Pendant l'affûtage : plus de sortie longue avec allure spécifique (fichier 04 règle 12).
+- **Indice** : D — valeur de départ ; C (allure marathon en fin de sortie longue : la dérive commence vers le 25e km et sépare les coureurs rapides des lents, Smyth 2022, 82 303 marathoniens ; non testé en essai).
+- **Niveau de preuve** : Faible. Pratique de coaching répandue (plans marathon publiés, **sources secondaires** ; élite : sortie longue de 30–40 km un peu plus lente que l'allure marathon, Haugen 2022), sans consensus sur la fréquence ; cohérent avec le budget de séances dures validé.
+- **Sources** : Smyth et al., 2022, *Sports Med* 52:2283–2295, doi:10.1007/s40279-022-01680-5 ; Haugen et al., 2022, *Sports Med Open* 8:46, doi:10.1186/s40798-022-00438-7.
 
 **6. Trail : D+ et marche en côte**
 - **Règle** :
@@ -167,7 +169,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 - **Seuil de marche en côte** : il dépend de la pente, de la vitesse et du niveau ; les données viennent de tapis à pente unique.
 - **Week-end choc** (deux sorties longues samedi + dimanche ; indice D — valeur de départ) : **retiré des méthodes proposées** le 16/11/2026. Aucune preuve directe d'efficacité ; arguments indirects non transposables (voir `recherches/week-end-choc-et-allures.md`). Si un athlète le demande, le coach l'accepte en expliquant l'absence de preuve, avec garde-fous : intermédiaire ou confirmé seulement, J2 compté dans la charge hebdomadaire, alimentation normale entre les deux jours.
 
-## Décisions validées (14/11/2026, révisées le 17/11/2026 et le 28/11/2026)
+## Décisions validées (14/11/2026, révisées le 17/11/2026, le 28/11/2026 et le 29/11/2026)
 
 | Paramètre | Recommandation |
 |---|---|
@@ -179,7 +181,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 | Unité de prescription | Durée (distance vérifiée seulement pour la règle 1,10 ×) ; durée + D+ en trail |
 | Plafonds de durée | Tableau de la règle 3, valeur de départ (marathon : 3 h ; jusqu'à 3 h 30 en course-marche au-delà de 4 h 30 visées, 17/11) |
 | Part du volume hebdomadaire | Indicateur, pas règle : repères par volume ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties (Q151, 28/11) |
-| Allure spécifique en sortie longue | Phase spécifique, selon le plan (pas de fréquence imposée), 20–40 % du temps, compte comme séance dure |
+| Allure spécifique en sortie longue | Palier 4 d'un marathon seulement (intermédiaire, confirmé), chaque semaine du palier, 20–40 % du temps en fin de sortie, compte comme séance dure et comme séance principale ; jamais pendant l'affûtage (29/11) |
 | Marche en côte (trail) | FC hors de la bande visée (critère principal), repère ≈ 25 % de pente ; marche active en sortie longue dès 30 km-effort ; bâtons en option, gains et inconvénients dits (Q180, 28/11) |
 | Week-end choc | Non proposé (aucune preuve) ; accepté à la demande de l'athlète avec garde-fous |
 | Sortie longue vélo (cyclosportive) | 75–100 % de la durée de l'épreuve, 3–4 semaines avant |
