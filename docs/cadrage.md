@@ -13,7 +13,7 @@ Les décisions prises après Q64 (Q65–Q88 : architecture du kit, carnet, conve
 
 ## 2. Architecture (ADR 0001 à 0003)
 - **Garmin** via missingmcp hébergé, un connecteur par athlète (Q8). Mode dégradé si le connecteur tombe : captures ou chiffres de l'athlète, séances données en texte (Q25).
-- **Pas de proactivité en Free** : le suivi quotidien est un **check** lancé par l'athlète (Q7, ADR 0001).
+- **Pas de proactivité en Free** : le suivi quotidien est un **check** lancé par l'athlète (Q7, ADR 0001). *Revu pour le forfait payant le 04/12/2026 : le check reste la base, une tâche planifiée est en option (ADR 0005, qui remplace 0001).*
 - **Carnet** = un Claude Doc par athlète, source de vérité de ce qui est décidé ; Garmin fait foi pour le planifié et le réalisé ; la mémoire Claude n'est qu'un complément (Q9, ADR 0002).
 - **Méthode en skills**, communs à tous ; le projet de chaque athlète ne contient qu'une instruction courte pointant vers son carnet, en précisant que le carnet est un Claude Doc et non un fichier Drive (Q10, T2, ADR 0003).
 - Découpage : **un seul skill `coach`** (ADR 0004, révise Q22) : `SKILL.md` porte l'aiguillage, les règles transverses et l'index ; procédures (démarrage, check, bilan, Garmin) et référentiel en fichiers annexes lus à la demande. Les anciens skills du compte sont désactivés pendant la répétition à blanc.
