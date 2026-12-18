@@ -159,6 +159,26 @@ Suites données le 29/11/2026 (ticket « Qualités par phase pour la route », d
 
 Sources ajoutées : Haugen 2022 (texte intégral), Billat 1999, Esfarjani & Laursen 2007, Denadai 2006, Grant 1997, Gordon 2017, Smyth 2022, Rosenblat 2020, Houmard 1994, Spilsbury 2015, 2019 ; Canova, Daniels, Hansons, Pfitzinger (**sources secondaires**). Suite ouverte : découpage du plan macro en phases et blocs (Q207).
 
+Suites données le 18/12/2026 (ticket « Dose des séances par qualité et progression dans un palier », décisions QD1–QD20, sources de [recherches/dose-des-seances.md](recherches/dose-des-seances.md) ; références vérifiées par recherche web sur les résumés, Europe PMC et Crossref inaccessibles) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 01.9 | Dose = temps cumulé à l'intensité, en minutes, partout ; tableau par défaut qualité × niveau, progression calculée ; autre choix = préférence | S — choix de conception |
+| 01.9 | Doses de la VMA : 6–8 / 8–12 / 12–18 min (12–24 min chez l'entraîné ; fractions ≥ 2 min et ≥ 15 min par séance, Wen 2019 ; 50–60 % du temps limite, Smith 2003, Laursen 2002) ; autres qualités : valeurs de pratique | C (VMA) ; D (autres) — valeur de départ |
+| 01.9 | Ratio effort / récupération fixe par qualité, la récupération n'est pas un levier ; récupération ≈ 2 min (Seiler & Hetlelid 2005) ; 30/30 trottiné, passif en préférence (Thevenet, Dupont) | C (VMA, 2 min) ; D (autres ratios) |
+| 01.9 | Progression : +1 répétition ou fraction allongée, pas ≤ 25 %, allure fixe dans le bloc ; fractions longues à temps cumulé égal (Seiler 2013) | C (fractions longues) ; D (pas de 25 %) |
+| 01.9 | Autorégulation : pas de hausse si la séance précédente n'est pas tenue ou si une métrique dérive (Nuuttila 2022) | C — valeur de départ |
+| 01.9, 04.3, 03.5 | Semaine allégée : même qualité, même allure, 60 % du temps cumulé (intensité gardée : Bosquet 2007, Hickson 1985) | C (intensité gardée) ; D (60 %, même qualité) |
+| 01.9 | Bloc suivant de même qualité : depuis le format de la semaine 2 ; nouveau palier : dose de départ | D — valeur de départ |
+| 01.9, 03.6 | Hausse de dose = petite hausse ; nouveau palier non plus | D — valeur de départ |
+| 01.9 | Pas de plafond en % du volume hebdomadaire (Daniels, **source secondaire**, non repris : contredit 01.7 ; progression de l'intensité pas plus blessante que celle du volume, Ramskov 2018) | S — choix de conception ; C (Ramskov) |
+| 01.9, 05.5 | Allure marathon : 20 → 40 % de la sortie longue, +10 points par semaine de charge, sans plafond en minutes | C (fin de sortie longue, Smyth 2022) ; D (valeurs) |
+| 01.8 | À la carte : Soutenue = dose de départ de sa qualité, Moyenne ≈ deux tiers, sans progression | D — valeur de départ |
+| 01.4 | 72 h après une descente rapide (force −9 à −10 % à J+2, Giandolini 2016) | C — valeur de départ |
+| 01.9 | Vélo : même tableau en temps, zones Coggan | D — valeur de départ |
+
+Sources ajoutées : Seiler 2013, Seiler & Hetlelid 2005, Wen 2019, Smith 2003, Laursen 2002, Billat 1994, Nuuttila 2022, Ramskov 2018 ; Daniels (**source secondaire**). Suite ouverte : dose des séances en affûtage (« raccourci », 04.11 et 04.12).
+
 Exclu par l'utilisateur : tout conseil de transition vers des chaussures minimalistes. Hors périmètre (une ligne dans le fichier concerné) : altitude (04), surface de course et réglage du vélo (06), bicarbonate et vitamine D (09).
 
 L'audit ci-dessous est conservé tel quel, comme instantané du 16/11/2026. Ses identifiants suivent l'ancienne numérotation : « 03.9 » y désigne le D+ en trail (aujourd'hui dans le tableau des décisions du fichier 03) et « 05.10 » le week-end choc (aujourd'hui dans « Ce qui ne fait pas consensus » du fichier 05) ; les règles 03.9 et 05.10 actuelles sont celles du tableau ci-dessus.

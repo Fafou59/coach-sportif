@@ -44,7 +44,8 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 - **Règle** : un Bloc = 2 à 3 semaines de charge progressive, puis 1 semaine allégée (fichier 03 règle 5). Chaque Bloc a une qualité principale et une qualité d'entretien.
 - **Valeur par défaut** :
   - 3 + 1 pour tous (révisé le 17/11/2026) ; 2 + 1 sur critère observé : récupération lente (allègements anticipés répétés, métriques qui dérivent), après un Imprévu, ou débutant chez qui une récupération lente est observée. L'âge seul n'est pas un critère.
-  - Semaine allégée : −20 à −40 % de volume, intensité gardée mais réduite. Les allures nommées sont recalées en fin de Bloc, sans plafond (fichier 02 règle 10).
+  - Semaine allégée : −20 à −40 % de volume, intensité maintenue : même qualité, même allure, 60 % du temps cumulé de la dernière semaine de charge (fichier 01 règle 9, décision QD5 du 18/12/2026). Les allures nommées sont recalées en fin de Bloc, sans plafond (fichier 02 règle 10) ; elles restent fixes pendant le Bloc.
+  - Dose de chaque séance dure et progression d'une semaine à l'autre : fichier 01 règle 9.
   - Une seule hausse forte par semaine (fichier 03 règle 6).
 - **Indice** : D — valeur de départ.
 - **Niveau de preuve** : Faible. Convention de pratique ; le consensus du CIO sur la charge demande d'individualiser sans fixer de cycle (Soligard et al., 2016). Aucun essai ne compare 2:1 et 3:1 chez l'amateur, d'après ce qui a été trouvé.
@@ -198,6 +199,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 
   - **Niveau** : le budget de séances dures du fichier 01 (règle 3) décide où l'escalier commence : bloc 1 (confirmé) ; bloc 2 (intermédiaire : bloc 1 en sprints en côte, règle 1) ; premier bloc avec une séance dure (débutant, sans à la carte). Débutant sur un trail de 30 km-effort ou plus (déconseillé, règle 7) qui maintient son objectif : principale de la phase spécifique = sortie longue avec D+, sans autre séance dure.
   - **À la carte** (si l'athlète y a droit) : le palier précédent de la ligne du tableau, même s'il a été retiré comme principale (phase courte) ; au palier 1, le palier suivant.
+  - **Dose** de chaque palier (format, récupération, progression dans le bloc et d'un bloc à l'autre) : fichier 01 règle 9.
   - **Effort spécifique (palier 4)** :
     - durée d'une fraction = **médiane** des durées estimées des montées principales du Profil de course (règle 8), bornée entre **3 et 30 min** ;
     - médiane sous 3 min, ou aucune montée principale : **séance continue sur parcours vallonné** à l'effort de course ;
@@ -252,6 +254,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
   - **Affûtage** (règle 4) : principale = effort spécifique raccourci, **dernière** séance d'intensité avant la course ; à la carte = palier 3 raccourci, plus rapide que l'allure objectif, **sauf ligne 5–10 km** : VMA raccourcie, placée tôt dans l'affûtage (le Seuil y est plus lent que l'allure de course). Marathon : allure marathon en séance courte, plus de sortie longue avec allure marathon pendant l'affûtage.
   - **Nombre de semaines au palier 4** : pas de plafond ; les blocs en plus vont au palier 4 (règle 11). Pratique publiée : ≈ 4 semaines d'allure de course pour un 5–10 km, 6–8 pour un marathon (**sources secondaires**).
   - **Endurance de vitesse** : hors du tableau. Sur demande d'un confirmé qui prépare un 5–10 km, en séance principale seulement, jamais en à la carte (fichier 01 règle 8).
+  - **Dose** : fichier 01 règle 9 (allure 5 km, 10 km et semi par fractions ; allure marathon de 20 à 40 % de la sortie longue).
   - **Côtes longues** : pas une qualité. Courues fort (1–5 min), ce sont de la VMA ou du Seuil haut en côte, la même qualité qu'à plat (Ferley 2014) ; l'endurance de force au sens strict (montées lestées, bondissements) n'est pas proposée sur route : aucune étude chez le coureur, et le travail à basse cadence est resté sans effet à vélo (Kristoffersen 2014).
 - **Indice** : C (VMA au palier 2 : moteur majeur sur 3–5 km, Esfarjani, Denadai, secondaire au marathon, Billat 2001 ; Seuil au palier 3, Grant, Farrell ; allure marathon en fin de sortie longue, durabilité, Smyth 2022 ; affûtage plus rapide que l'allure de course, Shepley, Houmard, Spilsbury 2015 ; dernière séance à l'allure de course, Spilsbury 2019) — valeur de départ ; D (escalier, puissance en côte au palier 1, ordre, bornes de distance, marathon débutant) — valeur de départ ; S (palier 3 fixé par la ligne, pas par les allures : mêmes données, mêmes chiffres) — choix de conception.
 - **Niveau de preuve** : Faible. Aucun essai sur route ne compare des contenus de phase ou des ordres de qualités chez l'amateur ; aucun essai sur des séances à l'allure semi ou marathon.
@@ -288,14 +291,14 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 - **Qualités d'un trail** : aucun essai ne compare des contenus de phase ou des enchaînements de qualités pour un trail ; côtes courtes contre côtes longues, D+ d'entraînement et affûtage propre au trail ne sont pas étudiés. L'escalier de la règle 11 suit la pratique publiée (**sources secondaires**).
 - **Qualités sur route** : aucun essai ne compare des ordres de qualités chez le coureur sur route ; la pratique publiée diverge sur le côté rapide du marathon (Canova, Daniels et l'élite : VMA puis seuil ; Pfitzinger : seuil puis VMA). Affûtage : plus vite que l'allure de course (Shepley, Houmard, Spilsbury 2015) ou dernière séance à l'allure de course (Spilsbury 2019) ; la règle 12 garde les deux, dans cet ordre.
 
-## Décisions validées (14/11/2026, révisées le 17/11/2026, le 28/11/2026 et le 29/11/2026)
+## Décisions validées (14/11/2026, révisées le 17/11/2026, le 28/11/2026, le 29/11/2026 et le 18/12/2026)
 
 | Paramètre | Recommandation |
 |---|---|
 | Modèle par défaut | Général → spécifique → affûtage ; base = volume facile + vitesse + force ; spécifique polarisé possible chez le confirmé |
 | Vitesse en base par niveau | Intermédiaire : sprints en côte ≤ 15 s hors budget (répétitions > 15 s = séance dure) ; confirmé : séances dures de l'escalier dès le bloc 1 ; endurance de vitesse sur demande seulement (confirmé 5–10 km, séance principale) (17/11, révisé le 29/11) |
 | Bloc concentré d'intensité (Rønnestad) | Non par défaut ; option confirmé, 3 séances dures/7 j max, 1 fois par Plan macro |
-| Structure du Bloc | 3 + 1 pour tous ; 2 + 1 sur critère observé (récupération lente, Imprévu, débutant si observé) (17/11) |
+| Structure du Bloc | 3 + 1 pour tous ; 2 + 1 sur critère observé (récupération lente, Imprévu, débutant si observé) (17/11) ; semaine allégée : même qualité, même allure, 60 % du temps cumulé (18/12) |
 | Affûtage | 7–10 / 10–14 / 14–21 j selon la distance, volume −40 à −60 %, intensité maintenue |
 | Course B | Mini-affûtage 3–5 j, compte comme séance dure, 3–6 semaines avant l'objectif A (≥ 2 pour un 10 km) |
 | Écart entre deux objectifs A | Tableau de la règle 6, sinon proposer de rétrograder l'un en B |

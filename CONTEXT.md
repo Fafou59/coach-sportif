@@ -134,6 +134,10 @@ _À éviter_ : séance clé (sens plus large), fractionné principal, séance ve
 Seconde séance dure facultative, choisie par l'athlète dans un menu (Aucune, Légère, Moyenne, Soutenue) dont toutes les options respectent les garde-fous ; seule l'option validée est créée dans la montre.
 _À éviter_ : séance complémentaire, fractionné bonus
 
+**Dose** :
+Temps cumulé d'une séance dure à l'intensité de sa qualité, récupérations exclues, en minutes (ex. 3 × 8 min au Seuil = 24 min). Elle se lit avec le ratio effort / récupération de la qualité, qui fixe la récupération ; elle monte par petites hausses dans un bloc, à allure fixe.
+_À éviter_ : volume de fractionné, charge de la séance (la charge est RPE × durée), kilomètres de fractionné
+
 **Bande FC** :
 Une des trois cibles de fréquence cardiaque des séances : Facile, Seuil ou Au-dessus. À distinguer des zones Z1–Z5 de Garmin, qui servent seulement à l'analyse. Les trois bandes nomment aussi les 3 intensités du modèle de Seiler : Facile (sous le 1er seuil), Seuil (entre les seuils), Au-dessus (au-dessus du 2e seuil). La répartition 80/20 se lit en temps en bande Facile (Z1 + Z2 de Friel en course, de Coggan à vélo).
 _À éviter_ : zone (réservé à Z1–Z5), zone cible, Z1/Z2/Z3 pour le modèle de Seiler

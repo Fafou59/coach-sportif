@@ -78,7 +78,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **5. Semaines d'allègement**
 - **Règle** : programmer une semaine allégée régulièrement, ou plus tôt si des signaux d'alerte apparaissent.
 - **Valeur par défaut** :
-  - Une semaine allégée toutes les 3–4 semaines, avec 20–40 % de volume en moins et l'intensité maintenue mais réduite.
+  - Une semaine allégée toutes les 3–4 semaines, avec 20–40 % de volume en moins et l'intensité maintenue : même qualité, même allure, moins de temps cumulé (fichier 01 règle 9).
   - Allègement anticipé si l'un de ces signaux apparaît :
     - douleur qui modifie la foulée ;
     - RPE anormalement haute sur au moins 2 séances faciles ;
@@ -93,6 +93,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **6. Une seule variable à la fois**
 - **Règle** (révisée le 17/11/2026) : sur une même semaine, éviter d'augmenter fortement à la fois le volume, la sortie longue et l'intensité (ou le dénivelé en trail).
 - **Valeur par défaut** : une seule hausse **forte** par semaine (ex. ajouter une séance dure, monter le volume de plus de 10 %, monter la sortie longue de plus de 10 % ou de plus de 15 min). Les petites hausses (lignes droites, renfo d'apprentissage, + 5–10 % de volume, sortie longue + 10 % au plus **et** + 15 min au plus, Q148 du 28/11/2026) peuvent coexister avec elle.
+  - **Dose des séances dures** (QD4 du 18/12/2026) : une hausse de dose de la règle 9 du fichier 01 (pas de 25 % au plus) est une petite hausse ; le premier bloc d'un nouveau palier, qui repart d'une dose de départ, n'est pas une hausse forte.
   - **Reprise après course** (Q157 du 28/11/2026) : avant le retour de l'intensité, les montées du tableau de reprise (fichier 06, règle 1) ne comptent pas comme hausses fortes ; la semaine du retour de l'intensité, l'intensité est la seule hausse forte ; ensuite, la règle s'applique sans exception.
 - **Indice** : D — valeur de départ.
 - **Niveau de preuve** : Faible. C'est une déduction logique des règles 1 et 2 et une pratique de coaching courante, sans essai dédié. Fredette et al. (2022) soulignent les interactions entre paramètres d'entraînement.
