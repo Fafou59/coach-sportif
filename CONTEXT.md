@@ -52,12 +52,20 @@ Parcours d'entrée d'un athlète, en étapes courtes sauvegardées dans le carne
 _À éviter_ : onboarding, questionnaire
 
 **Plan macro** :
-Vue d'ensemble de la saison jusqu'à l'objectif principal : succession des blocs, qualité travaillée et volume par semaine.
+Vue d'ensemble de la saison jusqu'à l'objectif principal : succession des blocs, qualité travaillée et volume par semaine. Il se découpe en phase de base, phase spécifique et affûtage ; ce découpage est calculé, pas choisi.
 _À éviter_ : plan global, programme
 
 **Phase de base** :
 Première partie du plan macro, consacrée aux qualités fondamentales : volume en endurance qui progresse (jamais réduit au profit de la vitesse), force (renfo) et vitesse courte (lignes droites). Suivie de la phase spécifique puis de l'affûtage.
 _À éviter_ : foncier, phase générale
+
+**Phase spécifique** :
+Partie du plan macro entre la phase de base et l'affûtage, consacrée aux qualités proches de la course : le palier 3, puis l'effort spécifique. Elle compte toujours ses deux derniers blocs.
+_À éviter_ : phase de préparation, bloc spécifique
+
+**Affûtage** :
+Dernières semaines avant l'objectif A, semaine de course comprise : volume réduit, intensité gardée. Il tient lieu de semaine d'allègement au dernier bloc.
+_À éviter_ : taper, relâchement
 
 **Palier** :
 Qualité principale d'un ou de plusieurs blocs dans l'escalier qui va du général au spécifique : 2 paliers en phase de base, 2 en phase spécifique ; l'à la carte reprend le palier précédent. Pour un trail : puissance en côte, VMA, Seuil haut ou Seuil, effort spécifique. Pour la route : puissance en côte, VMA, Seuil (5–10 km, marathon) ou Seuil haut (semi), effort spécifique.
@@ -68,7 +76,7 @@ Ce qu'une séance dure développe, choisi dans une liste fermée : puissance en 
 _À éviter_ : séance qualité, VMA en côte comme qualité à part
 
 **Bloc** :
-Unité de planification : 2 à 3 semaines de charge suivies d'une semaine d'allègement. Un bloc est détaillé séance par séance et validé à son démarrage.
+Unité de planification : 2 à 3 semaines de charge suivies d'une semaine d'allègement ; en tête de plan, un bloc peut être plus court, et le dernier bloc enchaîne sur l'affûtage sans semaine d'allègement. Un bloc est détaillé séance par séance et validé à son démarrage.
 _À éviter_ : cycle, mésocycle
 
 **Semaine-type** :

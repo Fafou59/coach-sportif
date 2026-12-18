@@ -89,6 +89,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Adaptation** (révisée le 17/11/2026) :
   - Par défaut, pour tous : toutes les 4 semaines (Bloc 3 + 1, fichier 04 règle 3).
   - Toutes les 3 semaines (Bloc 2 + 1) sur critère observé : récupération lente (allègements anticipés répétés, métriques qui dérivent), après un Imprévu, ou débutant chez qui une récupération lente est observée. L'âge seul n'est pas un critère.
+  - Place des semaines allégées dans le plan : découpage calculé (fichier 04 règle 13). Des blocs plus courts en tête ajustent le compte des semaines ; le dernier bloc n'a pas de semaine allégée, l'affûtage en tient lieu (décisions du 18/12/2026).
 
 **6. Une seule variable à la fois**
 - **Règle** (révisée le 17/11/2026) : sur une même semaine, éviter d'augmenter fortement à la fois le volume, la sortie longue et l'intensité (ou le dénivelé en trail).

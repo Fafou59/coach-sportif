@@ -155,9 +155,25 @@ Suites données le 29/11/2026 (ticket « Qualités par phase pour la route », d
 | 04.12, 01.8 | Affûtage route : effort spécifique en dernière séance (Spilsbury 2019) + palier 3, sauf 5–10 km : VMA (Houmard 1994, Shepley 1992, Spilsbury 2015) ; exception « deux séances à l'allure de course » retirée | C — valeur de départ |
 | 04.1, 04.12, 01.8 | Endurance de vitesse hors du tableau, sur demande (confirmé 5–10 km, principale) : effet seulement à volume réduit chez l'entraîné (Bangsbo, Iaia), fractions ≥ 4 min +2 % (Rosenblat 2020) | C — option sur demande |
 | 04.12 | Côtes longues = VMA ou Seuil haut en côte (Ferley 2014) ; endurance de force au sens strict non proposée sur route (aucune étude ; Kristoffersen 2014 à vélo : sans effet) | C — valeur de départ |
-| 04.12 | Pas de plafond de semaines au palier 4 (pratique publiée : ≈ 4 sem. 5–10 km, 6–8 marathon, **sources secondaires**) | D — valeur de départ |
+| 04.12 | Pas de plafond de semaines au palier 4 (pratique publiée : ≈ 4 sem. 5–10 km, 6–8 marathon, **sources secondaires**) ; remplacé le 18/12/2026 : palier 4 = dernier bloc (04.13) | D — valeur de départ |
 
-Sources ajoutées : Haugen 2022 (texte intégral), Billat 1999, Esfarjani & Laursen 2007, Denadai 2006, Grant 1997, Gordon 2017, Smyth 2022, Rosenblat 2020, Houmard 1994, Spilsbury 2015, 2019 ; Canova, Daniels, Hansons, Pfitzinger (**sources secondaires**). Suite ouverte : découpage du plan macro en phases et blocs (Q207).
+Sources ajoutées : Haugen 2022 (texte intégral), Billat 1999, Esfarjani & Laursen 2007, Denadai 2006, Grant 1997, Gordon 2017, Smyth 2022, Rosenblat 2020, Houmard 1994, Spilsbury 2015, 2019 ; Canova, Daniels, Hansons, Pfitzinger (**sources secondaires**). Suite ouverte : découpage du plan macro en phases et blocs (Q207, donnée ci-dessous).
+
+Suites données le 18/12/2026 (ticket « Découpage du plan macro en phases et en blocs », décisions Q208–Q219, sources de [recherches/decoupage-phases-et-blocs.md](recherches/decoupage-phases-et-blocs.md)) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 04.13 | Découpage calculé, écrit au Carnet (« Calcul du découpage ») ; semaines du lundi au dimanche, semaine 0 hors découpage, semaine 1 = bloc 1 après une course A | S — choix de conception |
+| 04.4, 04.13 | Affûtage en semaines entières, bornes hautes : 1 (route < 15 km, cyclosportive), 2 (semi, trail < 30 km-effort), 3 (marathon, trail ≥ 30 km-effort, ultra), quel que soit le niveau ; trail classé en km-effort (le fichier disait « trail < 40 km ») | C (durées) ; S (semaines entières) |
+| 04.3, 04.13 | Dernier bloc sans semaine allégée, l'affûtage en tient lieu : affûtage plus efficace après une surcharge (Wang 2023) ; pic de volume 3,6–4,4 sem. avant la course dans 92 plans (Knopp 2024) | C — valeur de départ |
+| 04.3, 03.5, 04.13 | Semaines qui ne tombent pas juste : k = ⌈(W+1)/4⌉ blocs, blocs 2 + 1 en tête (1 + 1 pour un athlète en 2 + 1) ; nouvel usage des blocs courts, pour ajuster le compte | D — valeur de départ |
+| 04.1, 04.13 | Calcul à rebours : 2 blocs de phase spécifique pour tous, la base prend le reste, au moins 1 bloc (Lydiard, Koop, Daniels, **sources secondaires**) ; proportions 40–60 % / 30–50 % devenues des repères ; « confirmé = phase spécifique plus longue » retiré (Q213 : 8 semaines d'allure 5 km, deux fois la pratique) | D — valeur de départ |
+| 04.11, 04.12 | Paliers ⌊n/2⌋ puis ⌈n/2⌉ par phase, au lieu de « blocs en plus au dernier palier » (identique jusqu'à 3 blocs ; plateau de la VO2max à ≈ 3 sem., Hickson 1981) ; palier 4 = dernier bloc, ce qui remplace « pas de plafond au palier 4 » | D — valeur de départ |
+| 04.11, 06.1 | Après une Reprise après course A, l'escalier de l'intermédiaire commence au bloc 1 | D — valeur de départ |
+| 04.13, 06.1 | Course B : aucun bloc déplacé ; une semaine allégée prévue sert de récupération | D — valeur de départ |
+| 04.13 | Nouveau découpage seulement si la date ou la distance de l'objectif A change, ou au passage en 2 + 1 (ou au retour en 3 + 1) ; blocs faits gardés, jamais de palier en arrière | S — choix de conception |
+
+Sources ajoutées : Hickson 1981, Wen 2019, Aubry 2014, Hug 2014 ; Knopp 2024 (déjà au fichier 05) ; Daniels, Lydiard, Pfitzinger, Higdon, Koop (**sources secondaires**).
 
 Exclu par l'utilisateur : tout conseil de transition vers des chaussures minimalistes. Hors périmètre (une ligne dans le fichier concerné) : altitude (04), surface de course et réglage du vélo (06), bicarbonate et vitamine D (09).
 

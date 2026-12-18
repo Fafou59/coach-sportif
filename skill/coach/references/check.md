@@ -85,7 +85,7 @@ Ensuite, dans le **même message** :
 1. Tableau prévu → proposé pour les jours touchés.
 2. **Carnet, sans attendre ni demander** (orange, rouge, maladie, signal d'alerte, séances suspendues) : ligne dans « Imprévus ouverts » (date, quoi, feu ou symptômes, conduite, condition de clôture), séances touchées marquées dans le bloc en cours, ligne au journal des décisions. Annonce-le en une ligne. Cela vaut même en attendant l'avis d'un professionnel de santé : c'est justement ce que la conversation suivante doit savoir.
 3. Bloc ✅ GO requis pour Garmin ; après GO : date déplacée = `reschedule_workout` ; séance changée = suppression puis recréation (garmin.md).
-4. Un imprévu est un critère pour un prochain bloc en 2 + 1 (référentiel 03, règle 5).
+4. Un imprévu est un critère pour passer en 2 + 1 à la prochaine fin de bloc, avec un nouveau découpage des semaines restantes (référentiel 03, règle 5 ; 04, règle 13 ; bilan.md, fin de bloc).
 
 Suivi : douleur orange ou rouge réévaluée à chaque check ; orange depuis plus de 2 semaines = professionnel de santé. Clôture (douleur verte, retour des séances dures autorisé) : ligne déplacée vers le journal avec la date.
 
