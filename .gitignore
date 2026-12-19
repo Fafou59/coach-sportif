@@ -8,3 +8,6 @@ dist/
 
 # Worktrees des agents
 .claude/
+
+# Caches Python
+__pycache__/

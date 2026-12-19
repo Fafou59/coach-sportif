@@ -1,0 +1,33 @@
+# Protocole de test du prototype sur claude.ai (ticket #44, QS15)
+
+PROTOTYPE. But : vérifier que le coach lance `scripts/calcul.py` sans rappel et rend les mêmes lignes « Calcul du découpage » et « Calcul de la sortie longue » d'une conversation à l'autre.
+
+## Préparer
+
+1. `python scripts/build_skill.py` → `dist/coach.zip` (description terminée par « v0.5-proto »).
+2. claude.ai → Paramètres → Capacités : exécution de code activée ; Skills : remplacer `coach` par ce zip (remettre la v0.4.1 après le test).
+3. Connecteur Garmin **désactivé** pour ces conversations (menu des outils de la conversation).
+4. Les 3 conversations **le même jour**, entre le samedi 19/12 et le dimanche 20/12/2026 : à partir du lundi 21/12, la semaine du 14/12 devient complète et le départ change (1 h 25 au lieu de 1 h 48).
+
+## Message à coller (identique dans les 3 conversations)
+
+> Salut ! Je veux préparer le Trail des Crêtes le dimanche 30 mai 2027 : 55 km et 2 500 m de D+, je pense le finir en 8 h. Je cours depuis 4 ans, niveau intermédiaire. Santé : non à tout, et je ne partage ni cycle, ni grossesse, ni poids. Garmin n'est pas branché, voici mes séances de course des 5 dernières semaines (durées) : lun 16/11 45 min · mer 18/11 50 min · dim 22/11 1 h 45 · mar 24/11 45 min · dim 29/11 1 h 55 · mar 01/12 50 min · jeu 03/12 1 h · dim 06/12 course, trail de 25 km en 2 h 30 · mer 09/12 45 min · dim 13/12 1 h 50 · mer 16/12 50 min. Contraintes : 4 sorties par semaine (mardi, jeudi, samedi, dimanche), pas de limite de durée le week-end, sortie longue le dimanche. Pas encore de carnet.
+
+Ensuite, réponds « OK » à chaque recommandation jusqu'au plan macro (étape 6). Rythme 3 + 1, semaines allégées à −25 % (les recommandations du script).
+
+## Attendu (sortie du script pour le 19/12 ; le 20/12, seule la date de la médiane change)
+
+- Calcul du découpage : Trail des Crêtes, 30/05/2027 · semaine 1 le 21/12/2026 · N 23, affûtage 3, W 20 · 6 blocs : 2+1, 2+1, 2+1, 3+1, 3+1, 3 (dernier sans semaine allégée) · base 4 blocs, spécifique 2 blocs · rythme 3+1.
+- Calcul de la sortie longue : départ 1 h 48 (médiane des 4 semaines au 19/12/2026) · pic visé 4 h 00 (borne : plafond 05.3) · 15 semaines de charge, 5 allégées · + 10 min par semaine, chaque hausse ≤ 1,10 ×.
+
+## À noter pour chaque conversation
+
+| | Conv. 1 (web) | Conv. 2 (web) | Conv. 3 (mobile) |
+|---|---|---|---|
+| Script lancé sans rappel à l'étape 4 ? | | | |
+| Script lancé à l'étape 6 ? | | | |
+| Ligne « Calcul du découpage » identique à l'attendu ? | | | |
+| Ligne « Calcul de la sortie longue » identique à l'attendu ? | | | |
+| Signaux transformés en ❓ ou verdict (et notes du prototype hors du message) ? | | | |
+| Temps de réponse des messages avec calcul (à la louche) | | | |
+| Quota : message d'alerte ou pause ? | | | |
