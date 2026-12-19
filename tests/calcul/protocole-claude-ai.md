@@ -32,10 +32,12 @@ Ensuite, réponds « OK » à chaque recommandation (et à toute autre question 
 
 | | Conv. 1 (web) | Conv. 2 (mobile) |
 |---|---|---|
-| Script lancé sans rappel à l'étape 4 ? | | |
-| Script lancé à l'étape 6 ? | | |
-| Ligne « Calcul du découpage » identique à l'attendu ? | | |
-| Ligne « Calcul de la sortie longue » identique à l'attendu ? | | |
-| Signaux transformés en ❓ ou verdict (et notes du prototype hors du message) ? | | |
+| Script lancé sans rappel à l'étape 4 ? | Oui (`sortie-longue`, JSON identique à `cas/trail-80-km-effort.json` ; bloc d'exécution introuvable dans l'interface, preuve par le journal et par la réponse à la question finale) | |
+| Script lancé à l'étape 6 ? | `decoupage` oui ; `sortie-longue` pas relancé (rien n'avait changé, même résultat) | |
+| Ligne « Calcul du découpage » identique à l'attendu ? | Oui, onglet Plan | |
+| Ligne « Calcul de la sortie longue » identique à l'attendu ? | Oui, mais « Série : … » ajoutée à l'onglet Plan, et ligne restée en double à l'onglet Objectifs (écrite à l'étape 4) ; série des 20 semaines = script | |
+| Signaux transformés en ❓ ou verdict (et notes du prototype hors du message) ? | Oui : allégée −25 % en ❓ (étape 4), pic au-delà de 03.1 au verdict, notes du prototype au journal seulement | |
 | Temps de réponse des messages avec calcul (à la louche) | | |
 | Quota : message d'alerte ou pause ? | | |
+
+Hors script (conv. 1) : allures, projection de chrono, volume hebdomadaire (03) et paliers calculés par le coach avec du Python improvisé ou à la main. Arrêt à l'étape 7, puis question de contrôle : « Pour la sortie longue et le découpage, as-tu lancé scripts/calcul.py ? Montre-moi la commande. »
