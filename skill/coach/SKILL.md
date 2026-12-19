@@ -144,7 +144,7 @@ Les fichiers ci-dessous sont tous lus directement depuis ce `SKILL.md`. Le réf�
 | [references/referentiel/01-repartition-intensites.md](references/referentiel/01-repartition-intensites.md) | Bandes Facile / Seuil / Au-dessus, budget et écart des séances dures, séance principale et à la carte, dose des séances dures (format, récupération, progression) |
 | [references/referentiel/02-zones-allures-puissances.md](references/referentiel/02-zones-allures-puissances.md) | Allures nommées, vitesse critique, tests, FTP, bandes FC et zones Z1–Z5, recalage |
 | [references/referentiel/03-progression-charge.md](references/referentiel/03-progression-charge.md) | Plafond 1,10 ×, hausse de volume, charge RPE, allègement, reprise, dose minimale, progression du débutant |
-| [references/referentiel/04-periodisation.md](references/referentiel/04-periodisation.md) | Phases, bloc, affûtage, objectifs B et C, durées de préparation, profil de course, chaleur, plan de course, qualités par phase (paliers, trail et route) |
+| [references/referentiel/04-periodisation.md](references/referentiel/04-periodisation.md) | Phases, bloc, découpage du plan macro, affûtage, objectifs B et C, durées de préparation, profil de course, chaleur, plan de course, qualités par phase (paliers, trail et route) |
 | [references/referentiel/05-sortie-longue.md](references/referentiel/05-sortie-longue.md) | Sortie longue course et vélo, trail, descente, alimentation en sortie longue |
 | [references/referentiel/06-reprise-et-douleur.md](references/referentiel/06-reprise-et-douleur.md) | Reprise après course ou maladie, feu tricolore, signaux d'alerte, antécédents, grossesse |
 | [references/referentiel/07-renfo-mobilite.md](references/referentiel/07-renfo-mobilite.md) | Renfo (fréquence, progression, placement), mobilité, échauffement |
@@ -160,7 +160,7 @@ Les fichiers ci-dessous sont tous lus directement depuis ce `SKILL.md`. Le réf�
 | Imprévu | Repères, Plan, Notes (+ Athlète si douleur) | 06 ; 03 (règles 8 et 9) ; 08 (règle 7) |
 | Bilan express | Repères, Plan, Notes | 01 (règle 8), 08 |
 | Bilan du dimanche | Tous sauf Archives | 01, 03, 05, 07, 08 ; 06 si douleur ; 09 si sortie de plus de 75 min |
-| Fin de bloc | Tous sauf Archives | En plus : 02 (règle 10), 04 (règle 3) |
+| Fin de bloc | Tous sauf Archives | En plus : 02 (règle 10), 04 (règles 3 et 13) |
 | Course à J-7 | Objectifs, Repères, Plan | 04 (règles 9 et 10), 09 (règle 10), 06 (règle 9) |
 | Bilan de course | Objectifs, Repères, Plan | 06 (règle 1), 03 (règle 8), 02 (règle 10), 04 |
 | Séances Garmin | Repères, Plan | 02 (bandes FC, tableaux A et B), 09 (règle 1) |

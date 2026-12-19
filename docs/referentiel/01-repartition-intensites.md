@@ -138,7 +138,7 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
   - **Semaine allégée** : même qualité, même allure, même fraction que la dernière semaine de charge, **60 %** de son temps cumulé, arrondi à la répétition inférieure, au moins 2 (fichier 04 règle 3).
   - **Bloc suivant, même qualité** : les allures viennent d'être recalées ; le bloc repart du format de sa **semaine 2** du bloc précédent, puis la progression reprend.
   - **Nouveau palier** : dose de départ de la nouvelle qualité, au niveau de l'athlète.
-  - **Affûtage** (décisions QA1–QA10 du 19/12/2026, voir `recherches/dose-affutage.md`) : l'affûtage n'est pas un bloc, la dose n'y fait que baisser. **Dose d'affûtage** = un pourcentage d'une dose de référence, selon le rang de la semaine calendaire (lundi à dimanche) comptée depuis la course, quelle que soit la durée de l'affûtage (fichier 04 règle 4) :
+  - **Affûtage** (décisions QA1–QA10 du 19/12/2026, voir `recherches/dose-affutage.md`) : l'affûtage n'est pas un bloc, la dose n'y fait que baisser. **Dose d'affûtage** = un pourcentage d'une dose de référence, selon le rang de la semaine calendaire (lundi à dimanche) comptée depuis la course, quelle que soit la durée de l'affûtage :
 
     | Semaine | Dose d'affûtage | Séances dures |
     |---|---|---|
@@ -146,7 +146,7 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
     | A-2 | 60 % | autant que dans le bloc ; 5–10 km : la VMA à la carte se place ici (fichier 04 règle 12) |
     | A-1 (semaine de la course) | 40 % | la principale seule, à **J-4**, puis EF et lignes droites ; la course compte comme séance dure |
 
-    Une semaine en partie dans l'affûtage (ex. 10 j : A-1 et la fin de A-2) suit la ligne de son rang. J-4 se compte en jours : une course un mardi met la dernière séance dure en A-2.
+    L'affûtage compte 1, 2 ou 3 semaines entières (fichier 04 règles 4 et 13) : un affûtage d'une semaine n'a que A-1. J-4 se compte en jours : une course un mardi met la dernière séance dure en A-2.
     - **Référence (100 %)** : principale = temps cumulé de la **dernière semaine de charge** du palier 4, jamais une semaine allégée ; à la carte = sa dose **Soutenue** (règle 8), à la qualité fixée par le fichier 04 (règles 11 et 12).
     - **Allure** : celle du dernier bloc.
     - **Format** : même fraction que la référence, moins de répétitions (entier inférieur) ; s'il en reste moins de 2 : **2 fractions de la moitié** du temps cumulé (trail : au moins 3 min). Marathon et trail de plus de 60 km-effort : l'effort spécifique quitte la sortie longue (fichier 05 règle 5) et passe en **séance courte** : EF puis un bloc continu, arrondi à 5 min ; référence = temps à l'effort spécifique de la dernière sortie longue de charge. Ex. semi, intermédiaire, référence 4 × 10 min (40 min) : A-2 = 24 min → 2 × 10 min ; A-1 = 16 min → 2 × 8 min.

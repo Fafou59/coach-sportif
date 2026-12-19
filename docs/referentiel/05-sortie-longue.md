@@ -38,7 +38,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 | Trail 40–80 km | — | 4 h | 4–5 h |
 | Ultra > 80 km | — | 5 h | 5–6 h |
 
-  - Nombre de sorties au plafond avant un marathon : 2–3, la dernière 3 semaines avant la course.
+  - Nombre de sorties au plafond avant un marathon : 2–3, la dernière 3 semaines avant la course, soit la dernière semaine de charge du plan (fichier 04 règle 13 : 3 semaines d'affûtage, sans semaine allégée avant).
   - Marathonien visant plus de 4 h 30 (révisé le 17/11/2026) : sortie longue jusqu'à 3 h 30 en course-marche, toujours dans la limite de 1,10 × (fichier 03 règle 1).
   - **Course de moins de 5 h** (décision Q150 du 28/11/2026) : le pic ne dépasse pas non plus **75 % de la durée de course estimée** (le plus petit des deux plafonds s'applique). Au-delà de 5 h de course, le tableau s'applique seul.
 - **Indice** : D — valeur de départ (tableau et garde-fou des 75 %).
