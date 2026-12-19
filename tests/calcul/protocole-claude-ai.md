@@ -19,6 +19,7 @@ Réponses fixes aux questions du coach (identiques dans les 2 conversations) :
 - Étape 4 (repères) : « Q1 : aucune course sur route depuis début octobre, ni avant cette année. Q2 : en sortie facile sur le plat, 6:00/km environ, 140 de FC moyenne, et je parle en phrases complètes. Q3 : pas de fractionné ni de séance au seuil ces dernières semaines. Q4 : 900 m de D+, 158 de FC moyenne, couru assez fort mais avec un peu de réserve. Q5 : OK. »
 - Étape 5 (chrono et test) : « Q1 : OK, 8 h. Q2 : pas de test, fais ton estimation avec ce que tu as. »
 - Étape 6 (semaine en cours) : « Q1 : OK. Q2 : samedi 19, 45 min en EF ; dimanche 20, 1 h 50 en EF. Q3 : OK. »
+- Étape 7 (bloc 1) : « Q1 : environ 250 m de D+ sur ma sortie longue. Q2 : OK. Q3 : non, jamais de façon régulière, OK pour la phase d'apprentissage. Q4 : OK. »
 
 Ensuite, réponds « OK » à chaque recommandation (et à toute autre question sans recommandation, réponds au plus simple puis ajoute la réponse ici) jusqu'au plan macro (étape 6). Rythme 3 + 1, semaines allégées à −25 % (les recommandations du script).
 
