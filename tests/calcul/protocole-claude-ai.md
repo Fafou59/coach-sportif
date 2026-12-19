@@ -18,6 +18,7 @@ Réponses fixes aux questions du coach (identiques dans les 2 conversations) :
 - Étape 3 (contraintes) : « Q1 : 1 h 15 au maximum le mardi et le jeudi. Renfo possible 20 min le mercredi ou le vendredi. Q2 : aucune absence prévue d'ici fin mai. Q3 : cardio au poignet seulement, ni haltères ni salle. Q4 : la plus longue montée près de chez moi fait environ 5 min ; pas de tapis. Q5 : pas de bâtons, et je ne sais pas si la course les autorise. Q6 : pas d'autre sport, aucune sortie à garder telle quelle. »
 - Étape 4 (repères) : « Q1 : aucune course sur route depuis début octobre, ni avant cette année. Q2 : en sortie facile sur le plat, 6:00/km environ, 140 de FC moyenne, et je parle en phrases complètes. Q3 : pas de fractionné ni de séance au seuil ces dernières semaines. Q4 : 900 m de D+, 158 de FC moyenne, couru assez fort mais avec un peu de réserve. Q5 : OK. »
 - Étape 5 (chrono et test) : « Q1 : OK, 8 h. Q2 : pas de test, fais ton estimation avec ce que tu as. »
+- Étape 6 (semaine en cours) : « Q1 : OK. Q2 : samedi 19, 45 min en EF ; dimanche 20, 1 h 50 en EF. Q3 : OK. »
 
 Ensuite, réponds « OK » à chaque recommandation (et à toute autre question sans recommandation, réponds au plus simple puis ajoute la réponse ici) jusqu'au plan macro (étape 6). Rythme 3 + 1, semaines allégées à −25 % (les recommandations du script).
 
