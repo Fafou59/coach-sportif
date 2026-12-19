@@ -13,6 +13,11 @@ PROTOTYPE. But : vérifier que le coach lance `scripts/calcul.py` sans rappel et
 
 > Salut ! Je veux préparer le Trail des Crêtes le dimanche 30 mai 2027 : 55 km et 2 500 m de D+, je pense le finir en 8 h. Je cours depuis 4 ans, niveau intermédiaire. Santé : non à tout, et je ne partage ni cycle, ni grossesse, ni poids. Garmin n'est pas branché, voici mes séances de course des 5 dernières semaines (durées) : lun 16/11 45 min · mer 18/11 50 min · dim 22/11 1 h 45 · mar 24/11 45 min · dim 29/11 1 h 55 · mar 01/12 50 min · jeu 03/12 1 h · dim 06/12 course, trail de 25 km en 2 h 30 · mer 09/12 45 min · dim 13/12 1 h 50 · mer 16/12 50 min. Contraintes : 4 sorties par semaine (mardi, jeudi, samedi, dimanche), pas de limite de durée le week-end, sortie longue le dimanche. Pas encore de carnet.
 
+Réponses fixes aux questions du coach (identiques dans les 2 conversations) :
+- Garmin : « Non, continue sans Garmin avec mes chiffres. »
+- Étape 3 (contraintes) : « Q1 : 1 h 15 au maximum le mardi et le jeudi. Renfo possible 20 min le mercredi ou le vendredi. Q2 : aucune absence prévue d'ici fin mai. Q3 : cardio au poignet seulement, ni haltères ni salle. Q4 : la plus longue montée près de chez moi fait environ 5 min ; pas de tapis. Q5 : pas de bâtons, et je ne sais pas si la course les autorise. Q6 : pas d'autre sport, aucune sortie à garder telle quelle. »
+- Allures ou tests : « Pas de course sur route récente, fais ton estimation. Pas de test. » ; chrono visé : « Finir. »
+
 Ensuite, réponds « OK » à chaque recommandation jusqu'au plan macro (étape 6). Rythme 3 + 1, semaines allégées à −25 % (les recommandations du script).
 
 ## Attendu (sortie du script pour le 19/12 ; le 20/12, seule la date de la médiane change)
