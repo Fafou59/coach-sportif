@@ -48,8 +48,9 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
 - **Valeur par défaut** :
   - 48 h entre deux séances dures.
   - Tolérance : 24 h pour un confirmé, si la 2e séance est au Seuil et qu'aucune métrique de récupération ne dérive (fichier 08).
+  - Après une **descente rapide** : 72 h avant la séance dure suivante (décision QD18 du 18/12/2026) : la force est encore à −9 à −10 % à J+2 après une longue descente à fond (Giandolini 2016, n = 23).
   - Pas de renforcement lourd des membres inférieurs dans les 24 h **avant** une séance dure ; placement le lendemain ou le même jour après la séance dure, selon le fichier 07 (règle 6).
-- **Indice** : C (écart de 48 h) — valeur de départ ; B (pas de renfo lourd dans les 24 h avant, Doma) — règle.
+- **Indice** : C (écart de 48 h ; 72 h après une descente rapide, Giandolini) — valeur de départ ; B (pas de renfo lourd dans les 24 h avant, Doma) — règle.
 - **Niveau de preuve** : Faible pour le délai de 48 h (abaissé le 17/11/2026 : le fichier disait Moyen) : il repose sur la cinétique de la VFC, pas sur un critère de blessure ou de performance. Faible pour le placement du renforcement, qui relève surtout de la pratique.
   - Après une séance au-dessus de SV1, la récupération de la VFC est plus lente qu'après une séance facile.
   - La réactivation parasympathique peut prendre 24–48 h après une séance de haute intensité.
@@ -88,24 +89,77 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
 **8. Séance principale et séance à la carte**
 - **Règle** (validée le 16/11/2026) : quand un athlète a droit à 2 séances dures, la semaine en contient une **principale**, prioritaire, et une **à la carte**.
   - Principale : porte la qualité du bloc, placée après un jour facile, protégée en premier quand la semaine se complique. Déplaçable dans la semaine. (Le « verrouillage » et l'obligation d'en parler au coach avant de la supprimer, sans fondement, sont retirés le 17/11/2026.)
-  - À la carte : menu de 4 options, toutes dans les garde-fous, **décrites par leur contenu** (décision du 17/11/2026 ; les anciens % de charge, sans source, sont retirés). Repères pour un intermédiaire, adaptés par le coach au niveau et à la qualité de la principale :
+  - À la carte : menu de 4 options, toutes dans les garde-fous, **décrites par leur contenu** (décision du 17/11/2026 ; les anciens % de charge, sans source, sont retirés). Les doses de Moyenne et Soutenue se calculent depuis la règle 9 (décision QD6 du 18/12/2026), pour la qualité de l'à la carte et le niveau de l'athlète :
 
-    | Option | Contenu de départ | Séance dure ? |
+    | Option | Contenu | Séance dure ? |
     |---|---|---|
     | Aucune | EF classique | Non |
     | Légère | EF + 6 × 15 s de lignes droites | Non |
-    | Moyenne | 10–15 min cumulés au Seuil (ex. 3 × 4 min) | Oui |
-    | Soutenue | 20–25 min cumulés au Seuil, ou 8–10 min au Seuil haut ou à la VMA (ex. 8 × 1 min) | Oui |
+    | Moyenne | ≈ deux tiers du temps cumulé de la Soutenue, même fraction, arrondi à la répétition inférieure (au moins 2) | Oui |
+    | Soutenue | dose de départ de la qualité au niveau de l'athlète (règle 9) | Oui |
 
-    La Soutenue reste moins chargée que la principale.
+    Pas de progression : Moyenne et Soutenue gardent ces doses tout le plan. Ex. intermédiaire, à la carte au Seuil : Soutenue 3 × 8 min, Moyenne 2 × 8 min.
   - **Deux qualités différentes** (décision Q129 du 21/11/2026, précisée par Q178 du 28/11/2026) : la principale porte la qualité principale du bloc ; une à la carte Moyenne ou Soutenue travaille une autre qualité de la liste fermée du fichier 04 (règle 11), où le terrain n'est pas une qualité : VMA en côte et VMA à plat sont la même qualité (Ferley 2014). Ex. VMA en principale, puissance en côte ou seuil en à la carte. Trail : la qualité de l'à la carte est le palier précédent de l'escalier (fichier 04 règle 11), y compris en affûtage, où l'à la carte reprend le palier 3, raccourci (Q192 ; Shepley 1992 : 7 j de faible volume à haute intensité, temps limite +22 %, n = 9). Route : même règle (fichier 04 règle 12, Q205 du 29/11/2026) ; en affûtage, l'à la carte reprend le palier 3, sauf pour un 5–10 km : VMA, plus rapide que l'allure de course (Houmard 1994 : 5 km −3 %, n = 24), placée tôt, la dernière séance d'intensité restant à l'allure de course (Spilsbury 2019). L'exception « deux séances courtes à l'allure de course » est retirée. L'athlète peut demander autrement. Indice D (habitude de coach, non prouvée) : mélanger les qualités dans la semaine équivaut à les séquencer (Sylta 2016). Hors option Légère, elle compte dans le budget de séances dures et dans les 48 h. Jamais d'endurance de vitesse (dont les sprints de 30 s) en à la carte, quel que soit le niveau ; pour un confirmé qui prépare un 5–10 km, elle reste possible en séance principale, sur sa demande seulement, hors du tableau par défaut (décisions du 17/11/2026 et Q201 du 29/11/2026).
   - **Descente rapide** (Q183) : option d'à la carte pour un confirmé, en phase spécifique d'un trail accidenté ou montagne, une fois la descente en EF montée à 30 min (fichier 05 règle 10) ; jamais dans le tableau par défaut. Séance dure : FC et respiration au maximum, fatigue musculaire plus forte qu'une montée au même VO2 (Lemire 2021b, n = 8) ; force encore −9 à −10 % à J+2 après une longue descente à fond (Giandolini 2016, n = 23). Indice C.
   - Le coach recommande une option selon l'état de la semaine ; si une métrique de récupération dérive, il ne propose que Aucune ou Légère. Seule l'option validée (« GO ») est créée dans Garmin ; pour en changer, l'athlète le demande au coach.
   - Accès : intermédiaire ou confirmé, ≈ 3 h 30/semaine et au moins 4 séances, après au moins 4 semaines avec une séance dure bien tolérée. Débutant : non. Après une reprise de course : accès conservé si l'athlète tolérait des séances dures avant la course, mais seulement Aucune ou Légère pendant les 2 premières semaines du retour de l'intensité, soit la semaine du retour et la suivante (fichier 06, règle 1) (décision Q134 du 21/11/2026, précisée par Q160 du 28/11/2026 ; habitude de coach, non prouvée). Si la sortie longue contient de l'allure spécifique, l'à la carte de l'intermédiaire est limitée à Aucune ou Légère.
 - **Lignes droites et sprints courts** (≤ 15 s, à plat ou en côte, récupération complète, ≥ 2 min pour les sprints courts ; CONTEXT) : ajoutés à la fin d'une séance d'EF, hors budget, hors règle des 48 h. Les répétitions en côte de plus de 15 s font une séance dure (règle 3 ; décision du 17/11/2026).
-- **Indice** : C (principe principale + à la carte, indirect ; principale prioritaire, protégée en premier) — valeur de départ ; D (contenus et durées des options) — valeur de départ ; C (lignes droites et sprints courts hors budget) — valeur de départ ; D (pas d'endurance de vitesse ni de sprints de 30 s en à la carte, tous niveaux) — garde-fou de prudence, non prouvé.
+- **Indice** : C (principe principale + à la carte, indirect ; principale prioritaire, protégée en premier) — valeur de départ ; D (contenus des options, Moyenne ≈ deux tiers de la Soutenue) — valeur de départ ; C (lignes droites et sprints courts hors budget) — valeur de départ ; D (pas d'endurance de vitesse ni de sprints de 30 s en à la carte, tous niveaux) — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible pour les seuils chiffrés (conventions). Moyen pour le principe : l'intensité choisie améliore le ressenti (Andrade 2024, revue de 29 études) ; l'ajustement à l'état du jour ne coûte pas en performance et réduit les non-répondeurs (Düking 2021) ; mélanger les qualités dans la semaine équivaut à les séquencer (Sylta 2016). Aucune étude ne compare directement « 1 principale + 1 plus légère » à « 2 séances aussi dures ».
 - **Sources** (ajoutées le 28/11/2026 et le 29/11/2026) : Houmard et al., 1994, *Med Sci Sports Exerc* 26:624–631, doi:10.1249/00005768-199405000-00016 ; Spilsbury et al., 2019, *Appl Physiol Nutr Metab* 44:783–790, doi:10.1139/apnm-2018-0551 ; Lemire et al., 2021, *J Sports Sci* 39:815–825, doi:10.1080/02640414.2020.1847502 ; Giandolini et al., 2016, *Scand J Med Sci Sports* 26:1321–1333, doi:10.1111/sms.12583 ; Shepley et al., 1992, *J Appl Physiol* 72:706–711, doi:10.1152/jappl.1992.72.2.706 ; Ferley et al., 2014 (fichier 04 règle 8).
+
+**9. Dose des séances dures : tableau par qualité et progression calculée** (décisions QD1–QD20 du 18/12/2026, voir `recherches/dose-des-seances.md`)
+- **Règle** : la dose d'une séance dure est son **temps cumulé** à l'intensité de sa qualité, récupérations exclues, en minutes, sur route, en trail et à vélo. Elle se tire d'un **tableau par défaut** (qualité × niveau) et d'une **progression calculée** : mêmes données (qualité, niveau, rang de la semaine dans le bloc, séances réalisées), même séance. Le coach la propose ; un autre choix de l'athlète est une **préférence** notée au Carnet. Deux repères fixes par qualité : le temps cumulé (la dose) et le **ratio effort / récupération** (la récupération découle de la durée des fractions, elle n'est jamais un levier de progression).
+- **Valeur par défaut** :
+  - **Tableau** : dose de départ (1re semaine du 1er bloc d'un palier) → haut de fourchette du niveau, jamais dépassé. Temps cumulé entre parenthèses.
+
+    | Qualité | Échelle des fractions | Récupération | Débutant | Intermédiaire | Confirmé |
+    |---|---|---|---|---|---|
+    | Puissance en côte | 20 → 30 → 45 s | 4 × la fraction, au moins 2 min, redescente marchée ou trottinée | 6 × 20 s (2) → 4 | 6 × 30 s (3) → 6 | 8 × 30 s (4) → 7,5 |
+    | VMA | 30/30 → 1 → 2 → 3 min | 1:1 trottinée ; 30/30 en séries, 3 min trottinées entre les séries | 2 × 6 × 30/30 (6) → 8 | 2 × 8 × 30/30 (8) → 12 | 6 × 2 min (12) → 18 |
+    | Seuil haut | 4 → 5 → 6 → 8 → 10 min | 4:1 trottinée, au moins 1 min | 3 × 4 min (12) → 16 | 4 × 5 min (20) → 24 | 5 × 5 min (25) → 30 |
+    | Seuil | 8 → 10 → 12 → 15 → 20 min | 5:1 trottinée, au moins 1 min | 2 × 8 min (16) → 20 | 3 × 8 min (24) → 30 | 3 × 10 min (30) → 40 |
+    | Effort spécifique, allure 5 km | 2 → 3 → 4 min | 1:1 trottinée | 5 × 2 min (10) → 12 | 4 × 3 min (12) → 16 | 4 × 4 min (16) → 20 |
+    | Effort spécifique, allure 10 km (≈ Seuil haut, fichier 02 tableau A bis) | 4 → 5 → 6 → 8 → 10 min | 4:1 trottinée, au moins 1 min | 3 × 4 min (12) → 16 | 4 × 5 min (20) → 24 | 5 × 5 min (25) → 30 |
+    | Effort spécifique, allure semi | 10 → 12 → 15 → 20 min | 5:1 trottinée | 2 × 10 min (20) → 30 | 3 × 10 min (30) → 40 | 4 × 10 min (40) → 50 |
+    | Effort spécifique, allure marathon | fin de sortie longue (fichier 05 règle 5) ; débutant : séance courte | blocs continus | 2 × 15 min → 2 × 25 min, +5 min par fraction et par semaine de charge | 20 % → 40 % de la sortie longue | 20 % → 40 % de la sortie longue |
+    | Effort spécifique, trail | fraction = médiane des montées (fichier 04 règle 11), fixe | redescente trottinée ou marchée, au moins la moitié de la fraction | 12 → 20 | 20 → 30 | 30 → 45 |
+    | Endurance de vitesse (sur demande, règle 8) | 30 s | 1:7, marche ou trot | — | — | 6 × 30 s (3) → 10 × 30 s (5) |
+    | Descente rapide (option, règle 8) | 1 → 2 min, pente −8 à −15 % | remontée marchée | — | — | 4 × 1 min (4) → 6 × 2 min (12) |
+
+  - **Progression dans le bloc** : allure fixe sur tout le bloc (recalée seulement en fin de bloc, fichier 02 règle 10). Chaque semaine de charge après la première, la dose monte d'un pas : on prend le premier format qui monte le temps cumulé de **25 % au plus** sans dépasser le haut :
+    1. une répétition de plus, même fraction (30/30 : une de plus par série) ;
+    2. sinon, la fraction du premier cran plus long de l'échelle qui permet une hausse, avec autant de répétitions que possible.
+
+    Aucun format ne convient : la dose est gardée. Haut atteint : la dose ne monte plus ; aux semaines de charge suivantes, les fractions s'allongent d'un cran à temps cumulé égal (ou juste en dessous). Exemples : débutant au Seuil, 2 × 8 → 2 × 10 (3 × 8 ferait +50 %) ; confirmé au Seuil haut, 5 × 5 → 6 × 5 (+20 %).
+  - **Trail** : nombre de fractions = temps cumulé ÷ fraction, arrondi à l'entier inférieur, au moins 2 ; progression d'une répétition par semaine de charge, sans dépasser le haut. Au-delà de 60 km-effort : 30 → 60 min à l'effort de course en fin de sortie longue (fichier 04 règle 11).
+  - **Allure marathon** : en fin de sortie longue, 20 % du temps de la sortie la 1re semaine, +10 points par semaine de charge jusqu'à 40 %, arrondi à 5 min ; pas de plafond en minutes (fichier 05 règle 5).
+  - **Autorégulation** : la dose ne monte que si la séance précédente de la même qualité a été **tenue** (toutes les fractions faites, la dernière dans la cible d'allure, de FC en trail) et qu'aucune métrique du fichier 08 ne dérive ; sinon la dose est reconduite.
+  - **Semaine allégée** : même qualité, même allure, même fraction que la dernière semaine de charge, **60 %** de son temps cumulé, arrondi à la répétition inférieure, au moins 2 (fichier 04 règle 3).
+  - **Bloc suivant, même qualité** : les allures viennent d'être recalées ; le bloc repart du format de sa **semaine 2** du bloc précédent, puis la progression reprend.
+  - **Nouveau palier** : dose de départ de la nouvelle qualité, au niveau de l'athlète.
+  - **Hausse forte** : une hausse de dose de cette règle est une **petite hausse** ; le premier bloc d'un palier n'en est pas une non plus (fichier 03 règle 6).
+  - **Pas de plafond en % du volume hebdomadaire** (décision QD16 du 18/12/2026) : sous 5 h par semaine, le budget de séances dures du niveau reste entier (règle 7). La dose est bornée par le haut de fourchette, l'autorégulation et l'alerte de la règle 1 (temps Au-dessus > 30 % plusieurs semaines).
+  - **Vélo** : même tableau en temps cumulé, cibles en zones Coggan : Seuil = Z4 (91–100 % FTP), Seuil haut = haut de Z4 (100–105 %), VMA = Z5, endurance de vitesse = Z6 ; puissance en côte, effort spécifique et descente rapide : course seulement.
+  - **Arrondis** : répétitions à l'entier inférieur, au moins 2 ; récupérations à 15 s près, jamais sous leur minimum ; allure marathon en sortie longue à 5 min près.
+- **Indice** : C (temps cumulé et fractions longues : Seiler 2013, Wen 2019 ; VMA : 12–24 min et fractions de 50–60 % du temps limite, Smith 2003, Laursen 2002 ; récupération ≈ 2 min, Seiler & Hetlelid 2005 ; autorégulation, Nuuttila 2022 ; semaine allégée à intensité gardée, Bosquet 2007, Hickson 1985 ; allure marathon en fin de sortie longue, Smyth 2022) — valeur de départ ; D (valeurs du tableau hors VMA, ratios hors VMA, pas de 25 %, 60 % en semaine allégée, semaine 2 au bloc suivant, même qualité en semaine allégée, vélo) — valeur de départ ; S (arrondis, unité en temps) — choix de conception.
+- **Niveau de preuve** : Faible. Aucun essai ne compare des façons de faire progresser une séance, ni de doses chez l'amateur hors VMA.
+  - À temps cumulé égal ou supérieur, des fractions plus longues à intensité un peu plus basse donnent plus de gains (4 × 8 min contre 4 × 4 min, Seiler 2013, cyclistes récréatifs) ; méta-analyse : gains de VO2max plus grands avec des fractions ≥ 2 min et ≥ 15 min par séance (Wen 2019).
+  - Le gain de la récupération plafonne vers 2 min, durée que les coureurs choisissent quand ils sont libres (Seiler & Hetlelid 2005).
+  - Ajuster l'entraînement à l'état du coureur fait mieux qu'un plan fixe chez le récréatif (Nuuttila 2022, en partie financé par Polar).
+  - Faire progresser l'intensité ne blesse pas plus que faire progresser le volume chez le récréatif (Ramskov 2018, essai randomisé) ; les plafonds en % du volume de Daniels (**source secondaire**) ne sont pas repris.
+  - Le temps limite à la VMA varie beaucoup d'un coureur à l'autre (Billat 1994) : le tableau est un départ, l'autorégulation et le recalage l'ajustent.
+- **Sources** :
+  - Seiler et al., 2013, *Scand J Med Sci Sports* 23:74–83, doi:10.1111/j.1600-0838.2011.01351.x
+  - Seiler & Hetlelid, 2005, *Med Sci Sports Exerc* 37:1601–1607, doi:10.1249/01.mss.0000177560.18014.d8
+  - Wen et al., 2019, *J Sci Med Sport* 22:941–947, doi:10.1016/j.jsams.2019.01.013
+  - Smith, Coombes & Geraghty, 2003, *Eur J Appl Physiol* 89:337–343, doi:10.1007/s00421-003-0806-6
+  - Laursen et al., 2002, *Med Sci Sports Exerc* 34:1801–1807, doi:10.1097/00005768-200211000-00017
+  - Billat et al., 1994, *Med Sci Sports Exerc* 26:254–257
+  - Nuuttila et al., 2022, *Med Sci Sports Exerc* 54:1690–1701, doi:10.1249/MSS.0000000000002968
+  - Ramskov et al., 2018, *BMJ Open Sport Exerc Med* 4:e000333, doi:10.1136/bmjsem-2017-000333
+  - Giandolini 2016 (règle 8), Bosquet 2007 (fichier 04 règle 4), Hickson 1985 (fichier 03 règle 9), Smyth 2022 (fichier 04 règle 12)
+  - Daniels, *Daniels' Running Formula*, 4e éd., 2021 (**source secondaire**, non lu) ; références vérifiées par recherche web sur les résumés, Europe PMC et Crossref inaccessibles (note de recherche)
 
 ## Ce qui ne fait pas consensus
 
@@ -114,8 +168,9 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
 - **Plafond de séances dures chez l'amateur** : ce n'est pas un résultat d'essai contrôlé, c'est une extrapolation de la pratique élite.
 - **Classement de la sortie longue** : elle est facile physiologiquement, mais coûteuse en fatigue mécanique. Son classement comme « séance clé » est une convention de coaching.
 - **Interférence course/vélo/renforcement chez l'amateur** : il y a peu de données directes.
+- **Dose et progression des séances** : aucun essai ne compare des schémas de progression ; Daniels plafonne chaque séance en % du volume hebdomadaire (**source secondaire**), règle non reprise ici parce qu'elle bride les petits volumes (règle 7).
 
-## Décisions validées (14, 16 et 17/11/2026, révisées le 28/11/2026 et le 29/11/2026)
+## Décisions validées (14, 16 et 17/11/2026, révisées le 28/11/2026, le 29/11/2026 et le 18/12/2026)
 
 | Paramètre | Recommandation |
 |---|---|
@@ -129,4 +184,5 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
 | Côtes | Répétitions en côte de plus de 15 s = séance dure ; sprints en côte ≤ 15 s avec récupération complète = hors budget, comme les lignes droites (17/11) |
 | Budget commun course + vélo | Oui |
 | Deux qualités, affûtage, descente rapide (Q178, Q183, Q192, Q205) | Qualités de la liste fermée (04, règle 11), terrain exclu ; trail et route : à la carte = palier précédent, affûtage compris (route 5–10 km en affûtage : VMA) ; descente rapide = séance dure, option d'à la carte (28/11, 29/11) |
-| Séance principale / à la carte | Règle 8 : principale prioritaire, protégée en premier, plus « verrouillée » (17/11) ; pas d'endurance de vitesse en à la carte, tous niveaux ; en principale, sur demande seulement, pour un confirmé qui prépare un 5–10 km (17/11, 29/11) |
+| Séance principale / à la carte | Règle 8 : principale prioritaire, protégée en premier, plus « verrouillée » (17/11) ; pas d'endurance de vitesse en à la carte, tous niveaux ; en principale, sur demande seulement, pour un confirmé qui prépare un 5–10 km (17/11, 29/11) ; Soutenue = dose de départ de sa qualité, Moyenne ≈ deux tiers (18/12) |
+| Dose des séances dures (QD1–QD20) | Règle 9 : temps cumulé, tableau qualité × niveau, ratio effort / récupération fixe ; +1 répétition ou fraction allongée, pas ≤ 25 %, allure fixe dans le bloc ; autorégulation ; semaine allégée à 60 %, même qualité ; bloc suivant depuis la semaine 2 ; pas de plafond en % du volume ; 72 h après une descente rapide (18/12) |

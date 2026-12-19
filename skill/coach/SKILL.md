@@ -141,7 +141,7 @@ Les fichiers ci-dessous sont tous lus directement depuis ce `SKILL.md`. Le réf�
 | Fichier | Sujet |
 |---|---|
 | [references/referentiel/00-doctrine.md](references/referentiel/00-doctrine.md) | Indices A–D, S et statut de chaque règle |
-| [references/referentiel/01-repartition-intensites.md](references/referentiel/01-repartition-intensites.md) | Bandes Facile / Seuil / Au-dessus, budget et écart des séances dures, séance principale et à la carte |
+| [references/referentiel/01-repartition-intensites.md](references/referentiel/01-repartition-intensites.md) | Bandes Facile / Seuil / Au-dessus, budget et écart des séances dures, séance principale et à la carte, dose des séances dures (format, récupération, progression) |
 | [references/referentiel/02-zones-allures-puissances.md](references/referentiel/02-zones-allures-puissances.md) | Allures nommées, vitesse critique, tests, FTP, bandes FC et zones Z1–Z5, recalage |
 | [references/referentiel/03-progression-charge.md](references/referentiel/03-progression-charge.md) | Plafond 1,10 ×, hausse de volume, charge RPE, allègement, reprise, dose minimale, progression du débutant |
 | [references/referentiel/04-periodisation.md](references/referentiel/04-periodisation.md) | Phases, bloc, découpage du plan macro, affûtage, objectifs B et C, durées de préparation, profil de course, chaleur, plan de course, qualités par phase (paliers, trail et route) |

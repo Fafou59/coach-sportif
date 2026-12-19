@@ -98,7 +98,7 @@ Proposé au premier check qui suit un dimanche sans bilan. Deux messages. Relis 
 **Message 2**, après la réponse :
 - douleur signalée ou imprévu ouvert : feu tricolore et conduite de l'imprévu d'abord ;
 - séance à la carte : si l'athlète y a droit (référentiel 01, règle 8), **recommande une option** d'après sa réponse et les données Garmin ; sinon, « pas encore disponible » en une ligne ;
-- place la séance principale en premier ; s'il ne reste pas assez de jours pour tenir 48 h entre elle et l'à la carte, limite l'à la carte à Aucune ou Légère ; dérive en cours : Aucune ou Légère seulement ; Moyenne ou Soutenue : pas de renfo jambes la veille (contrôle jour par jour de bilan.md, temps 2) ;
+- place la séance principale en premier ; s'il ne reste pas assez de jours pour tenir 48 h entre elle et l'à la carte (72 h après une descente rapide, 01, règle 4), limite l'à la carte à Aucune ou Légère ; dérive en cours : Aucune ou Légère seulement ; Moyenne ou Soutenue : pas de renfo jambes la veille (contrôle jour par jour de bilan.md, temps 2) ;
 - tableau des séances restantes jusqu'à dimanche, plus le lundi d'après ;
 - l'athlète répond **en une fois** : option + « GO ».
 Puis création selon garmin.md. Le ménage de la bibliothèque attend le prochain bilan du dimanche. Note « bilan express du <date> » dans le journal du Plan et mets à jour la dernière séance analysée.
