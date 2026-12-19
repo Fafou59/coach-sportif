@@ -56,7 +56,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 - **Valeur par défaut** :
   - Durée : 7–10 j (10 km, cyclosportive courte) ; 10–14 j (semi, trail < 40 km) ; 14–21 j (marathon, ultra).
   - Volume : −40 à −60 % sur la dernière semaine par rapport au pic, réduction progressive (ex. −20 %, −40 %, −60 %).
-  - Intensité : séances courtes maintenues, volume de fractionné réduit ; leur qualité : règle 11 (trail) ou 12 (route).
+  - Intensité : séances courtes maintenues, volume de fractionné réduit ; leur qualité : règle 11 (trail) ou 12 (route) ; leur dose : **dose d'affûtage** du fichier 01, règle 9 (80, 60 puis 40 % selon la semaine comptée depuis la course, dernière séance dure à J-4 ; décisions QA1–QA10 du 19/12/2026).
   - Fréquence : ≥ 80 % des séances habituelles.
 - **Indice** : A (principe, Bosquet, Wang) — règle ; C (durées par distance) — valeur de départ.
 - **Niveau de preuve** : Élevé pour le principe (2 méta-analyses), Faible pour les durées par distance (abaissé le 17/11/2026 : le fichier disait Moyen).
@@ -214,7 +214,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
     | Vallonné | côte | plat | plat | parcours vallonné |
     | Accidenté, montagne | côte | côte (≈ 6–10 %) | côte | côte, pente des montées de la course |
 
-  - **Affûtage** (règle 4) : principale = effort spécifique raccourci ; à la carte = palier 3 raccourci (plus rapide que l'effort de course). Dernière longue descente : fichier 05 règle 10.
+  - **Affûtage** (règle 4) : principale = effort spécifique ; à la carte = palier 3 (plus rapide que l'effort de course) ; l'un et l'autre à leur dose d'affûtage (fichier 01 règle 9). Au-delà de 60 km-effort ou 8 h, l'effort spécifique quitte la sortie longue et passe en séance courte. Dernière longue descente : fichier 05 règle 10.
   - **Endurance musculaire lestée** (montées raides avec sac lesté) : non proposée. Acceptée à la demande d'un confirmé qui prépare un trail montagne, en disant qu'aucune étude ne la soutient : séance dure, suivie de 2 jours faciles.
 - **Indice** : C (VMA en base : facteur le plus constant jusqu'à ≈ 100 km ; terrain en côte au-delà de ±10 % de pente, Espeit, Panthong ; affûtage avec intensité au-delà de l'allure de course, Shepley) — valeur de départ ; D (escalier, répartition des blocs, contenu des paliers 1, 3 et 4 selon la distance, bornes de 3 et 30 min, valeurs pour montées inconnues, pentes) — valeur de départ ; D (lestage, Uphill Athlete, **source secondaire**) — option sur demande.
 - **Niveau de preuve** : Faible. Aucun essai ne compare des contenus de phase ni des enchaînements de qualités pour un trail.
@@ -251,7 +251,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
   - **Palier 3** : la qualité la plus proche de l'allure objectif sans jamais se confondre avec elle (allure 10 km ≈ Seuil haut, allure semi ≈ Seuil chez le coureur rapide, allure marathon ≈ 80–85 % CS ; fichier 02, tableau A bis). Fixé par la ligne, jamais recalculé sur les allures de l'athlète (elles changent à chaque recalage).
   - **Sortie longue** : en EF, sauf au palier 4 du marathon. **Débutant marathon** : palier 4 en séance courte en semaine ; la sortie longue reste en EF (fichier 05 règle 5).
   - **À la carte** : règle 11. Intermédiaire au palier 4 du marathon : Aucune ou Légère (fichier 01 règle 8 : sortie longue avec allure spécifique).
-  - **Affûtage** (règle 4) : principale = effort spécifique raccourci, **dernière** séance d'intensité avant la course ; à la carte = palier 3 raccourci, plus rapide que l'allure objectif, **sauf ligne 5–10 km** : VMA raccourcie, placée tôt dans l'affûtage (le Seuil y est plus lent que l'allure de course). Marathon : allure marathon en séance courte, plus de sortie longue avec allure marathon pendant l'affûtage.
+  - **Affûtage** (règle 4) : principale = effort spécifique, **dernière** séance d'intensité avant la course ; à la carte = palier 3, plus rapide que l'allure objectif, **sauf ligne 5–10 km** : VMA, placée en semaine A-2 (le Seuil y est plus lent que l'allure de course) ; l'un et l'autre à leur dose d'affûtage (fichier 01 règle 9). Marathon : allure marathon en séance courte, plus de sortie longue avec allure marathon pendant l'affûtage.
   - **Nombre de semaines au palier 4** : pas de plafond ; les blocs en plus vont au palier 4 (règle 11). Pratique publiée : ≈ 4 semaines d'allure de course pour un 5–10 km, 6–8 pour un marathon (**sources secondaires**).
   - **Endurance de vitesse** : hors du tableau. Sur demande d'un confirmé qui prépare un 5–10 km, en séance principale seulement, jamais en à la carte (fichier 01 règle 8).
   - **Dose** : fichier 01 règle 9 (allure 5 km, 10 km et semi par fractions ; allure marathon de 20 à 40 % de la sortie longue).
@@ -291,7 +291,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 - **Qualités d'un trail** : aucun essai ne compare des contenus de phase ou des enchaînements de qualités pour un trail ; côtes courtes contre côtes longues, D+ d'entraînement et affûtage propre au trail ne sont pas étudiés. L'escalier de la règle 11 suit la pratique publiée (**sources secondaires**).
 - **Qualités sur route** : aucun essai ne compare des ordres de qualités chez le coureur sur route ; la pratique publiée diverge sur le côté rapide du marathon (Canova, Daniels et l'élite : VMA puis seuil ; Pfitzinger : seuil puis VMA). Affûtage : plus vite que l'allure de course (Shepley, Houmard, Spilsbury 2015) ou dernière séance à l'allure de course (Spilsbury 2019) ; la règle 12 garde les deux, dans cet ordre.
 
-## Décisions validées (14/11/2026, révisées le 17/11/2026, le 28/11/2026, le 29/11/2026 et le 18/12/2026)
+## Décisions validées (14/11/2026, révisées le 17/11/2026, le 28/11/2026, le 29/11/2026, le 18/12/2026 et le 19/12/2026)
 
 | Paramètre | Recommandation |
 |---|---|
@@ -299,7 +299,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 | Vitesse en base par niveau | Intermédiaire : sprints en côte ≤ 15 s hors budget (répétitions > 15 s = séance dure) ; confirmé : séances dures de l'escalier dès le bloc 1 ; endurance de vitesse sur demande seulement (confirmé 5–10 km, séance principale) (17/11, révisé le 29/11) |
 | Bloc concentré d'intensité (Rønnestad) | Non par défaut ; option confirmé, 3 séances dures/7 j max, 1 fois par Plan macro |
 | Structure du Bloc | 3 + 1 pour tous ; 2 + 1 sur critère observé (récupération lente, Imprévu, débutant si observé) (17/11) ; semaine allégée : même qualité, même allure, 60 % du temps cumulé (18/12) |
-| Affûtage | 7–10 / 10–14 / 14–21 j selon la distance, volume −40 à −60 %, intensité maintenue |
+| Affûtage | 7–10 / 10–14 / 14–21 j selon la distance, volume −40 à −60 %, intensité maintenue ; dose des séances dures : fichier 01 règle 9 (80 / 60 / 40 %, J-4) (19/12) |
 | Course B | Mini-affûtage 3–5 j, compte comme séance dure, 3–6 semaines avant l'objectif A (≥ 2 pour un 10 km) |
 | Écart entre deux objectifs A | Tableau de la règle 6, sinon proposer de rétrograder l'un en B |
 | Durées minimales de préparation | Tableau de la règle 7 = repère montré au Verdict, jamais bloquant ; le contrôle calculé prime (17/11) |

@@ -59,6 +59,10 @@ _À éviter_ : plan global, programme
 Première partie du plan macro, consacrée aux qualités fondamentales : volume en endurance qui progresse (jamais réduit au profit de la vitesse), force (renfo) et vitesse courte (lignes droites). Suivie de la phase spécifique puis de l'affûtage.
 _À éviter_ : foncier, phase générale
 
+**Affûtage** :
+Dernières semaines avant un objectif A, hors de tout bloc : le volume baisse, l'intensité (l'allure) reste. Ses semaines se comptent depuis la course : A-1 est la semaine calendaire de la course, A-2 celle d'avant. La dose des séances dures y est une **dose d'affûtage** : un pourcentage d'une dose de référence, qui ne fait que baisser.
+_À éviter_ : séance raccourcie (dire la dose d'affûtage), relâche, tapering
+
 **Palier** :
 Qualité principale d'un ou de plusieurs blocs dans l'escalier qui va du général au spécifique : 2 paliers en phase de base, 2 en phase spécifique ; l'à la carte reprend le palier précédent. Pour un trail : puissance en côte, VMA, Seuil haut ou Seuil, effort spécifique. Pour la route : puissance en côte, VMA, Seuil (5–10 km, marathon) ou Seuil haut (semi), effort spécifique.
 _À éviter_ : marche, étape (réservé aux étapes du démarrage), step
@@ -135,7 +139,7 @@ Seconde séance dure facultative, choisie par l'athlète dans un menu (Aucune, L
 _À éviter_ : séance complémentaire, fractionné bonus
 
 **Dose** :
-Temps cumulé d'une séance dure à l'intensité de sa qualité, récupérations exclues, en minutes (ex. 3 × 8 min au Seuil = 24 min). Elle se lit avec le ratio effort / récupération de la qualité, qui fixe la récupération ; elle monte par petites hausses dans un bloc, à allure fixe.
+Temps cumulé d'une séance dure à l'intensité de sa qualité, récupérations exclues, en minutes (ex. 3 × 8 min au Seuil = 24 min). Elle se lit avec le ratio effort / récupération de la qualité, qui fixe la récupération ; elle monte par petites hausses dans un bloc, à allure fixe ; pendant l'affûtage, elle ne fait que baisser (dose d'affûtage).
 _À éviter_ : volume de fractionné, charge de la séance (la charge est RPE × durée), kilomètres de fractionné
 
 **Bande FC** :

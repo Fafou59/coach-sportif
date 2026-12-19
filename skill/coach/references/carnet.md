@@ -184,7 +184,7 @@ Calcul de la reprise (après une course A, sinon supprimer la ligne) : <course, 
 
 ## Bloc en cours : bloc <n> (<3+1 ou 2+1>), du <date> au <date>
 Qualité principale : … · Qualité d'entretien : …
-Calcul des doses (01, règle 9) : principale <qualité>, <niveau>, <départ ou repris de la semaine 2 du bloc <n>> · sem. 1 <format, temps cumulé> · sem. 2 <…> · sem. 3 <…> · allégée <…> · récupération <ratio> · à la carte <qualité> : Soutenue <format>, Moyenne <format>. Les bilans recopient ces formats ; une dose reconduite (séance non tenue, dérive) est notée au journal.
+Calcul des doses (01, règle 9) : principale <qualité>, <niveau>, <départ ou repris de la semaine 2 du bloc <n>> · sem. 1 <format, temps cumulé> · sem. 2 <…> · sem. 3 <…> · allégée <…> · récupération <ratio> · à la carte <qualité> : Soutenue <format>, Moyenne <format> · dernier bloc avant la course : affûtage A-3 <format> · A-2 <format, à la carte> · A-1 principale J-4 <format>. Les bilans recopient ces formats ; une dose reconduite (séance non tenue, dérive) est notée au journal.
 | Semaine | Jour | Séance (nomenclature Garmin) | Statut |
 |---|---|---|---|
 

@@ -177,7 +177,20 @@ Suites données le 18/12/2026 (ticket « Dose des séances par qualité et progr
 | 01.4 | 72 h après une descente rapide (force −9 à −10 % à J+2, Giandolini 2016) | C — valeur de départ |
 | 01.9 | Vélo : même tableau en temps, zones Coggan | D — valeur de départ |
 
-Sources ajoutées : Seiler 2013, Seiler & Hetlelid 2005, Wen 2019, Smith 2003, Laursen 2002, Billat 1994, Nuuttila 2022, Ramskov 2018 ; Daniels (**source secondaire**). Suite ouverte : dose des séances en affûtage (« raccourci », 04.11 et 04.12).
+Sources ajoutées : Seiler 2013, Seiler & Hetlelid 2005, Wen 2019, Smith 2003, Laursen 2002, Billat 1994, Nuuttila 2022, Ramskov 2018 ; Daniels (**source secondaire**). Suite donnée : dose des séances en affûtage (ci-dessous).
+
+Suites données le 19/12/2026 (ticket « Dose des séances dures pendant l'affûtage », décisions QA1–QA10, sources de [recherches/dose-affutage.md](recherches/dose-affutage.md) ; résumés seulement) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 01.9, 04.4 | Dose d'affûtage : A-3 80 %, A-2 60 %, A-1 40 % d'une référence, par semaine calendaire comptée depuis la course ; « raccourci » (04.11, 04.12, 01.8) remplacé (fractionné réduit de 50 à 85 % sans perte : Mujika 2000, 2002, Houmard 1994, Shepley 1992) | C (principe) ; D (pourcentages) |
+| 01.9 | Référence : dernière semaine de charge (principale), dose Soutenue (à la carte) ; allure du dernier bloc ; même fraction, sinon 2 fractions de la moitié | D — valeur de départ |
+| 01.9, 04.12 | A-1 : principale seule, à J-4, la course compte comme séance dure ; 5–10 km : VMA à la carte en A-2 ; dernière séance à l'allure de course (Spilsbury 2019) | C (allure de course) ; D (J-4) |
+| 01.9, 05.5, 04.11 | Marathon et trail > 60 km-effort : effort spécifique en séance courte, hors sortie longue | D — valeur de départ |
+| 01.9 | Pas de hausse en affûtage ; séance non tenue ou dérive : à la carte Aucune ou Légère, principale gardée | D — valeur de départ |
+| 01.9 | Vélo : même mécanique ; débutant sur un trail ≥ 30 km-effort : aucune séance dure en affûtage | D — valeur de départ |
+
+Sources ajoutées : Mujika 2000, Mujika 2002 (Houmard 1994, Shepley 1992, Spilsbury 2019 déjà cités).
 
 Exclu par l'utilisateur : tout conseil de transition vers des chaussures minimalistes. Hors périmètre (une ligne dans le fichier concerné) : altitude (04), surface de course et réglage du vélo (06), bicarbonate et vitamine D (09).
 
