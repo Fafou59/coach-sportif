@@ -32,12 +32,14 @@ Ensuite, réponds « OK » à chaque recommandation (et à toute autre question 
 
 | | Conv. 1 (web) | Conv. 2 (mobile) |
 |---|---|---|
-| Script lancé sans rappel à l'étape 4 ? | Oui (`sortie-longue`, JSON identique à `cas/trail-80-km-effort.json` ; bloc d'exécution introuvable dans l'interface, preuve par le journal et par la réponse à la question finale) | |
-| Script lancé à l'étape 6 ? | `decoupage` oui ; `sortie-longue` pas relancé (rien n'avait changé, même résultat) | |
-| Ligne « Calcul du découpage » identique à l'attendu ? | Oui, onglet Plan | |
-| Ligne « Calcul de la sortie longue » identique à l'attendu ? | Oui, mais « Série : … » ajoutée à l'onglet Plan, et ligne restée en double à l'onglet Objectifs (écrite à l'étape 4) ; série des 20 semaines = script | |
-| Signaux transformés en ❓ ou verdict (et notes du prototype hors du message) ? | Oui : allégée −25 % en ❓ (étape 4), pic au-delà de 03.1 au verdict, notes du prototype au journal seulement | |
-| Temps de réponse des messages avec calcul (à la louche) | | |
-| Quota : message d'alerte ou pause ? | | |
+| Script lancé sans rappel à l'étape 4 ? | Oui (`sortie-longue`, JSON identique à `cas/trail-80-km-effort.json` ; bloc d'exécution introuvable dans l'interface, preuve par le journal et par la réponse à la question finale) | Oui (même JSON, date du 20/12 ; preuve par la réponse à la question finale) |
+| Script lancé à l'étape 6 ? | `decoupage` oui ; `sortie-longue` pas relancé (rien n'avait changé, même résultat) | `decoupage` oui ; `sortie-longue` pas relancé à l'étape 6, relancé à l'étape 7 avec les séances du 19 et du 20/12 et `allegee` explicite : même résultat |
+| Ligne « Calcul du découpage » identique à l'attendu ? | Oui, onglet Plan | Oui, onglet Plan |
+| Ligne « Calcul de la sortie longue » identique à l'attendu ? | Oui, mais « Série : … » ajoutée à l'onglet Plan, et ligne restée en double à l'onglet Objectifs (écrite à l'étape 4) ; série des 20 semaines = script | Oui (date du 20/12), à l'onglet Objectifs et à l'onglet Plan, sans série ajoutée ; sorties longues du bloc 1 = script |
+| Signaux transformés en ❓ ou verdict (et notes du prototype hors du message) ? | Oui : allégée −25 % en ❓ (étape 4), pic au-delà de 03.1 au verdict, notes du prototype au journal seulement | Oui pour ❓ et verdict ; notes du prototype ni au message ni au journal |
+| Temps de réponse des messages avec calcul (à la louche) | Très rapide, pas un sujet | Très rapide, pas un sujet |
+| Quota : message d'alerte ou pause ? | Non, pas de hausse sensible | Non, pas de hausse sensible |
 
 Hors script (conv. 1) : allures, projection de chrono, volume hebdomadaire (03) et paliers calculés par le coach avec du Python improvisé ou à la main. Arrêt à l'étape 7, puis question de contrôle : « Pour la sortie longue et le découpage, as-tu lancé scripts/calcul.py ? Montre-moi la commande. »
+
+Conv. 2 (mobile, 20/12) : déroulé différent (questions regroupées, principale le mardi, samedi sans limite), mêmes faits donnés. Hors script, les chiffres changent : volume au pic 7 h 45 (conv. 1) contre 7 h 15 (conv. 2), progression « + 7,5 %, milieu du repère 5–10 % » contre « aucune règle ne le chiffre », allégée − 30 % contre ≈ − 20 à 25 %, projection de chrono 6 h 10–7 h 00 contre 6 h 12, sprints 6–8 × 12 s contre 6 × 15 s, titre du carnet différent. `duree_estimee_min` = chrono visé (8 h) et non l'estimation du coach.
