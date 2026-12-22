@@ -176,7 +176,7 @@ Calcul du découpage : <objectif A, date> · semaine 1 le <date> · N <n>, affû
 
 Calcul des paliers (course à pied ; vélo : supprimer la ligne) : <km-effort pour un trail, ligne 5–10 km / semi / marathon pour la route>, <catégorie>, <niveau> · base <n> blocs : <paliers> · spécifique <n> blocs : <paliers ; trail : durée de fraction du palier 4 et sa source> · à la carte : palier précédent · affûtage : palier 4 + palier 3 raccourcis (route 5–10 km : palier 4 + VMA).
 
-Calcul de la sortie longue : départ <durée> (médiane des 4 semaines au <date>) · pic visé <durée> (borne : plafond 05.3 / 75 % de la course / contrainte) · <n> semaines de charge, <m> allégées · + <x> min par semaine, chaque hausse ≤ 1,10 × (pic inatteignable : <valeur atteinte>). Le bloc détaillé et les bilans suivent ce calcul ; un changement passe par une correction validée.
+Calcul de la sortie longue : départ <durée> (médiane des 4 semaines au <date>) · pic visé <durée> (borne : plafond 05.3 / 75 % de la course / contrainte) · <n> semaines de charge, <m> allégées · + <x> min par semaine en moyenne, chaque hausse ≤ 1,10 × (pic inatteignable : <valeur atteinte>). Le bloc détaillé et les bilans suivent ce calcul ; un changement passe par une correction validée.
 
 Calcul de la reprise (après une course A, sinon supprimer la ligne) : <course, date> · ligne <10 km / semi / marathon / ultra> (<km-effort pour un trail>) · volume de référence <km> et sortie longue de référence <durée> (médianes des 4 semaines au <date>) · R1 <km>, R2 <km, sortie longue>… · retour de l'intensité <date, séance> · bloc 1 le <date> : <km>, sortie longue <durée>. Les bilans de la reprise recopient ces chiffres.
 

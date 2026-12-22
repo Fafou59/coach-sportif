@@ -1,13 +1,14 @@
-"""Série des sorties longues du plan (05, règles 1, 3 et 12 ; 03, règles 1 et 6).
+"""Série des sorties longues du plan (05, règles 1, 2, 3 et 12 ; 03, règles 1 et 6).
 
-PROTOTYPE (ticket #44) : sous-commande `sortie-longue`. Refait le découpage (QS10).
-Les choix que le référentiel ne tranche pas sont marqués « Note du prototype ».
+Sous-commande `sortie-longue`. Refait le découpage (QS10). Un cas que le référentiel ne
+couvre pas est refusé, ou signalé « Question sur le référentiel » (tableau 05.3, ticket #60).
 """
 
 import math
 from datetime import timedelta
 
-from commun import (DonneeManquante, arrondi5, fmt_date, fmt_duree, lire,
+from commun import (DonneeManquante, arrondi1, arrondi5, fmt_allure, fmt_date,
+                    fmt_duree, lire,
                     lire_choix, lire_date, lundi, mediane, plancher5)
 from decoupage import decouper
 
@@ -28,7 +29,7 @@ TABLEAU_05_3 = {
 def ligne_05_3(o, duree_course):
     """Ligne du tableau 05.3 ; (ligne, signal ou None)."""
     if o["sport"] == "velo":
-        raise DonneeManquante("Sortie longue vélo : hors du prototype (05, règle 7).")
+        raise DonneeManquante("Sortie longue vélo : pas de série calculée, le coach applique 05, règle 7.")
     d = o["distance_km"]
     if o["sport"] == "route":
         if d < 15:
@@ -56,33 +57,46 @@ def semaine_de(j, s1):
     return (lundi(j) - s1).days // 7 + 1
 
 
-def serie(semaines, depart, pic, x, i_pic, allegee, histo, s1):
+def en_km(minutes, allure_ef):
+    return minutes * 60 / allure_ef
+
+
+def serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef):
     """Construit la série semaine par semaine ; renvoie (lignes, semaines plafonnées).
 
-    Semaine de charge j : départ + j × x, la semaine du pic recevant le pic (l'arrondi de x
-    ne crée pas de faux « pic inatteignable »). Une valeur au-delà de 1,10 × est ramenée au
-    plafond (à la minute) : la suite part de là (05, règle 1, point « pic inatteignable »).
+    Semaine de charge j : valeur de la ligne régulière du départ au pic, arrondie à 5 min
+    (05, règle 1). Une valeur au-delà de 1,10 × est ramenée au plafond, qui prime.
+    `histo` : (jour, durée, km). `allure_ef` (s/km) : plafond contrôlé en distance (05,
+    règle 2) ; None : en durée.
     """
     lignes, echecs = [], []
     derniere_charge = depart
     j = 0
     planifiees = []  # (dimanche, durée)
+    mesure = (lambda du, km: km) if allure_ef else (lambda du, km: du)
     for s in semaines:
         if s["phase"] == "affûtage":
             break
         dimanche = s["lundi"] + timedelta(days=6)
         debut_30 = dimanche - timedelta(days=30)
-        refs = [d for (jj, d) in histo if debut_30 <= jj < s["lundi"]]
-        refs += [d for (jj, d) in planifiees if jj >= debut_30]
+        refs = [mesure(du, km) for (jj, du, km) in histo if debut_30 <= jj < s["lundi"]]
+        refs += [mesure(d, en_km(d, allure_ef) if allure_ef else None)
+                 for (jj, d) in planifiees if jj >= debut_30]
         ref = max(refs) if refs else None
         if s["type"] == "charge":
             j += 1
-            val = min(depart + j * x, pic) if j < i_pic else pic
-            val = max(val, derniere_charge)
+            val = pic if j >= i_pic or pic <= depart else arrondi5(depart + (pic - depart) * j / i_pic)
+            if pic > depart:
+                val = max(val, derniere_charge)
         else:
             val = derniere_charge if allegee == "maintenue" else arrondi5(derniere_charge * 0.75)
             hausse = None
-        plafond = math.floor(1.10 * ref + 1e-9) if ref else None
+        if not ref:
+            plafond = None
+        elif allure_ef:
+            plafond = math.floor(1.10 * ref * allure_ef / 60 + 1e-9)
+        else:
+            plafond = math.floor(1.10 * ref + 1e-9)
         ok = plafond is None or val <= plafond
         if not ok:
             echecs.append(s["num"])
@@ -115,37 +129,62 @@ def commande(e):
     depart_reprise = lire(e, "depart_reprise_min",
                           "après une reprise : dernière sortie longue de la reprise",
                           (int, float), defaut=None)
-    acts = lire(e, "activites", "séances de course Garmin : date, duree_min, course", list)
-    histo, longues = [], {}
+    if st["courses_a"] and depart_reprise is None:
+        raise DonneeManquante(
+            "Donnée manquante : depart_reprise_min (dernière sortie longue de la reprise après "
+            f"la course A du {fmt_date(st['courses_a'][-1]['date'])}, en min) (05, règle 12).")
+    allure_ef = lire(e, "allure_ef_s_km", "allure EF du carnet, en s/km", (int, float),
+                     defaut=None)
+    acts = lire(e, "activites", "séances de course Garmin : date, duree_min, distance_km, "
+                "course", list)
+    histo, longues, semaines_course = [], {}, set()
     for n, a in enumerate(acts):
         jj = lire_date(a, "date", f"activites[{n}].date")
         du = float(lire(a, "duree_min", f"activites[{n}].duree_min", (int, float)))
-        course = bool(lire(a, "course", f"activites[{n}].course (true pour une course)",
-                           defaut=False))
+        km = lire(a, "distance_km", f"activites[{n}].distance_km", (int, float), defaut=None)
         if jj >= date_plan:
             continue
-        histo.append((jj, du))
-        if not course:
-            lu = lundi(jj)
-            longues[lu] = max(longues.get(lu, 0), du)
+        histo.append((jj, du, km))
+        lu = lundi(jj)
+        if a.get("course"):
+            semaines_course.add(lu)
+        longues[lu] = max(longues.get(lu, 0), du)
+    if o["sport"] != "route":
+        allure_ef = None
+        unite = "en durée (05, règle 2 : trail)"
+    elif allure_ef and histo and all(km for _, _, km in histo):
+        unite = (f"en distance, durées prévues converties à l'allure EF {fmt_allure(allure_ef)} "
+                 "(05, règle 2)")
+    else:
+        unite = ("en durée, faute de " + ("distance pour chaque séance" if allure_ef
+                                          else "allure EF pour convertir les durées prévues")
+                 + " (05, règle 2)")
+        allure_ef = None
 
     # 1. Départ (05.12)
     if depart_reprise is not None:
-        depart = round(float(depart_reprise))
-        src_depart = "dernière sortie longue de la reprise (05.12, 06.1)"
+        depart = arrondi1(depart_reprise)
+        veille = s1 - timedelta(days=1)
+        histo.append((veille, float(depart), en_km(depart, allure_ef) if allure_ef else None))
+        src_depart = "dernière sortie longue de la reprise, 06, règle 1"
     else:
         lundi_plan = lundi(date_plan)
-        semaines_ok = sorted([lu for lu in longues if lu < lundi_plan], reverse=True)[:4]
+        semaines_ok = sorted([lu for lu in longues if lu < lundi_plan
+                              and lu not in semaines_course], reverse=True)[:4]
         if not semaines_ok:
             raise DonneeManquante("Aucune sortie hors course avant la date du plan : "
                                   "départ incalculable (05.12).")
         vals = [longues[lu] for lu in sorted(semaines_ok)]
-        depart = round(mediane(vals))
-        src_depart = (f"médiane des {len(vals)} semaines au {fmt_date(date_plan)} : "
-                      + " / ".join(fmt_duree(v) for v in vals))
+        depart = arrondi1(mediane(vals))
+        src_depart = (f"médiane des {len(vals)} dernières semaines courues sans course, "
+                      f"au {fmt_date(date_plan)} : " + " / ".join(fmt_duree(v) for v in vals))
+        sautees = [lu for lu in sorted(semaines_course) if min(semaines_ok) < lu < lundi_plan]
+        if sautees:
+            src_depart += " ; semaine de course sautée : " + ", ".join(fmt_date(x) for x in sautees)
         if len(vals) < 4:
             r.signaux.append(f"Départ sur {len(vals)} semaine(s) seulement : moins de 4 "
-                             "semaines courues dans les données (05.12).")
+                             "semaines courues sans course dans les 6 semaines de données "
+                             "(05, règle 12).")
     r.calculs.append(f"Départ : {fmt_duree(depart)} ({src_depart}) (05, règle 12).")
 
     # 2. Pic visé (05.3)
@@ -182,28 +221,25 @@ def commande(e):
     au_pic = min(au_pic, len(charges))
     i_pic = len(charges) - au_pic + 1          # rang de la semaine de charge du pic
     ecart = pic - depart
-    if ecart <= 0:
-        x0 = 0
-        r.signaux.append(f"Départ {fmt_duree(depart)} ≥ pic visé {fmt_duree(pic)} : aucune "
-                         "hausse ; à signaler au verdict.")
-        pic = depart if ecart == 0 else pic
+    x = arrondi1(ecart / i_pic) if ecart > 0 else 0      # hausse moyenne, pour la ligne
+    if ecart > 0:
+        r.calculs.append(
+            f"Hausses : ({fmt_duree(pic)} − {fmt_duree(depart)}) = {ecart} min sur {i_pic} "
+            f"semaine(s) de charge → {ecart / i_pic:.1f} min par semaine en moyenne ; ligne "
+            "régulière du départ au pic, chaque semaine de charge arrondie à 5 min "
+            "(05, règle 1).".replace(".", ",", 1))
     else:
-        x0 = max(5, arrondi5(ecart / i_pic))
-    x = x0
-    lignes, plafonnees = serie(semaines, depart, max(pic, depart), x, i_pic, allegee, histo, s1)
+        r.calculs.append(f"Hausses : aucune, départ {fmt_duree(depart)} ≥ pic visé "
+                         f"{fmt_duree(pic)} ; sorties longues au pic visé (05, règle 3).")
+        if ecart < 0:
+            r.signaux.append(f"Départ {fmt_duree(depart)} au-dessus du pic visé {fmt_duree(pic)} : "
+                             "les sorties longues redescendent au pic visé, à dire au verdict "
+                             "(05, règle 3).")
+    lignes, plafonnees = serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef)
     atteint = max(ln["val"] for ln in lignes)
     inatteignable = atteint < pic
-
-    r.calculs.append(
-        f"Hausses : écart {fmt_duree(pic)} − {fmt_duree(depart)} = {ecart} min sur {i_pic} "
-        f"semaine(s) de charge jusqu'au pic → {ecart / i_pic:.1f} min, arrondi à 5 min → "
-        f"+ {x0} min par semaine de charge (05, règle 1)."
-        if ecart > 0 else "Hausses : aucune.")
-    if lignes and ecart > 0:
-        dern = [ln for ln in lignes if ln["s"]["type"] == "charge"][i_pic - 1]
-        if dern["hausse"] != x and dern["s"]["num"] not in plafonnees:
-            r.calculs.append(f"Arrondi de la hausse : la semaine du pic (sem. {dern['s']['num']}) "
-                             f"prend + {dern['hausse']} min pour finir au pic visé.")
+    r.calculs.append(f"Plafond 1,10 × la plus longue séance des 30 derniers jours, contrôlé "
+                     f"{unite} ; 03, règle 1.")
 
     for ln in lignes:
         s = ln["s"]
@@ -212,7 +248,7 @@ def commande(e):
             h = ln["hausse"]
             pct = 100 * h / ln["prec"] if ln["prec"] else 0
             forte = h > 15 or pct > 10 + 1e-9
-            corps = f"{fmt_duree(ln['val'])} (+{h} min, +{pct:.0f} %"
+            corps = f"{fmt_duree(ln['val'])} ({h:+d} min, {pct:+.0f} %"
             corps += ", hausse forte)" if forte else ")"
             if forte:
                 r.signaux.append(f"Sem. {s['num']} : hausse forte de sortie longue "
@@ -223,26 +259,24 @@ def commande(e):
                      + ("maintenue" if allegee == "maintenue" else
                         f"−25 % de {fmt_duree(ln['prec'])}, arrondi à 5 min") + ")")
         if ln["ref"]:
-            corps += (f" ≤ 1,10 × {fmt_duree(ln['ref'])} = {fmt_duree(ln['plafond'])} "
-                      + "✅")
+            ref = f"{ln['ref']:.1f} km".replace(".", ",") if allure_ef else fmt_duree(ln["ref"])
+            corps += f" ≤ 1,10 × {ref} = {fmt_duree(ln['plafond'])} ✅"
         if s["num"] in plafonnees:
             corps += " (plafonnée à 1,10 ×)"
         r.calculs.append(tete + corps)
 
     # Signaux
     if plafonnees:
-        r.signaux.append("Note du prototype : semaine(s) " + ", ".join(map(str, plafonnees))
-                         + " ramenée(s) au plafond 1,10 × ; la suite part de cette valeur.")
-    r.signaux.append("Note du prototype : la semaine du pic reçoit le pic ; sa hausse absorbe "
-                     "l'arrondi à 5 min de la hausse.")
+        r.signaux.append(
+            f"Question sur le référentiel : {len(plafonnees)} semaine(s) de charge sur {i_pic} "
+            "au plafond 1,10 × (sem. " + ", ".join(map(str, plafonnees)) + ") : la ligne "
+            "régulière monte plus vite que le plafond, qui prime (05, règle 1).")
     if marathon:
-        r.signaux.append("Note du prototype : marathon = 2 sorties au pic (05.3 dit 2–3), "
-                         "la dernière en dernière semaine de charge (J-21).")
+        r.signaux.append(f"Question sur le référentiel : 05.3 dit 2–3 sorties au pic ; {au_pic} "
+                         "retenue(s), la dernière en dernière semaine de charge (J-21).")
     if allegee == "-25%":
         r.signaux.append("Choix de l'athlète : sortie longue des semaines allégées à −25 % "
                          "(milieu de −20 à −30 %) ou maintenue (05, règle 1).")
-    r.signaux.append("Note du prototype : plafond 1,10 × contrôlé en durée (procédures), "
-                     "pas en distance (05.2 et 03.1 parlent de distance).")
     if inatteignable:
         r.signaux.append(f"Pic inatteignable : pic visé {fmt_duree(pic)}, valeur atteinte "
                          f"{fmt_duree(atteint)} : signal du verdict (05, règle 1).")
@@ -258,9 +292,9 @@ def commande(e):
     r.ligne = (
         f"Calcul de la sortie longue : départ {fmt_duree(depart)} ("
         + ("dernière sortie longue de la reprise" if depart_reprise is not None
-           else f"médiane des 4 semaines au {fmt_date(date_plan)}")
+           else f"médiane des {len(vals)} semaines au {fmt_date(date_plan)}")
         + f") · pic visé {fmt_duree(pic)} (borne : {borne}) · {n_ch} semaines de charge, "
-        f"{n_al} allégées · + {x} min par semaine, chaque hausse ≤ 1,10 ×{fin}."
+        f"{n_al} allégées · + {x} min par semaine en moyenne, chaque hausse ≤ 1,10 ×{fin}."
     )
     r.entrees.insert(0, "découpage refait : " + decoupage_ligne)
     r.entrees += [

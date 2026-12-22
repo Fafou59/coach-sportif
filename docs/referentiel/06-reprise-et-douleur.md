@@ -6,6 +6,7 @@ Ce fichier fixe comment le coach gère la reprise après une course, une maladie
 
 **1. Reprise après une course** (révisée le 28/11/2026, décisions Q155–Q170)
 - **Règle** : après une course objectif A, la **Reprise après course** va du lendemain de la course au premier jour du bloc 1. Elle se compte en **semaines de reprise** : R1 est la semaine (lundi–dimanche) qui suit la semaine de course ; les jours restants de la semaine de course sont sans course. Chaque semaine suit un tableau fixe de volume, et le retour de l'intensité tombe dans une semaine donnée. Le Bilan de course fixe les dates ; mêmes données, mêmes chiffres.
+- **Priorité exigée** (QS22 du 22/12/2026) : toute course récente (6 dernières semaines) a sa priorité A, B ou C **avant** tout calcul de plan ; sans elle, le coach la demande. Après une course A, la date du bloc 1 est exigée elle aussi : elle vient du calendrier ci-dessous et fixe la semaine 1 du plan (fichier 04 règle 13). Ex. trail de 34 km-effort couru en A le dimanche 06/12/2026 : R1 le 07/12, bloc 1 en R5, le 04/01/2027.
 - **Catégorie de la course** : par la distance ; un trail se classe en **km-effort** (km + D+ / 100, D+ lu dans le Profil de course) : < 30 km-effort = ligne semi, 30–60 = ligne marathon, > 60 ou plus de 8 h de course = ligne ultra (Q167).
 - **Valeur par défaut** — calendrier (Q155) :
 

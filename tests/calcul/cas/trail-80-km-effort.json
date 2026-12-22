@@ -1,15 +1,29 @@
 {
   "date_plan": "2026-12-19",
-  "objectif_a": {"nom": "Trail des Crêtes", "date": "2027-05-30", "sport": "trail",
-                 "distance_km": 55, "d_plus_m": 2500, "duree_estimee_min": 480},
+  "objectif_a": {
+    "nom": "Trail des Crêtes",
+    "date": "2027-05-30",
+    "sport": "trail",
+    "distance_km": 55,
+    "d_plus_m": 2500,
+    "duree_estimee_min": 480
+  },
   "niveau": "intermediaire",
   "activites": [
-    {"date": "2026-11-16", "duree_min": 45}, {"date": "2026-11-18", "duree_min": 50},
+    {"date": "2026-11-04", "duree_min": 45},
+    {"date": "2026-11-08", "duree_min": 100},
+    {"date": "2026-11-11", "duree_min": 50},
+    {"date": "2026-11-15", "duree_min": 105},
+    {"date": "2026-11-16", "duree_min": 45},
+    {"date": "2026-11-18", "duree_min": 50},
     {"date": "2026-11-22", "duree_min": 105},
-    {"date": "2026-11-24", "duree_min": 45}, {"date": "2026-11-29", "duree_min": 115},
-    {"date": "2026-12-01", "duree_min": 50}, {"date": "2026-12-06", "duree_min": 150, "course": true},
+    {"date": "2026-11-24", "duree_min": 45},
+    {"date": "2026-11-29", "duree_min": 115},
+    {"date": "2026-12-01", "duree_min": 50},
     {"date": "2026-12-03", "duree_min": 60},
-    {"date": "2026-12-09", "duree_min": 45}, {"date": "2026-12-13", "duree_min": 110},
+    {"date": "2026-12-06", "duree_min": 150, "course": "B"},
+    {"date": "2026-12-09", "duree_min": 45},
+    {"date": "2026-12-13", "duree_min": 110},
     {"date": "2026-12-16", "duree_min": 50}
   ]
 }

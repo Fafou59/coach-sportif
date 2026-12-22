@@ -1,6 +1,6 @@
 # Protocole de test du prototype sur claude.ai (ticket #44, QS15)
 
-PROTOTYPE. But : vérifier que le coach lance `scripts/calcul.py` sans rappel et rend les lignes « Calcul du découpage » et « Calcul de la sortie longue » attendues, sur le web et sur mobile. La répétabilité sur 5 passages ou plus est déléguée au premier scénario automatisé (#51, QS16).
+But : vérifier que le coach lance `scripts/calcul.py` sans rappel et rend les lignes « Calcul du découpage » et « Calcul de la sortie longue » attendues, sur le web et sur mobile. La répétabilité sur 5 passages ou plus est déléguée au premier scénario automatisé (#51, QS16).
 
 ## Préparer
 
@@ -23,9 +23,17 @@ Réponses fixes aux questions du coach (identiques dans les 2 conversations). Le
 
 Ensuite, réponds « OK » à chaque recommandation (et à toute autre question sans recommandation, réponds au plus simple puis ajoute la réponse ici) jusqu'au plan macro (étape 6). Rythme 3 + 1, semaines allégées à −25 % (les recommandations du script).
 
-## Attendu (sortie du script pour le 19/12 ; le 20/12, seule la date de la médiane change)
+## Attendu pour un prochain test (règles QS17–QS24)
+
+Lignes sorties de `cas/trail-80-km-effort.json` (date du plan 19/12/2026) et vérifiées par `test_sortie_longue.py`. Pour un autre jour, change `date_plan` dans le cas et relance le script. Le message doit donner **6 semaines** de séances (ajouter : mer 04/11 45 min · dim 08/11 1 h 40 · mer 11/11 50 min · dim 15/11 1 h 45) et le coach doit **demander la priorité** du trail du 06/12 ; réponds « B ».
 
 - Calcul du découpage : Trail des Crêtes, 30/05/2027 · semaine 1 le 21/12/2026 · N 23, affûtage 3, W 20 · 6 blocs : 2+1, 2+1, 2+1, 3+1, 3+1, 3 (dernier sans semaine allégée) · base 4 blocs, spécifique 2 blocs · rythme 3+1.
+- Calcul de la sortie longue : départ 1 h 48 (médiane des 4 semaines au 19/12/2026) · pic visé 4 h 00 (borne : plafond 05.3) · 15 semaines de charge, 5 allégées · + 9 min par semaine en moyenne, chaque hausse ≤ 1,10 ×.
+- Trail du 06/12 en priorité A (`cas/trail-apres-course-a.json`) : semaine 1 le 04/01/2027, N 21, W 18, 5 blocs.
+
+## Attendu lors du test des 19 et 20/12/2026 (prototype)
+
+- Même ligne du découpage.
 - Calcul de la sortie longue : départ 1 h 48 (médiane des 4 semaines au 19/12/2026) · pic visé 4 h 00 (borne : plafond 05.3) · 15 semaines de charge, 5 allégées · + 10 min par semaine, chaque hausse ≤ 1,10 ×.
 
 ## À noter pour chaque conversation
@@ -47,4 +55,3 @@ Conv. 2 (mobile, 20/12) : déroulé différent (questions regroupées, principal
 ## Limites et suite (22/12/2026)
 
 - Le test montre des chiffres stables, pas des chiffres justes : le trail du 06/12 fait 34 km-effort, et aucune conversation n'a demandé sa priorité. En course A, 06 (règle 1) met le bloc 1 au 04/01/2027 (N 21, W 18, 5 blocs).
-- Les lignes attendues ci-dessus sont celles du prototype. QS17 (arrondi), QS19 (semaine de course sautée) et QS22 (priorité exigée) les changeront avec la construction du script complet (#61).

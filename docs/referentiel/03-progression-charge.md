@@ -8,6 +8,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Règle** : vérifier avant chaque séance de course que sa distance prévue ne dépasse pas de plus de 10 % la plus longue sortie des 30 derniers jours.
 - **Valeur par défaut** :
   - Plafond = 1,10 × la sortie la plus longue des 30 derniers jours. Il prime sur toute autre règle de progression (fichier 05 règle 1).
+  - Unité (QS18 du 20/12/2026) : distance sur route quand les activités la donnent, sinon durée ; durée en trail, et à vélo si l'on y contrôle un plafond (la règle elle-même ne vise que la course, règle 7).
   - C'est un **plafond, pas un rythme** (précisé le 28/11/2026, Q147) : la sortie longue monte par hausses régulières vers un pic visé (fichier 05, règles 1 et 12), chacune contrôlée sous 1,10 ×.
   - Au-delà de 1,30, alerte forte. Ce seuil est un repère de convention : le risque observé ne croît pas régulièrement au-delà de 1,10 (HRR 1,64 à +10–30 %, 1,52 à +30–100 %, 2,28 au-delà de × 2).
   - Ne jamais doubler la distance de la plus longue sortie.

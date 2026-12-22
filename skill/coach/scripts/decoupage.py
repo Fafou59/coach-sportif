@@ -1,13 +1,13 @@
 """Découpage du plan macro en phases et en blocs (référentiel 04, règles 4 et 13).
 
-PROTOTYPE (ticket #44) : sous-commande `decoupage`.
+Sous-commande `decoupage`.
 """
 
 import math
 from datetime import timedelta
 
 from commun import (DonneeManquante, Resultat, fmt_date, lire, lire_choix,
-                    lire_date, lundi)
+                    lire_courses, lire_date, lundi)
 
 SPORTS = ("route", "trail", "velo")
 
@@ -60,7 +60,7 @@ def blocs(W, rythme):
             charges[i % k] -= 1
             deficit -= 1
         i += 1
-        if i > 10 * k:  # garde-fou du prototype
+        if i > 10 * k:
             raise DonneeManquante("Découpage impossible : W trop petit pour le rythme.")
     return [(c, n < k - 1) for n, c in enumerate(charges)]
 
@@ -72,19 +72,27 @@ def decouper(e):
     o = lire_objectif(e)
     rythme = lire_choix(e, "rythme", "3+1 par défaut, 2+1 sur critère observé",
                         ("3+1", "2+1"), defaut="3+1")
+    courses = [c for c in lire_courses(e) if c["date"] < date_plan]
     bloc1 = lire_date(e, "debut_bloc1", "après une course A : lundi du bloc 1",
                       defaut=None)
+    courses_a = [c for c in courses if c["priorite"] == "A"]
+    if courses_a and bloc1 is None:
+        raise DonneeManquante(
+            f"Donnée manquante : debut_bloc1 (lundi du bloc 1 après la course A du "
+            f"{fmt_date(courses_a[-1]['date'])}, donné par la Reprise après course, "
+            "06, règle 1).")
 
     # 1. Compte (Q208)
-    if bloc1 is not None:
-        s1 = lundi(bloc1)
-        source_s1 = "semaine du bloc 1 après la reprise (06.1)"
-    elif date_plan.weekday() == 0:
+    if date_plan.weekday() == 0:
         s1 = date_plan
         source_s1 = "la date du plan est un lundi"
     else:
         s1 = lundi(date_plan) + timedelta(days=7)
         source_s1 = "première semaine entière après le " + fmt_date(date_plan)
+    en_reprise = bloc1 is not None and lundi(bloc1) >= s1
+    if en_reprise:
+        s1 = lundi(bloc1)
+        source_s1 = "semaine du bloc 1 après la reprise (06, règle 1)"
     s_course = lundi(o["date"])
     if s_course < s1:
         raise DonneeManquante("L'objectif A tombe avant la semaine 1.")
@@ -156,14 +164,19 @@ def decouper(e):
             "Affûtage : " + ", ".join(f"{s['type']} sem. {s['num']} (lun. {fmt_date(s['lundi'])})"
                                       for s in aff) + ".")
 
-    if s1 > date_plan:
+    if en_reprise and s1 > date_plan:
+        r.calculs.append(
+            f"Du {fmt_date(date_plan)} au {fmt_date(s1 - timedelta(days=1))} : semaines de "
+            "reprise, hors découpage (06, règle 1 ; 04.13, point 1).")
+    elif s1 > date_plan:
         r.calculs.append(
             f"Semaine 0 : du {fmt_date(date_plan)} au {fmt_date(s1 - timedelta(days=1))}, "
             f"hors découpage, EF au volume habituel (04.13, point 1).")
-    if date_plan.weekday() == 0 and bloc1 is None:
-        r.signaux.append(
-            "Note du prototype : date du plan un lundi = semaine 1 ce lundi-là, pas de semaine 0 "
-            "(04.13 dit « première semaine entière après la date »).")
+    for c in courses:
+        if c["priorite"] == "B":
+            r.signaux.append(
+                f"Course B du {fmt_date(c['date'])} : délais d'intensité et semaine(s) de "
+                "récupération à appliquer, sans déplacer de bloc (06, règle 1 ; 04.13, point 6).")
     if T_eff < T:
         r.signaux.append(f"Plan plus court que l'affûtage ({N} < {T} semaines) : à signaler au verdict.")
     if W == 0:
@@ -177,13 +190,16 @@ def decouper(e):
         + (f", {o['distance_km']:g} km" if "distance_km" in o else "")
         + (f", D+ {o['d_plus_m']:g} m" if "d_plus_m" in o else ""),
         f"rythme {rythme}" + ("" if "rythme" in e else " (par défaut)"),
+        "courses récentes : " + (", ".join(f"{fmt_date(c['date'])} (priorité {c['priorite']})"
+                                           for c in courses) or "aucune"),
     ]
     if bloc1:
         r.entrees.append(f"début du bloc 1 {fmt_date(bloc1)}")
 
     structure = {"date_plan": date_plan, "objectif": o, "s1": s1, "N": N, "T": T_eff,
                  "W": W, "blocs": bl, "n_base": n_base, "n_spec": n_spec,
-                 "semaines": semaines, "ligne_affutage": ligne, "rythme": rythme}
+                 "semaines": semaines, "ligne_affutage": ligne, "rythme": rythme,
+                 "courses_a": courses_a, "en_reprise": en_reprise}
     r.donnees = {"N": N, "T": T_eff, "W": W, "k": k, "blocs": formats,
                  "base": n_base, "specifique": n_spec,
                  "semaine1": s1.isoformat(),

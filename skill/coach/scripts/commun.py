@@ -1,7 +1,7 @@
 """Outils communs du script de calcul du coach.
 
-PROTOTYPE (ticket #44, décisions QS6–QS15) : à reprendre avant la v0.5.
-Bibliothèque standard seulement.
+Bibliothèque standard seulement (QS6). Chaque règle appliquée cite son fichier et son
+numéro dans le référentiel, qui fait foi (QS13).
 """
 
 import math
@@ -46,6 +46,40 @@ def lire_choix(d, chemin, aide, valeurs, defaut=...):
     return v
 
 
+def lire_courses(e):
+    """Courses récentes avec leur priorité (06, règle 1 ; QS22) : [{date, priorite}].
+
+    Lues dans `courses_recentes` ([] = aucune) et dans les séances de `activites` dont le
+    champ `course` vaut "A", "B" ou "C". L'une des deux listes est exigée : une course
+    récente passée sous silence avancerait le bloc 1.
+    """
+    if e.get("courses_recentes") is None and e.get("activites") is None:
+        raise DonneeManquante(
+            "Donnée manquante : courses_recentes (courses des 6 dernières semaines avec leur "
+            "priorité A, B ou C ; [] s'il n'y en a pas).")
+    courses = {}
+    for n, c in enumerate(lire(e, "courses_recentes", "liste", list, defaut=[])):
+        jj = lire_date(c, "date", f"courses_recentes[{n}].date")
+        courses[jj] = lire_priorite(c, "priorite", jj)
+    for n, a in enumerate(lire(e, "activites", "liste", list, defaut=[])):
+        if a.get("course"):
+            jj = lire_date(a, "date", f"activites[{n}].date")
+            p = lire_priorite(a, "course", jj)
+            if courses.get(jj, p) != p:
+                raise DonneeManquante(f"Course du {fmt_date(jj)} : deux priorités différentes.")
+            courses[jj] = p
+    return [{"date": jj, "priorite": p} for jj, p in sorted(courses.items())]
+
+
+def lire_priorite(d, cle, jj):
+    p = d.get(cle)
+    if p not in ("A", "B", "C"):
+        raise DonneeManquante(
+            f"Donnée manquante : priorité de la course du {fmt_date(jj)} "
+            f"({cle} : \"A\", \"B\" ou \"C\", à demander à l'athlète) (06, règle 1).")
+    return p
+
+
 # --- dates et durées -----------------------------------------------------
 
 def lundi(j):
@@ -63,6 +97,12 @@ def fmt_duree(minutes):
     return f"{m // 60} h {m % 60:02d}"
 
 
+def fmt_allure(s_km):
+    """Allure en min:s par km."""
+    s = arrondi1(s_km)
+    return f"{s // 60}:{s % 60:02d}/km"
+
+
 def arrondi5(minutes):
     """Arrondi à 5 min le plus proche (moitié vers le haut)."""
     return int(math.floor(minutes / 5 + 0.5)) * 5
@@ -71,6 +111,11 @@ def arrondi5(minutes):
 def plancher5(minutes):
     """Arrondi d'un plafond : vers le bas, à 5 min."""
     return int(math.floor(minutes / 5 + 1e-9)) * 5
+
+
+def arrondi1(x):
+    """Arrondi à l'unité la plus proche (moitié vers le haut)."""
+    return int(math.floor(x + 0.5 + 1e-9))
 
 
 def mediane(valeurs):

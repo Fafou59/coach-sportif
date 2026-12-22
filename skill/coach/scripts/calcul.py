@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Calculs du coach : mêmes données, mêmes chiffres.
 
-PROTOTYPE (ticket #44, décisions QS6–QS15). Sous-commandes du prototype :
-`decoupage` et `sortie-longue`. Entrées en JSON sur l'entrée standard ; sortie en
+Une sous-commande par ligne « Calcul des … » du carnet (QS7). Entrées en JSON sur l'entrée standard ; sortie en
 texte (Ligne carnet, Calculs, Signaux, Entrées), ou en JSON avec --json.
 
 Usage :
@@ -29,7 +28,7 @@ COMMANDES = {
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Calculs du coach (prototype).")
+    p = argparse.ArgumentParser(description="Calculs du coach.")
     p.add_argument("commande", choices=sorted(COMMANDES))
     p.add_argument("--json", action="store_true", help="sortie JSON (tests)")
     args = p.parse_args(argv)

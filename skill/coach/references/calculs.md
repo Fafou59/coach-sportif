@@ -1,6 +1,6 @@
 # Calculs par le script
 
-`scripts/calcul.py`, dans le dossier où tu as lu `SKILL.md`, fait les calculs chiffrés du coach : mêmes données, mêmes chiffres. Prototype : deux sous-commandes, `decoupage` et `sortie-longue`.
+`scripts/calcul.py`, dans le dossier où tu as lu `SKILL.md`, fait les calculs chiffrés du coach : mêmes données, mêmes chiffres.
 
 ## Lancer le script
 
@@ -16,9 +16,10 @@
 3. Utilise la sortie :
    - **Ligne carnet** : recopiée telle quelle au carnet.
    - **Calculs** : montrés dans le message, une ligne par chiffre (tu peux les mettre en tableau sans changer un chiffre).
-   - **Signaux** : chacun devient une ligne du verdict ou une ❓ ; « Choix de l'athlète » : ❓ avec la valeur du script comme recommandation ; « Question sur le référentiel » : SKILL.md, Règles et preuves ; « Note du prototype » : note au journal des décisions, hors du message.
+   - **Signaux** : chacun devient une ligne du verdict ou une ❓ ; « Choix de l'athlète » : ❓ avec la valeur du script comme recommandation ; « Question sur le référentiel » : SKILL.md, Règles et preuves.
    - **Entrées** : gardées pour toi ; elles servent à vérifier que deux calculs partent des mêmes données.
-4. `ÉCHEC : Donnée manquante …` : demande la donnée à l'athlète ou lis-la dans Garmin, puis relance. Un choix de l'athlète (rythme 2 + 1, semaine allégée maintenue) entre dans le JSON et le calcul se relance.
+4. `ÉCHEC : Donnée manquante …` : demande la donnée à l'athlète ou lis-la dans Garmin, puis relance. Un choix de l'athlète (rythme 2 + 1, semaine allégée maintenue) entre dans le JSON.
+5. **Relance** seulement si une donnée ou un choix du JSON a changé ; sinon recopie la ligne du carnet.
 
 Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal a sa ❓ ou sa ligne de verdict.
 
@@ -38,7 +39,8 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `objectif_a.distance_km` | distance officielle (route, trail) | Objectifs |
 | `objectif_a.d_plus_m` | D+ (trail) | Profil de course |
 | `rythme` | `3+1` (par défaut) ou `2+1` sur critère observé | Plan |
-| `debut_bloc1` | après une course A : lundi du bloc 1 (06, règle 1) | Plan, ligne « Calcul de la reprise » |
+| `courses_recentes` | courses des 6 dernières semaines : `date`, `priorite` (`A`, `B` ou `C`) ; `[]` s'il n'y en a pas. Inutile si `activites` est donné | Garmin et Objectifs ; priorité inconnue : ❓ à l'athlète |
+| `debut_bloc1` | exigé après une course A : lundi du bloc 1 (06, règle 1) | Plan, ligne « Calcul de la reprise » |
 
 ### `sortie-longue`
 
@@ -47,11 +49,12 @@ Les champs de `decoupage`, plus :
 | Champ | Contenu | Source |
 |---|---|---|
 | `niveau` | `debutant`, `intermediaire` ou `confirme` | Athlète |
-| `objectif_a.duree_estimee_min` | durée de course estimée, en min | Verdict (étape 4) |
-| `activites` | chaque séance de course des **5 semaines** avant `date_plan` : `date`, `duree_min`, `course` (`true` pour une course) | Garmin, `get_activities_by_date` |
+| `objectif_a.duree_estimee_min` | durée de course, en min : chrono visé validé par l'athlète, sinon ton estimation | Objectifs |
+| `activites` | chaque séance de course des **6 semaines** avant `date_plan` : `date`, `duree_min`, `distance_km` (route), et pour une course `course` = sa priorité (`A`, `B` ou `C`) | Garmin, `get_activities_by_date` |
 | `contrainte_weekend_min` | durée maximale du week-end, si l'athlète en a une | Athlète, contraintes |
 | `allegee` | `-25%` (par défaut) ou `maintenue` | choix de l'athlète |
-| `depart_reprise_min` | après une reprise : dernière sortie longue de la reprise | Plan |
+| `allure_ef_s_km` | route : allure EF, en secondes par km ; sert à contrôler 1,10 × en distance | Repères |
+| `depart_reprise_min` | exigé après une course A : dernière sortie longue de la reprise, en min | Plan, ligne « Calcul de la reprise » |
 
 Exemple :
 
@@ -60,7 +63,7 @@ Exemple :
  "objectif_a": {"nom": "Trail des Crêtes", "date": "2027-05-30", "sport": "trail",
                 "distance_km": 55, "d_plus_m": 2500, "duree_estimee_min": 480},
  "activites": [{"date": "2026-12-13", "duree_min": 110},
-               {"date": "2026-12-06", "duree_min": 150, "course": true}]}
+               {"date": "2026-12-06", "duree_min": 150, "course": "B"}]}
 ```
 
 ## Mode dégradé

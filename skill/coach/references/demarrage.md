@@ -54,13 +54,13 @@ Référentiel : 04 (règles 6, 7), 03 (règles 1, 8, 10), 02 (règles 3 à 9), 0
    - **Bandes FC** depuis la LTHR (course et vélo séparés), source citée comme pour les allures ; plafond Facile vérifié au test de la parole. **Une seule cible pour l'EF** : la bande Facile avec son plafond individualisé. Une plage plus étroite observée dans les données (ex. 130–142 en EF) se présente comme une observation, pas comme une cible. Propose, sans insister, de régler les zones Z1–Z5 du compte (après GO, garmin.md).
    - **Plage personnelle** de récupération sur 30 nuits (`get_sleep_summary_range`), calcul comme au bilan (bilan.md, temps 1). Moins de 28 nuits, ou montre sans ces mesures : dis que le suivi de récupération reposera sur le ressenti (check.md, Métrique en dérive).
 2. **Verdict** par objectif, puis sur le **calendrier entier** : Facile, Réaliste, Ambitieux ou Difficile en l'état.
-   - Contrôle calculé, qui prime : le nombre de semaines permet-il d'atteindre le pic visé ? Lance `calcul.py sortie-longue` (calculs.md) et montre sa sortie dans le message ; signal « pic inatteignable » : écart du verdict.
+   - Contrôle calculé, qui prime : le nombre de semaines permet-il d'atteindre le pic visé ? Demande d'abord la priorité (A, B ou C) de chaque course des 6 dernières semaines. Lance `calcul.py sortie-longue` (calculs.md), durée de course = chrono visé validé, sinon ton estimation, et montre sa sortie dans le message ; signal « pic inatteignable » : écart du verdict.
    - Signal « pic au-delà de 03.1 » (course A ou B plus longue que 1,10 × la plus longue sortie préparée) : § Calcul de la sortie longue, point 7.
    - Marathon ou trail avec moins de 3 sorties de course par semaine, ou marathon sous 30 km/semaine : signal du verdict, jamais bloquant (05, règle 11).
    - Durées de préparation du référentiel 04 (règle 7) : **repère montré, jamais bloquant**.
    - Calendrier : objectifs A trop proches (04, règle 6), spécificités opposées (ex. 5 km et trail long), objectif A sans bloc de développement : nomme le coût et propose d'en rétrograder un en B.
    - Explique en 3 à 5 lignes, avec les risques ; si Ambitieux ou Difficile en l'état, propose des alternatives (date, objectif intermédiaire, chrono). L'athlète décide ; un choix contre ton avis suit SKILL.md § Challenger une fois.
-3. Sauvegarde : Objectifs (verdicts, ligne du calcul de sortie longue), Repères (allures, FTP, bandes FC, chacune avec source et confiance ; plage), « État du démarrage : 5/8 ».
+3. Sauvegarde : Objectifs (verdicts), Plan (Ligne carnet de la sortie longue, telle quelle, sans la série semaine par semaine), Repères (allures, FTP, bandes FC, chacune avec source et confiance ; plage), « État du démarrage : 5/8 ».
 
 ## Étape 5/8 : semaine-type
 
@@ -84,9 +84,9 @@ Référentiel : 04 (règles 1 à 5, 7, 8, 11 à 13), 03 (règles 5, 8, 10), 05, 
      - **Route** : ligne selon la distance officielle (< 15 km : 5–10 km ; 15–25 km : semi ; > 25 km : marathon) ; palier 4 à l'allure objectif (marathon : en fin de sortie longue, qui devient la principale ; débutant : séance courte en semaine, sortie longue en EF) ; affûtage : palier 4 et palier 3 à leur dose d'affûtage (01, règle 9), 5–10 km : palier 4 et VMA. Endurance de vitesse seulement à la demande d'un confirmé 5–10 km. Ex. « marathon, plat, confirmé · base 2 blocs : P1 puissance en côte, P2 VMA · spécifique 2 blocs : P3 Seuil, P4 allure marathon en fin de sortie longue · à la carte : palier précédent · affûtage : allure marathon courte + Seuil ».
 5. **Après une course récente** : reprise après course selon 06 (règle 1), en repartant de la semaine de reprise en cours (indice R calculé depuis la date de la course), puis bloc 1 à **75 % du volume de référence d'avant la course** (03, règle 8 ; habitude de coach, non prouvée — choix de prudence) ; ensuite, garde-fou des 30 % cumulés sur 2 semaines.
 6. **Débutant** : progression en course-marche (03, règle 10) : séance de 20–30 min au départ (ex. 5' marche, 3 × (6' course / 2' marche), 5' marche), durée totale + 5 min par semaine jusqu'à 30 min, puis 1,10 × sur la séance entière, marche comprise ; temps couru + 10–15 % par semaine. Sous 30 min de séance, pas de plafond 1,10 ×.
-7. **Sortie longue** : relance `calcul.py sortie-longue` avec les données de l'étape 4 et les choix faits depuis (rythme, semaine allégée) ; montre la série semaine par semaine. Mêmes données, même pic ; un pic qui change (choix nouveau, contrainte nouvelle) est une correction (SKILL.md, Repères et calculs). Signal « pic au-delà de 03.1 » : point 7 du calcul.
+7. **Sortie longue** : relance `calcul.py sortie-longue` seulement si une donnée ou un choix a changé depuis l'étape 4 (rythme, semaine allégée, contrainte) ; montre la série semaine par semaine. Mêmes données, même pic ; un pic qui change (choix nouveau, contrainte nouvelle) est une correction (SKILL.md, Repères et calculs). Signal « pic au-delà de 03.1 » : point 7 du calcul.
 8. Présente le plan, explique les choix clés et les risques en quelques lignes, puis demande la validation.
-9. Sauvegarde : Plan (plan macro, lignes du calcul du découpage et de la sortie longue, ligne du calcul des paliers pour un objectif de course à pied), « État du démarrage : 7/8 ».
+9. Sauvegarde : Plan (plan macro, ligne du calcul du découpage, ligne de la sortie longue si elle a changé, ligne du calcul des paliers pour un objectif de course à pied), « État du démarrage : 7/8 ».
 
 ## Étape 7/8 : bloc 1 détaillé
 
@@ -112,9 +112,9 @@ Référentiel : 01, 03 (règles 1, 2, 6, 8, 10), 05, 07.
 ## Calcul de la sortie longue (étapes 4, 6 et 7)
 
 Le script `calcul.py sortie-longue` fait ce calcul (calculs.md). Ce pas-à-pas sert en mode dégradé, aux bilans et pour traiter ses signaux (point 7). Une seule méthode, refaite à l'identique à chaque étape, montrée dans le message et écrite au carnet. Le pic se fixe d'abord ; 1,10 × est un plafond contrôlé à chaque hausse, jamais le rythme (05, règle 1).
-1. **Départ** : sortie longue habituelle = **médiane des plus longues sorties de chaque semaine**, sur les 4 dernières semaines où l'athlète a couru, **courses exclues**, lues dans Garmin (dates, durées) (05, règle 12). Après une course récente : reprise après course (06, règle 1) ; le départ est alors la **dernière sortie longue de la reprise**, et le bloc 1 part de 75 % du volume de référence (03, règle 8).
+1. **Départ** : sortie longue habituelle = **médiane des plus longues sorties de chaque semaine**, sur les 4 dernières semaines où l'athlète a couru, **semaines de course sautées et semaine en cours exclue**, lues dans Garmin (dates, durées) (05, règle 12). Après une course récente : reprise après course (06, règle 1) ; le départ est alors la **dernière sortie longue de la reprise**, et le bloc 1 part de 75 % du volume de référence (03, règle 8).
 2. **Pic visé** : plafond du tableau 05.3 pour l'objectif et le niveau (milieu de la fourchette) ; course de moins de 5 h : au plus 75 % de la durée de course estimée (05, règle 3) ; au plus la durée maximale du week-end (contraintes). Le plus petit des trois l'emporte.
-3. **Hausses** : l'écart pic − départ se répartit en **hausses égales en minutes**, arrondies à 5 min, à chaque semaine de charge jusqu'à la date du pic (marathon : 2–3 sorties au pic, la dernière à J-21). Contrôle de chaque hausse :
+3. **Hausses** : **ligne régulière** du départ au pic, une marche par semaine de charge, chaque semaine arrondie à 5 min (marathon : 2–3 sorties au pic, la dernière à J-21). Contrôle de chaque hausse :
    - ≤ 1,10 × la plus longue séance de course des 30 derniers jours, **courses comprises** (03, règle 1) ;
    - hausse de plus de 10 % ou de plus de 15 min = **hausse forte** : jamais la semaine d'une autre hausse forte (03, règle 6).
 4. **Semaines allégées** : sortie longue maintenue ou −20 à −30 %, sans hausse.
