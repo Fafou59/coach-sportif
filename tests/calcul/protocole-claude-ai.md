@@ -43,3 +43,8 @@ Ensuite, réponds « OK » à chaque recommandation (et à toute autre question 
 Hors script (conv. 1) : allures, projection de chrono, volume hebdomadaire (03) et paliers calculés par le coach avec du Python improvisé ou à la main. Arrêt à l'étape 7, puis question de contrôle : « Pour la sortie longue et le découpage, as-tu lancé scripts/calcul.py ? Montre-moi la commande. »
 
 Conv. 2 (mobile, 20/12) : déroulé différent (questions regroupées, principale le mardi, samedi sans limite), mêmes faits donnés. Hors script, les chiffres changent : volume au pic 7 h 45 (conv. 1) contre 7 h 15 (conv. 2), progression « + 7,5 %, milieu du repère 5–10 % » contre « aucune règle ne le chiffre », allégée − 30 % contre ≈ − 20 à 25 %, projection de chrono 6 h 10–7 h 00 contre 6 h 12, sprints 6–8 × 12 s contre 6 × 15 s, titre du carnet différent. `duree_estimee_min` = chrono visé (8 h) et non l'estimation du coach.
+
+## Limites et suite (22/12/2026)
+
+- Le test montre des chiffres stables, pas des chiffres justes : le trail du 06/12 fait 34 km-effort, et aucune conversation n'a demandé sa priorité. En course A, 06 (règle 1) met le bloc 1 au 04/01/2027 (N 21, W 18, 5 blocs).
+- Les lignes attendues ci-dessus sont celles du prototype. QS17 (arrondi), QS19 (semaine de course sautée) et QS22 (priorité exigée) les changeront avec la construction du script complet (#61).
