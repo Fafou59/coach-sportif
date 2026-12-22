@@ -7,12 +7,10 @@ couvre pas est refusé, ou signalé « Question sur le référentiel » (tableau
 import math
 from datetime import timedelta
 
-from commun import (DonneeManquante, arrondi1, arrondi5, fmt_allure, fmt_date,
-                    fmt_duree, lire,
-                    lire_choix, lire_date, lundi, mediane, plancher5)
+from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, arrondi1, arrondi5,
+                    fmt_allure, fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi,
+                    mediane, plancher5)
 from decoupage import decouper
-
-NIVEAUX = ("debutant", "intermediaire", "confirme")
 
 # Tableau 05.3, en minutes : (bas, haut) par niveau ; None = « — ».
 TABLEAU_05_3 = {
@@ -197,8 +195,8 @@ def commande(e):
             f"Question sur le référentiel : 05.3 n'a pas de valeur pour « {ligne} », "
             f"niveau {niveau}.")
     bas, haut = fourchette
-    detail = (f"{ligne}, {niveau}" if bas == haut else
-              f"milieu de {fmt_duree(bas)}–{fmt_duree(haut)}, {ligne}, {niveau}, "
+    detail = (f"{ligne}, {NOMS_NIVEAUX[niveau]}" if bas == haut else
+              f"milieu de {fmt_duree(bas)}–{fmt_duree(haut)}, {ligne}, {NOMS_NIVEAUX[niveau]}, "
               "arrondi à 5 min inférieur")
     bornes = [(plancher5((bas + haut) / 2), "plafond 05.3", detail)]
     if duree_course < 300:
@@ -298,7 +296,7 @@ def commande(e):
     )
     r.entrees.insert(0, "découpage refait : " + decoupage_ligne)
     r.entrees += [
-        f"niveau {niveau}",
+        f"niveau {NOMS_NIVEAUX[niveau]}",
         f"durée de course estimée {fmt_duree(duree_course)}",
         f"contrainte du week-end {fmt_duree(contrainte)}" if contrainte else "pas de contrainte de durée",
         f"{len(acts)} séance(s) de course" + (f", départ imposé {fmt_duree(depart_reprise)}"

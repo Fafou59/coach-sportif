@@ -7,6 +7,9 @@ numéro dans le référentiel, qui fait foi (QS13).
 import math
 from datetime import date, timedelta
 
+NIVEAUX = ("debutant", "intermediaire", "confirme")
+NOMS_NIVEAUX = {"debutant": "débutant", "intermediaire": "intermédiaire", "confirme": "confirmé"}
+
 
 class DonneeManquante(Exception):
     """Entrée absente ou invalide : le script refuse au lieu d'inventer (QS8)."""

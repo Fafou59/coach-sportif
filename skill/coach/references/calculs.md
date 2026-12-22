@@ -28,6 +28,8 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | Sous-commande | Ligne du carnet | Étapes | Règles |
 |---|---|---|---|
 | `decoupage` | Calcul du découpage | Démarrage 6 ; fin de bloc (nouveau découpage) | 04, règles 4 et 13 |
+| `paliers` | Calcul des paliers (course à pied) | Démarrage 6 | 04, règles 8, 11 et 12 |
+| `zones` | lignes des tableaux Bandes FC et Puissances (Repères) | Démarrage 4 ; fin de bloc si la LTHR ou la FTP change | 02, règles 5 à 7 |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
 
 ### `decoupage`
@@ -41,6 +43,31 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `rythme` | `3+1` (par défaut) ou `2+1` sur critère observé | Plan |
 | `courses_recentes` | courses des 6 dernières semaines : `date`, `priorite` (`A`, `B` ou `C`) ; `[]` s'il n'y en a pas. Inutile si `activites` est donné | Garmin et Objectifs ; priorité inconnue : ❓ à l'athlète |
 | `debut_bloc1` | exigé après une course A : lundi du bloc 1 (06, règle 1) | Plan, ligne « Calcul de la reprise » |
+
+### `paliers`
+
+Les champs de `decoupage`, plus :
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `niveau` | `debutant`, `intermediaire` ou `confirme` | Athlète |
+| `objectif_a.d_plus_m` | D+, sur route aussi (`0` si plat) : donne la catégorie | Profil de course |
+| `objectif_a.duree_estimee_min` | trail : durée de course, en min | Objectifs |
+| `objectif_a.montees_min` | trail : liste des durées estimées des montées principales, en min ; `[]` = aucune ; `"inconnues"` si seuls distance et D+ sont connus | Profil de course |
+| `cote_accessible_min` | trail : plus longue côte accessible, en min | Athlète, contraintes |
+| `premier_bloc_dur` | débutant : numéro du premier bloc avec une séance dure (01, règle 3) | ❓ à l'athlète |
+
+### `zones`
+
+Un sport par appel.
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `sport` | `course` ou `velo` | |
+| `source`, `confiance` | test ou course avec sa date ; `elevee`, `moyenne` ou `faible` | Garmin, tests |
+| `lthr_bpm` | FC au seuil du sport : moyenne des 20 dernières min de 30 min à fond, ou d'un 10 km à fond | Garmin |
+| `plafond_parole_bpm` | plafond Facile au test de la parole, s'il est fait | Repères |
+| `ftp_w`, ou `puissance_20min_w` avec `date` et `date_effort`, ou `puissance_1min_rampe_w` | vélo : FTP connue, meilleur effort de 20 min, ou meilleure minute du test rampe | Garmin, `get_power_duration_curve` |
 
 ### `sortie-longue`
 
