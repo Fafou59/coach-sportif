@@ -1,0 +1,157 @@
+"""Tests de la sortie longue (05.1, 05.3, 05.12, 03.1) sur des cas calculés à la main.
+
+Lancer : python -m unittest discover tests/calcul
+"""
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI.parents[1] / "skill" / "coach" / "scripts"))
+
+from commun import DonneeManquante  # noqa: E402
+from decoupage import decouper  # noqa: E402
+from sortie_longue import commande  # noqa: E402
+
+LIGNE_DECOUPAGE = (
+    "Calcul du découpage : Trail des Crêtes, 30/05/2027 · semaine 1 le 21/12/2026 · N 23, "
+    "affûtage 3, W 20 · 6 blocs : 2+1, 2+1, 2+1, 3+1, 3+1, 3 (dernier sans semaine allégée) · "
+    "base 4 blocs, spécifique 2 blocs · rythme 3+1.")
+LIGNE_SORTIE_LONGUE = (
+    "Calcul de la sortie longue : départ 1 h 48 (médiane des 4 semaines au 19/12/2026) · pic "
+    "visé 4 h 00 (borne : plafond 05.3) · 15 semaines de charge, 5 allégées · + 9 min par "
+    "semaine en moyenne, chaque hausse ≤ 1,10 ×.")
+
+
+def cas(nom):
+    return json.loads((ICI / "cas" / f"{nom}.json").read_text(encoding="utf-8"))
+
+
+class Trail80KmEffort(unittest.TestCase):
+
+    def setUp(self):
+        self.r = commande(cas("trail-80-km-effort"))
+
+    def test_depart_mediane_hors_course(self):
+        # semaine de la course (30/11) sautée, semaine en cours (14/12) exclue :
+        # 1 h 45 (09/11), 1 h 45, 1 h 55, 1 h 50 → (105 + 110) / 2 = 107,5 (05.12, QS19, QS20)
+        self.assertEqual(self.r.donnees["depart"], 108)
+
+    def test_pic_plafond_05_3(self):
+        self.assertEqual((self.r.donnees["pic"], self.r.donnees["borne"]), (240, "plafond 05.3"))
+
+    def test_ligne_reguliere(self):
+        # 05.1, QS17 : 108 + 132 × j / 15, arrondi à 5 min
+        charges = [s["minutes"] for s in self.r.donnees["serie"] if s["type"] == "charge"]
+        self.assertEqual(charges, [115, 125, 135, 145, 150, 160, 170, 180, 185, 195, 205,
+                                   215, 220, 230, 240])
+
+    def test_lignes_attendues(self):
+        # recopiées dans protocole-claude-ai.md
+        self.assertEqual(decouper(cas("trail-80-km-effort"))[1].ligne, LIGNE_DECOUPAGE)
+        self.assertEqual(self.r.ligne, LIGNE_SORTIE_LONGUE)
+
+    def test_aucune_note_du_prototype(self):
+        self.assertFalse(any("prototype" in s for s in self.r.signaux))
+
+    def test_course_au_dela_de_1_10(self):
+        self.assertTrue(any("pic au-delà de 03.1" in s for s in self.r.signaux))
+
+    def test_deux_passages_meme_texte(self):
+        self.assertEqual(self.r.texte(), commande(cas("trail-80-km-effort")).texte())
+
+
+class ApresCourseA(unittest.TestCase):
+    """Le même athlète, trail du 06/12 couru en A : bloc 1 en R5 (06.1, QS22)."""
+
+    def test_bloc_1_le_4_janvier(self):
+        st, _ = decouper(cas("trail-apres-course-a"))
+        self.assertEqual((st["s1"].isoformat(), st["N"], st["W"], len(st["blocs"])),
+                         ("2027-01-04", 21, 18, 5))
+
+    def test_depart_de_la_reprise(self):
+        r = commande(cas("trail-apres-course-a"))
+        self.assertEqual(r.donnees["depart"], 75)
+
+    def test_semaines_au_plafond_au_verdict(self):
+        # 05.1, QS27 : le rattrapage atteint le pic, et le signal compte les semaines
+        r = commande(cas("trail-apres-course-a"))
+        self.assertFalse(r.donnees["inatteignable"])
+        self.assertTrue(any(s.startswith("8 semaine(s) de charge sur 14") for s in r.signaux))
+
+    def test_depart_de_la_reprise_exige(self):
+        e = cas("trail-apres-course-a")
+        del e["depart_reprise_min"]
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+
+
+class Semi(unittest.TestCase):
+
+    def entrees(self, **kw):
+        e = {"date_plan": "2027-01-03", "niveau": "intermediaire",
+             "objectif_a": {"nom": "semi", "date": "2027-03-28", "sport": "route",
+                            "distance_km": 21.1, "duree_estimee_min": 125},
+             "activites": [{"date": "2026-12-13", "duree_min": 70},
+                           {"date": "2026-12-20", "duree_min": 75},
+                           {"date": "2026-12-27", "duree_min": 70},
+                           {"date": "2027-01-02", "duree_min": 80}]}
+        e.update(kw)
+        return e
+
+    def test_borne_75_pourcent(self):
+        # 05.3 : milieu 1 h 45–2 h = 112,5 → 110 ; 75 % × 125 = 93,75 → 90 : 90 l'emporte
+        r = commande(self.entrees())
+        self.assertEqual((r.donnees["pic"], r.donnees["borne"]), (90, "75 % de la course"))
+
+    def test_contrainte(self):
+        r = commande(self.entrees(contrainte_weekend_min=85))
+        self.assertEqual(r.donnees["pic"], 85)
+
+    def test_depart_au_dessus_du_pic(self):
+        # 05.3 est un plafond : la sortie longue redescend au pic visé
+        r = commande(self.entrees(contrainte_weekend_min=60))
+        self.assertEqual({s["minutes"] for s in r.donnees["serie"] if s["type"] == "charge"}, {60})
+
+    def test_plafond_en_distance_sur_route(self):
+        # 05.2, QS18 : 80 min courues à 13 km, EF à 6:00/km → plafond 14,3 km = 85 min
+        e = self.entrees(allure_ef_s_km=360)
+        for a in e["activites"]:
+            a["distance_km"] = 13 if a["duree_min"] == 80 else 11
+        r = commande(e)
+        self.assertTrue(any("en distance" in c for c in r.calculs))
+        self.assertTrue(any("1,10 × 13,0 km = 1 h 25" in c for c in r.calculs))
+
+    def test_allure_ef_mediane_des_sorties_faciles(self):
+        # 02.9, QS28 : 5:50, 6:00 et 6:10/km → 6:00/km
+        e = self.entrees()
+        for a, km in zip(e["activites"], (12, 12.5, 11.35, 13)):
+            a["distance_km"] = km
+        for a in e["activites"][:3]:
+            a["facile"] = True
+        r = commande(e)
+        self.assertTrue(any("6:00/km, médiane de 3 sortie(s) facile(s)" in c for c in r.calculs))
+
+    def test_plafond_en_duree_sans_distance(self):
+        self.assertTrue(any("en durée, faute de" in c for c in commande(self.entrees()).calculs))
+
+    def test_refus_sans_duree(self):
+        e = self.entrees()
+        del e["objectif_a"]["duree_estimee_min"]
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+
+
+class TrouDuTableau(unittest.TestCase):
+
+    def test_trail_35_km_refuse(self):
+        e = cas("trail-80-km-effort")
+        e["objectif_a"]["distance_km"] = 35
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+
+
+if __name__ == "__main__":
+    unittest.main()

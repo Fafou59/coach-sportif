@@ -39,7 +39,7 @@ def fail(message):
 def copy_skill():
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(SRC, OUT)
+    shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
 
 def with_sommaire(text):

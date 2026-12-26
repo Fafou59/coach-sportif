@@ -152,8 +152,7 @@ Le connecteur lit un parcours de Garmin Connect mais ne peut ni l'importer, ni l
 ## Zones FC du compte (Z1–Z5, analyse)
 
 Optionnel, après GO seulement, un sport à la fois : `set_heart_rate_zones(sport="running" ou "cycling", calculation_method="custom_bpm", max_hr=…, zone_boundaries=[Z1, Z2, Z3, Z4, Z5])`, 5 planchers en bpm strictement croissants.
-- Course (Friel) : Z2 = 85 %, Z3 = 90 %, Z4 = 95 %, Z5 = 100 % de la LTHR course ; Z1 = plancher actuel conservé.
-- Vélo (Coggan) : Z2 = 69 %, Z3 = 84 %, Z4 = 95 %, Z5 = 106 % de la LTHR vélo ; Z1 = plancher actuel conservé.
+- Planchers Z2 à Z5 : ceux que donne `calcul.py zones` pour le sport (calculs.md), Friel en course, Coggan à vélo ; Z1 = plancher actuel conservé.
 - **Ne passe jamais `resting_hr`** : cela coupe la mise à jour automatique de la FC de repos par Garmin.
 - Lis d'abord `get_heart_rate_zones(sport)`, puis relis le résultat renvoyé. Aucun effet sur les activités passées.
 

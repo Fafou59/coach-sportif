@@ -10,7 +10,8 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
   - 1,10 × la plus longue séance des 30 derniers jours (fichier 03 règle 1) est un **plafond**, contrôlé à chaque hausse, jamais le rythme par défaut : le calcul « départ × 1,10 à chaque hausse » est proscrit. Le plafond **prime** en cas de conflit.
   - Un pic visé impossible à atteindre sous 1,10 × dans les semaines disponibles est un signal du Verdict.
 - **Valeur par défaut** :
-  - Hausses **égales en minutes**, à chaque semaine de charge, arrondies à 5 min ; le pourcentage de hausse baisse donc au fil du plan.
+  - Hausses **égales en minutes** : **ligne régulière** du départ au pic, une marche par semaine de charge, chaque semaine arrondie à 5 min (QS17 du 20/12/2026). Semaine de charge j sur n : départ + (pic − départ) × j / n. Le pic tombe à sa date, sans plateau dû à l'arrondi ; le pourcentage de hausse baisse au fil du plan. Ex. 1 h 48 → 4 h 00 en 15 semaines de charge : 1 h 55, 2 h 05, 2 h 15… 3 h 50, 4 h 00, soit + 9 min par semaine en moyenne.
+  - **Ligne plus raide que le plafond** (QS27 du 26/12/2026) : la semaine concernée est ramenée à 1,10 ×, et les semaines suivantes rattrapent la ligne régulière, toujours sous le plafond. Le coach dit au Verdict combien de semaines sont au plafond : des hausses de 10 % enchaînées peuvent devenir excessives (Frandsen). Ex. 1 h 15 → 4 h 00 en 14 semaines de charge après une reprise : 8 semaines au plafond ; sans rattrapage, le pic tomberait à 2 h 30.
   - Le pic est atteint à la date que fixe la périodisation (marathon : 2–3 sorties au pic, la dernière à J-21, règle 3).
   - Semaine allégée : sortie longue maintenue ou −20 à −30 %, sans hausse.
   - Une hausse de sortie longue de **≤ 10 % et ≤ 15 min** est une petite hausse, compatible avec une hausse forte la même semaine ; au-delà, c'est une **hausse forte** (fichier 03 règle 6).
@@ -20,6 +21,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 
 **2. Raisonner en durée plutôt qu'en distance**
 - **Règle** : fixer la sortie longue en durée (minutes), et ne vérifier la distance que pour la règle 1,10 ×. En trail, raisonner uniquement en durée et en D+.
+- **Unité du plafond 1,10 ×** (QS18 du 20/12/2026) : **durée** en trail ; sur route, **distance** quand les activités la donnent, sinon durée, et le calcul dit laquelle. Une durée prévue se convertit en km à l'allure EF du fichier 02 (règle 9, QS28).
 - **Valeur par défaut** : durée prescrite à l'allure EF ; la distance réalisée varie selon le niveau, le terrain et la chaleur.
 - **Indice** : C — valeur de départ.
 - **Niveau de preuve** : Faible. Raisonnement physiologique (le stress dépend du temps passé sur les jambes) et pratique courante ; aucun essai comparatif trouvé.
@@ -154,7 +156,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 - **Règle** : on sépare le **départ** du plan et la **référence du plafond**.
   - Référence du plafond 1,10 × : la plus longue séance de course des 30 derniers jours, courses comprises (fichier 03 règle 1, comme Frandsen).
   - Départ : la **sortie longue habituelle**.
-- **Valeur par défaut** : sortie longue habituelle = **médiane des plus longues sorties de chaque semaine**, sur les 4 dernières semaines où l'athlète a couru, **courses exclues**. Après une course récente ou un arrêt, la reprise passe d'abord par les fichiers 06 (règle 1) et 03 (règle 8) ; après une Reprise après course, le départ est la **dernière sortie longue de la reprise** (fichier 06, règle 1 ; Q161 du 28/11/2026), pas cette médiane, que les semaines de reprise feraient baisser.
+- **Valeur par défaut** : sortie longue habituelle = **médiane des plus longues sorties de chaque semaine**, sur les 4 dernières semaines où l'athlète a couru, **courses exclues** : la semaine d'une course est **sautée** en entier, une semaine plus ancienne la remplace, d'où 6 semaines de séances à lire (QS19 du 20/12/2026). La **semaine en cours** à la date du plan ne compte pas (QS20). Après une course récente ou un arrêt, la reprise passe d'abord par les fichiers 06 (règle 1) et 03 (règle 8) ; après une Reprise après course, le départ est la **dernière sortie longue de la reprise** (fichier 06, règle 1 ; Q161 du 28/11/2026), pas cette médiane, que les semaines de reprise feraient baisser.
 - **Indice** : B (référence du plafond, Frandsen) — règle ; D (médiane sur 4 semaines, courses exclues) — valeur de départ.
 - **Niveau de preuve** : Faible pour le départ : aucune étude sur le bon point de départ d'un plan ni sur le traitement d'une valeur hors norme. Raisonnement de prudence : une course ou une sortie exceptionnelle gonfle le départ, et Frandsen prévient que des pas successifs depuis une valeur haute peuvent devenir excessifs.
 - **Sources** : Frandsen et al., 2025, *Br J Sports Med* 59:1203–1210, doi:10.1136/bjsports-2024-109380.
@@ -173,12 +175,12 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 
 | Paramètre | Recommandation |
 |---|---|
-| Progression | Pic visé d'abord, hausses égales en minutes à chaque semaine de charge (arrondi 5 min), 1,10 × en plafond contrôlé, jamais en rythme ; pic inatteignable = signal du Verdict (Q147, Q149, 28/11) |
+| Progression | Pic visé d'abord, ligne régulière du départ au pic, chaque semaine de charge arrondie à 5 min (QS17, 20/12), 1,10 × en plafond contrôlé, jamais en rythme ; pic inatteignable = signal du Verdict (Q147, Q149, 28/11) |
 | Hausse forte de sortie longue | Au-delà de 10 % ou de 15 min ; en deçà, petite hausse (Q148, 28/11) |
 | Pic et durée de course | Course < 5 h : pic ≤ 75 % de la durée estimée, en plus du tableau de la règle 3 (Q150, 28/11) |
 | Sorties par semaine | Repère 4 (marathon, trail), 3 acceptées ; < 3 ou < 30 km/sem. avant un marathon = signal ; plus que le repère accepté en EF, dans les garde-fous (Q152, Q154, 28/11) |
-| Départ du plan | Médiane des plus longues sorties hebdomadaires des 4 dernières semaines courues, courses exclues ; plafond calculé sur la plus longue séance des 30 j, courses comprises (Q153, 28/11) ; après une reprise après course, dernière sortie longue de la reprise (Q161, 28/11) |
-| Unité de prescription | Durée (distance vérifiée seulement pour la règle 1,10 ×) ; durée + D+ en trail |
+| Départ du plan | Médiane des plus longues sorties hebdomadaires des 4 dernières semaines courues, semaines de course sautées, semaine en cours exclue (QS19, QS20, 20/12) ; plafond calculé sur la plus longue séance des 30 j, courses comprises (Q153, 28/11) ; après une reprise après course, dernière sortie longue de la reprise (Q161, 28/11) |
+| Unité de prescription | Durée ; durée + D+ en trail. Plafond 1,10 × : durée en trail, distance sur route si elle est connue, sinon durée (QS18, 20/12) |
 | Plafonds de durée | Tableau de la règle 3, valeur de départ (marathon : 3 h ; jusqu'à 3 h 30 en course-marche au-delà de 4 h 30 visées, 17/11) |
 | Part du volume hebdomadaire | Indicateur, pas règle : repères par volume ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties (Q151, 28/11) |
 | Allure spécifique en sortie longue | Palier 4 d'un marathon seulement (intermédiaire, confirmé), chaque semaine du palier, 20–40 % du temps en fin de sortie, compte comme séance dure et comme séance principale ; jamais pendant l'affûtage (29/11) |
