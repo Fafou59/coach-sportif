@@ -7,8 +7,8 @@ couvre pas est refusé, ou signalé « Question sur le référentiel » (tableau
 import math
 from datetime import timedelta
 
-from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, arrondi1, arrondi5,
-                    fmt_allure, fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi,
+from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, allure_ef as lire_allure_ef, arrondi1, arrondi5,
+                    fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi,
                     mediane, plancher5)
 from decoupage import decouper
 
@@ -127,12 +127,11 @@ def commande(e):
     depart_reprise = lire(e, "depart_reprise_min",
                           "après une reprise : dernière sortie longue de la reprise",
                           (int, float), defaut=None)
-    if st["courses_a"] and depart_reprise is None:
+    if any(not c["velo"] for c in st["courses_a"]) and depart_reprise is None:
         raise DonneeManquante(
             "Donnée manquante : depart_reprise_min (dernière sortie longue de la reprise après "
             f"la course A du {fmt_date(st['courses_a'][-1]['date'])}, en min) (05, règle 12).")
-    allure_ef = lire(e, "allure_ef_s_km", "allure EF du carnet, en s/km", (int, float),
-                     defaut=None)
+    allure_ef, source_ef = lire_allure_ef(e, date_plan)
     acts = lire(e, "activites", "séances de course Garmin : date, duree_min, distance_km, "
                 "course", list)
     histo, longues, semaines_course = [], {}, set()
@@ -151,7 +150,7 @@ def commande(e):
         allure_ef = None
         unite = "en durée (05, règle 2 : trail)"
     elif allure_ef and histo and all(km for _, _, km in histo):
-        unite = (f"en distance, durées prévues converties à l'allure EF {fmt_allure(allure_ef)} "
+        unite = (f"en distance, durées prévues converties à l'allure EF ({source_ef}) "
                  "(05, règle 2)")
     else:
         unite = ("en durée, faute de " + ("distance pour chaque séance" if allure_ef
@@ -266,9 +265,10 @@ def commande(e):
     # Signaux
     if plafonnees:
         r.signaux.append(
-            f"Question sur le référentiel : {len(plafonnees)} semaine(s) de charge sur {i_pic} "
-            "au plafond 1,10 × (sem. " + ", ".join(map(str, plafonnees)) + ") : la ligne "
-            "régulière monte plus vite que le plafond, qui prime (05, règle 1).")
+            f"{len(plafonnees)} semaine(s) de charge sur {i_pic} au plafond 1,10 × (sem. "
+            + ", ".join(map(str, plafonnees)) + ") : la ligne régulière monte plus vite que le "
+            "plafond, qui prime ; à dire au verdict, des hausses de 10 % enchaînées peuvent "
+            "devenir excessives (05, règle 1).")
     if marathon:
         r.signaux.append(f"Question sur le référentiel : 05.3 dit 2–3 sorties au pic ; {au_pic} "
                          "retenue(s), la dernière en dernière semaine de charge (J-21).")

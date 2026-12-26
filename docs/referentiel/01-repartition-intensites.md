@@ -39,7 +39,7 @@ Ce fichier fixe comment le coach répartit le temps d'entraînement entre facile
 - **Niveau de preuve** : Faible (abaissé le 17/11/2026 : le fichier disait Moyen). La pratique observée chez l'élite comme chez les sous-élites est d'environ 2 séances intenses par semaine. Le plafond chez l'amateur est extrapolé.
 - **Sources** : Seiler, 2010 (voir règle 1) ; Casado et al., 2022 (voir règle 1), qui recommande l'alternance jour dur / jour facile.
 - **Adaptation par niveau** :
-  - Débutant : 0 séance dure pendant les 4–8 premières semaines, puis 1.
+  - Débutant : 0 séance dure pendant les 4–8 premières semaines, puis 1. Au plan macro : la première tombe dans le premier bloc qui commence après **6 semaines**, milieu de la fourchette (QS34 du 26/12/2026).
   - Intermédiaire : 1–2.
   - Confirmé : 2, et 3 de façon ponctuelle (bloc court, puis allègement).
 

@@ -93,13 +93,35 @@ class Regles(unittest.TestCase):
             "Effort spécifique (12 min (médiane de 3 montée(s))) · à la carte : palier précédent "
             "· affûtage : effort spécifique + Seuil.")
 
-    def test_allure_d_un_8_km_non_ecrite(self):
-        _, r = calculer(cas(10, "route", 8))
-        self.assertTrue(any("allure 5 km ou allure 10 km" in s for s in r.signaux))
+    def test_allure_objectif_5_ou_10_km(self):
+        # 04.12, QS39 : 5 km jusqu'à 7,5 km, 10 km au-delà
+        self.assertIn("allure 5 km", calculer(cas(10, "route", 7.5))[1].ligne)
+        self.assertIn("allure 10 km", calculer(cas(10, "route", 8))[1].ligne)
+
+    def test_debutant_six_semaines_sans_seance_dure(self):
+        # 01.3, QS34 : semi en 16 semaines, W 14 = 2+1, 3+1, 3+1, 3 ; bloc 2 en sem. 4, 3 en sem. 8
+        b = calculer(cas(16, "route", 21.1, niveau="debutant"))[0]["blocs_paliers"]
+        self.assertEqual([x["palier"] for x in b], [None, None, 3, 4])
+        self.assertEqual({x["a_la_carte"] for x in b}, {None})
+
+    def test_nouveau_decoupage(self):
+        # 04.13, point 7 : 2 blocs de base faits (P1 au bloc 2), il en reste 3 (W 11)
+        faits = [{"phase": "base", "palier": None, "semaines": 3},
+                 {"phase": "base", "palier": 1, "semaines": 3}]
+        st, r = calculer(cas(14, "route", 42.195, blocs_faits=faits))
+        self.assertEqual([(x["bloc"], x["palier"]) for x in st["blocs_paliers"]],
+                         [(3, 2), (4, 3), (5, 4)])
+        self.assertIn("bloc 3 P2 VMA", r.ligne)
+
+    def test_jamais_de_retour_en_base(self):
+        # QS35 : un seul bloc restant après un bloc spécifique fait
+        faits = [{"phase": "base", "palier": 2, "semaines": 4},
+                 {"phase": "specifique", "palier": 3, "semaines": 4}]
+        st, _ = calculer(cas(6, "route", 42.195, blocs_faits=faits))
+        self.assertEqual([(x["phase"], x["palier"]) for x in st["blocs_paliers"]],
+                         [("spécifique", 4)])
 
     def test_refus(self):
-        with self.assertRaises(DonneeManquante):      # début de l'escalier du débutant
-            calculer(cas(20, "route", 21.1, niveau="debutant"))
         with self.assertRaises(DonneeManquante):      # montées ni données ni « inconnues »
             calculer(cas(16, "trail", 30, 1200, objectif={"montees_min": None}))
 

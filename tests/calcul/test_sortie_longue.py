@@ -75,6 +75,12 @@ class ApresCourseA(unittest.TestCase):
         r = commande(cas("trail-apres-course-a"))
         self.assertEqual(r.donnees["depart"], 75)
 
+    def test_semaines_au_plafond_au_verdict(self):
+        # 05.1, QS27 : le rattrapage atteint le pic, et le signal compte les semaines
+        r = commande(cas("trail-apres-course-a"))
+        self.assertFalse(r.donnees["inatteignable"])
+        self.assertTrue(any(s.startswith("8 semaine(s) de charge sur 14") for s in r.signaux))
+
     def test_depart_de_la_reprise_exige(self):
         e = cas("trail-apres-course-a")
         del e["depart_reprise_min"]
@@ -117,6 +123,16 @@ class Semi(unittest.TestCase):
         r = commande(e)
         self.assertTrue(any("en distance" in c for c in r.calculs))
         self.assertTrue(any("1,10 × 13,0 km = 1 h 25" in c for c in r.calculs))
+
+    def test_allure_ef_mediane_des_sorties_faciles(self):
+        # 02.9, QS28 : 5:50, 6:00 et 6:10/km → 6:00/km
+        e = self.entrees()
+        for a, km in zip(e["activites"], (12, 12.5, 11.35, 13)):
+            a["distance_km"] = km
+        for a in e["activites"][:3]:
+            a["facile"] = True
+        r = commande(e)
+        self.assertTrue(any("6:00/km, médiane de 3 sortie(s) facile(s)" in c for c in r.calculs))
 
     def test_plafond_en_duree_sans_distance(self):
         self.assertTrue(any("en durée, faute de" in c for c in commande(self.entrees()).calculs))

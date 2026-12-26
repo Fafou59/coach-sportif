@@ -71,7 +71,43 @@ def lire_courses(e):
             if courses.get(jj, p) != p:
                 raise DonneeManquante(f"Course du {fmt_date(jj)} : deux priorités différentes.")
             courses[jj] = p
-    return [{"date": jj, "priorite": p} for jj, p in sorted(courses.items())]
+    velo = {c.get("date") for c in e.get("courses_recentes") or [] if c.get("sport") == "velo"}
+    return [{"date": jj, "priorite": p, "velo": jj.isoformat() in velo}
+            for jj, p in sorted(courses.items())]
+
+
+def lire_blocs_faits(e):
+    """Blocs déjà faits, pour un nouveau découpage (04, règle 13, point 7)."""
+    blocs = []
+    for n, b in enumerate(lire(e, "blocs_faits", "liste", list, defaut=[])):
+        nom = f"blocs_faits[{n}]"
+        phase = lire_choix(b, "phase", nom, ("base", "specifique"))
+        blocs.append({"phase": phase.replace("specifique", "spécifique"),
+                      "palier": lire_choix(b, "palier", nom, (None, 1, 2, 3, 4), defaut=None),
+                      "semaines": lire(b, "semaines", f"{nom}.semaines, nombre de semaines", int),
+                      "format_semaine_2": b.get("format_semaine_2")})
+    return blocs
+
+
+def allure_ef(e, jour):
+    """Allure EF pour convertir minutes et km (02, règle 9 ; QS28) : (s/km ou None, source).
+
+    Celle du carnet si elle est donnée, sinon la médiane des allures réelles des séances
+    `facile` des 6 semaines avant `jour`.
+    """
+    v = lire(e, "allure_ef_s_km", "allure EF du carnet, en s/km", (int, float), defaut=None)
+    if v:
+        return float(v), f"{fmt_allure(v)}, carnet"
+    al = []
+    for a in e.get("activites") or []:
+        if a.get("facile") and a.get("distance_km") and a.get("duree_min"):
+            jj = lire_date(a, "date", "activites.date")
+            if timedelta(0) < jour - jj <= timedelta(days=42):
+                al.append(a["duree_min"] * 60 / a["distance_km"])
+    if not al:
+        return None, "inconnue"
+    v = arrondi1(mediane(al))
+    return float(v), f"{fmt_allure(v)}, médiane de {len(al)} sortie(s) facile(s) sur 6 semaines"
 
 
 def lire_priorite(d, cle, jj):

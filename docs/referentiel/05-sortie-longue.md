@@ -11,6 +11,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
   - Un pic visé impossible à atteindre sous 1,10 × dans les semaines disponibles est un signal du Verdict.
 - **Valeur par défaut** :
   - Hausses **égales en minutes** : **ligne régulière** du départ au pic, une marche par semaine de charge, chaque semaine arrondie à 5 min (QS17 du 20/12/2026). Semaine de charge j sur n : départ + (pic − départ) × j / n. Le pic tombe à sa date, sans plateau dû à l'arrondi ; le pourcentage de hausse baisse au fil du plan. Ex. 1 h 48 → 4 h 00 en 15 semaines de charge : 1 h 55, 2 h 05, 2 h 15… 3 h 50, 4 h 00, soit + 9 min par semaine en moyenne.
+  - **Ligne plus raide que le plafond** (QS27 du 26/12/2026) : la semaine concernée est ramenée à 1,10 ×, et les semaines suivantes rattrapent la ligne régulière, toujours sous le plafond. Le coach dit au Verdict combien de semaines sont au plafond : des hausses de 10 % enchaînées peuvent devenir excessives (Frandsen). Ex. 1 h 15 → 4 h 00 en 14 semaines de charge après une reprise : 8 semaines au plafond ; sans rattrapage, le pic tomberait à 2 h 30.
   - Le pic est atteint à la date que fixe la périodisation (marathon : 2–3 sorties au pic, la dernière à J-21, règle 3).
   - Semaine allégée : sortie longue maintenue ou −20 à −30 %, sans hausse.
   - Une hausse de sortie longue de **≤ 10 % et ≤ 15 min** est une petite hausse, compatible avec une hausse forte la même semaine ; au-delà, c'est une **hausse forte** (fichier 03 règle 6).
@@ -20,7 +21,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 
 **2. Raisonner en durée plutôt qu'en distance**
 - **Règle** : fixer la sortie longue en durée (minutes), et ne vérifier la distance que pour la règle 1,10 ×. En trail, raisonner uniquement en durée et en D+.
-- **Unité du plafond 1,10 ×** (QS18 du 20/12/2026) : **durée** en trail ; sur route, **distance** quand les activités la donnent, sinon durée, et le calcul dit laquelle.
+- **Unité du plafond 1,10 ×** (QS18 du 20/12/2026) : **durée** en trail ; sur route, **distance** quand les activités la donnent, sinon durée, et le calcul dit laquelle. Une durée prévue se convertit en km à l'allure EF du fichier 02 (règle 9, QS28).
 - **Valeur par défaut** : durée prescrite à l'allure EF ; la distance réalisée varie selon le niveau, le terrain et la chaleur.
 - **Indice** : C — valeur de départ.
 - **Niveau de preuve** : Faible. Raisonnement physiologique (le stress dépend du temps passé sur les jambes) et pratique courante ; aucun essai comparatif trouvé.

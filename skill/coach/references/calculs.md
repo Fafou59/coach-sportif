@@ -42,6 +42,7 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `objectif_a.d_plus_m` | D+ (trail) | Profil de course |
 | `rythme` | `3+1` (par défaut) ou `2+1` sur critère observé | Plan |
 | `courses_recentes` | courses des 6 dernières semaines : `date`, `priorite` (`A`, `B` ou `C`) ; `[]` s'il n'y en a pas. Inutile si `activites` est donné | Garmin et Objectifs ; priorité inconnue : ❓ à l'athlète |
+| `blocs_faits` | nouveau découpage seulement : blocs déjà faits, `phase` (`base` ou `specifique`), `palier` (1 à 4, ou `null`), `semaines` | Plan |
 | `debut_bloc1` | exigé après une course A : lundi du bloc 1 (06, règle 1) | Plan, ligne « Calcul de la reprise » |
 
 ### `paliers`
@@ -55,7 +56,6 @@ Les champs de `decoupage`, plus :
 | `objectif_a.duree_estimee_min` | trail : durée de course, en min | Objectifs |
 | `objectif_a.montees_min` | trail : liste des durées estimées des montées principales, en min ; `[]` = aucune ; `"inconnues"` si seuls distance et D+ sont connus | Profil de course |
 | `cote_accessible_min` | trail : plus longue côte accessible, en min | Athlète, contraintes |
-| `premier_bloc_dur` | débutant : numéro du premier bloc avec une séance dure (01, règle 3) | ❓ à l'athlète |
 
 ### `zones`
 
@@ -77,10 +77,10 @@ Les champs de `decoupage`, plus :
 |---|---|---|
 | `niveau` | `debutant`, `intermediaire` ou `confirme` | Athlète |
 | `objectif_a.duree_estimee_min` | durée de course, en min : chrono visé validé par l'athlète, sinon ton estimation | Objectifs |
-| `activites` | chaque séance de course des **6 semaines** avant `date_plan` : `date`, `duree_min`, `distance_km` (route), et pour une course `course` = sa priorité (`A`, `B` ou `C`) | Garmin, `get_activities_by_date` |
+| `activites` | chaque séance de course des **6 semaines** avant `date_plan` : `date`, `duree_min`, `distance_km` (route), `facile` = `true` pour une sortie facile, et pour une course `course` = sa priorité (`A`, `B` ou `C`) | Garmin, `get_activities_by_date` |
 | `contrainte_weekend_min` | durée maximale du week-end, si l'athlète en a une | Athlète, contraintes |
 | `allegee` | `-25%` (par défaut) ou `maintenue` | choix de l'athlète |
-| `allure_ef_s_km` | route : allure EF, en secondes par km ; sert à contrôler 1,10 × en distance | Repères |
+| `allure_ef_s_km` | route : allure EF, en secondes par km ; sans elle, le script prend la médiane des sorties `facile` | Repères |
 | `depart_reprise_min` | exigé après une course A : dernière sortie longue de la reprise, en min | Plan, ligne « Calcul de la reprise » |
 
 Exemple :

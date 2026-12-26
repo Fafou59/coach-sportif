@@ -6,8 +6,8 @@ Sous-commande `decoupage`.
 import math
 from datetime import timedelta
 
-from commun import (DonneeManquante, Resultat, fmt_date, lire, lire_choix,
-                    lire_courses, lire_date, lundi)
+from commun import (DonneeManquante, Resultat, fmt_date, lire, lire_blocs_faits,
+                    lire_choix, lire_courses, lire_date, lundi)
 
 SPORTS = ("route", "trail", "velo")
 
@@ -106,13 +106,18 @@ def decouper(e):
     # 3. Blocs, 4. Phases
     bl = blocs(W, rythme)
     k = len(bl)
+    faits = lire_blocs_faits(e)
+    deja = len(faits)
     n_spec = min(2, k - 1) if k else 0
+    retour = any(b["phase"] == "spécifique" for b in faits) and n_spec < k
+    if retour:                      # jamais de retour à une phase antérieure (QS35)
+        n_spec = k
     n_base = k - n_spec
 
     semaines = []
     num = 1
-    for b, (c, allegee) in enumerate(bl, start=1):
-        phase = "base" if b <= n_base else "spécifique"
+    for b, (c, allegee) in enumerate(bl, start=deja + 1):
+        phase = "base" if b <= deja + n_base else "spécifique"
         for _ in range(c):
             semaines.append({"num": num, "bloc": b, "phase": phase, "type": "charge"})
             num += 1
@@ -132,7 +137,8 @@ def decouper(e):
         f"Calcul du découpage : {o['nom']}, {fmt_date(o['date'])} · semaine 1 le "
         f"{fmt_date(s1)} · N {N}, affûtage {T_eff}, W {W} · {k} blocs : "
         f"{txt_blocs or 'affûtage seul'} · base {n_base} blocs, spécifique {n_spec} blocs"
-        f" · rythme {rythme}."
+        f" · rythme {rythme}"
+        + (f" · après {deja} bloc(s) fait(s)" if deja else "") + "."
     )
 
     r.calculs += [
@@ -150,12 +156,14 @@ def decouper(e):
             f"{taille * kk - W - 1}, retiré une semaine de charge à la fois depuis le bloc 1 "
             f"→ {', '.join(formats)} (04.13, point 3).")
     r.calculs.append(
+        f"Phases : phase spécifique déjà commencée, les {k} bloc(s) restant(s) y restent "
+        "(04.13, point 7)." if retour else
         f"Phases : spécifique = min(2, k − 1) = {n_spec} dernier(s) bloc(s), base = {n_base} "
         f"(04.13, point 4).")
-    for b in range(1, k + 1):
+    for b in range(deja + 1, deja + k + 1):
         sb = [s for s in semaines if s["bloc"] == b]
         r.calculs.append(
-            f"Bloc {b} ({formats[b - 1]}, {sb[0]['phase']}) : semaines {sb[0]['num']}–"
+            f"Bloc {b} ({formats[b - 1 - deja]}, {sb[0]['phase']}) : semaines {sb[0]['num']}–"
             f"{sb[-1]['num']}, du {fmt_date(sb[0]['lundi'])} au "
             f"{fmt_date(sb[-1]['lundi'] + timedelta(days=6))}.")
     aff = [s for s in semaines if s["phase"] == "affûtage"]
@@ -181,7 +189,11 @@ def decouper(e):
         r.signaux.append(f"Plan plus court que l'affûtage ({N} < {T} semaines) : à signaler au verdict.")
     if W == 0:
         r.signaux.append("W = 0 : affûtage seul, aucun bloc (04.13, point 3).")
-    if k == 1:
+    if k == 1 and n_base and deja:
+        r.signaux.append("Question sur le référentiel : un seul bloc restant après des blocs de "
+                         "base, il reste en base et le plan n'a pas de phase spécifique (04.13, "
+                         "points 4 et 7).")
+    elif k == 1 and n_base:
         r.signaux.append("Un seul bloc : il est en base ; l'allure de course vient de l'affûtage (04.13, point 4).")
 
     r.entrees += [
@@ -199,7 +211,7 @@ def decouper(e):
     structure = {"date_plan": date_plan, "objectif": o, "s1": s1, "N": N, "T": T_eff,
                  "W": W, "blocs": bl, "n_base": n_base, "n_spec": n_spec,
                  "semaines": semaines, "ligne_affutage": ligne, "rythme": rythme,
-                 "courses_a": courses_a, "en_reprise": en_reprise}
+                 "courses_a": courses_a, "en_reprise": en_reprise, "blocs_faits": faits}
     r.donnees = {"N": N, "T": T_eff, "W": W, "k": k, "blocs": formats,
                  "base": n_base, "specifique": n_spec,
                  "semaine1": s1.isoformat(),

@@ -70,10 +70,26 @@ def fraction_trail(montees, km_effort):
                + (", ramenée à 30 min" if m > 30 else ""))
 
 
-def repartir(blocs, premier):
-    """⌊n/2⌋ blocs au premier palier de la phase, ⌈n/2⌉ au second (04, règle 11)."""
-    n = len(blocs)
-    return {b: premier if i < n // 2 else premier + 1 for i, b in enumerate(blocs)}
+def repartir(blocs, premier, faits=()):
+    """⌊n/2⌋ blocs au premier palier de la phase, ⌈n/2⌉ au second (04, règle 11).
+
+    `faits` : paliers déjà faits de la phase ; ils comptent dans n, et un bloc restant ne
+    redescend jamais sous le dernier (04, règle 13, point 7).
+    """
+    n, deja = len(blocs) + len(faits), len(faits)
+    bas = faits[-1] if faits else 0
+    return {b: max(bas, premier if deja + i < n // 2 else premier + 1)
+            for i, b in enumerate(blocs)}
+
+
+def premier_bloc_dur(st):
+    """Débutant : premier bloc qui commence après 6 semaines (01, règle 3 ; QS34)."""
+    faites = sum(b["semaines"] for b in st["blocs_faits"])
+    for s in st["semaines"]:
+        if s["bloc"] and faites + s["num"] > 6 and (
+                s["num"] == 1 or st["semaines"][s["num"] - 2]["bloc"] != s["bloc"]):
+            return s["bloc"]
+    return len(st["blocs_faits"]) + len(st["blocs"]) + 1
 
 
 def calculer(e):
@@ -94,7 +110,10 @@ def calculer(e):
     ligne = ligne_paliers(o, duree)
     qualites = LIGNES[ligne]
     cat = categorie(d_plus / o["distance_km"])
-    k, n_base = len(st["blocs"]), st["n_base"]
+    faits = st["blocs_faits"]
+    deja = len(faits)
+    k = deja + len(st["blocs"])             # numéro du dernier bloc
+    n_base = deja + st["n_base"]            # numéro du dernier bloc de base
     debutant_long = niveau == "debutant" and trail and o["km_effort"] >= 30
 
     # Premier bloc avec une séance dure
@@ -109,14 +128,17 @@ def calculer(e):
         debut, pourquoi = k + 1, ("débutant sur un trail de 30 km-effort ou plus : aucune séance "
                                   "dure, principale de la phase spécifique = sortie longue avec D+")
     else:
-        debut = lire(e, "premier_bloc_dur",
-                     "débutant : numéro du premier bloc avec une séance dure ; question sur le "
-                     "référentiel, 01 règle 3 dit « 4–8 premières semaines » sans séance dure",
-                     int)
-        pourquoi = f"débutant : première séance dure au bloc {debut}"
-    base = [b for b in range(1, n_base + 1) if b >= debut]
+        debut = premier_bloc_dur(st)
+        pourquoi = ("débutant : 6 semaines sans séance dure (milieu de 4–8, 01 règle 3), "
+                    + (f"escalier au bloc {debut}" if debut <= k else
+                       "le plan est trop court pour une séance dure"))
+    base = [b for b in range(deja + 1, n_base + 1) if b >= debut]
     spec = [b for b in range(n_base + 1, k + 1) if b >= debut]
-    paliers = {**repartir(base, 1), **repartir(spec, 3)}
+    paliers = {
+        **repartir(base, 1, [b["palier"] for b in faits
+                             if b["phase"] == "base" and b["palier"]]),
+        **repartir(spec, 3, [b["palier"] for b in faits
+                             if b["phase"] == "spécifique" and b["palier"]])}
 
     fraction, source_f = (fraction_trail(lire(
         e, "objectif_a.montees_min", "durées estimées des montées principales, en min ; [] = "
@@ -126,8 +148,7 @@ def calculer(e):
     def nom_spe():
         if not trail:
             allure = {"semi": "allure semi", "marathon": "allure marathon"}.get(
-                ligne, {5: "allure 5 km", 10: "allure 10 km"}.get(o["distance_km"],
-                                                                 "allure objectif"))
+                ligne, "allure 5 km" if o["distance_km"] <= 7.5 else "allure 10 km")
             if ligne == "marathon":
                 allure += (" en séance courte" if niveau == "debutant"
                            else " en fin de sortie longue")
@@ -137,7 +158,7 @@ def calculer(e):
 
     en_sl = (ligne == ULTRA or (ligne == "marathon" and niveau != "debutant"))
     blocs = []
-    for b in range(1, k + 1):
+    for b in range(deja + 1, k + 1):
         phase = "base" if b <= n_base else "spécifique"
         p = paliers.get(b)
         carte = None
@@ -172,7 +193,8 @@ def calculer(e):
         carte_aff = VMA if ligne == "5–10 km" else qualites[2]
         affutage = "effort spécifique" + (" en séance courte" if en_sl else "")
         if niveau != "debutant":
-            affutage += f" + {carte_aff}" + (" en semaine A-2" if ligne == "5–10 km" else "")
+            affutage += (" ; à la carte de la dernière semaine de charge (A-2) : VMA"
+                         if ligne == "5–10 km" else f" + {carte_aff}")
         else:
             carte_aff = None
 
@@ -206,15 +228,9 @@ def calculer(e):
     if not trail and o["distance_km"] > 42.2:
         r.signaux.append("Course de plus de 42 km : ligne marathon appliquée, le dire, la course "
                          "sort du référentiel (04, règle 12).")
-    if ligne == "5–10 km" and o["distance_km"] not in (5, 10):
-        r.signaux.append(f"Question sur le référentiel : allure 5 km ou allure 10 km pour une "
-                         f"course de {o['distance_km']:g} km ? 04, règle 12, ne le dit pas.")
     if debutant_long:
         r.signaux.append("Débutant sur un trail de 30 km-effort ou plus : déconseillé, à dire au "
                          "verdict (04, règle 7).")
-    if not trail and ligne == "5–10 km" and st["T"] == 1 and niveau != "debutant":
-        r.signaux.append("Question sur le référentiel : la VMA à la carte se place en A-2 (04, "
-                         "règle 12), mais un affûtage d'une semaine n'a que A-1 (01, règle 9).")
     r.signaux.append("Choix de l'athlète : les qualités de chaque bloc sont proposées en ❓ ; un "
                      "autre choix est une préférence notée au carnet (04, règle 11).")
 
@@ -225,8 +241,8 @@ def calculer(e):
     r.ligne = (
         f"Calcul des paliers : "
         + (f"{o['km_effort']:.0f} km-effort" if trail else f"ligne {ligne}")
-        + f", {cat}, {NOMS_NIVEAUX[niveau]} · base {n_base} blocs : "
-        + court(range(1, n_base + 1), vide)
+        + f", {cat}, {NOMS_NIVEAUX[niveau]} · base {n_base - deja} blocs : "
+        + court(range(deja + 1, n_base + 1), vide)
         + f" · spécifique {k - n_base} blocs : "
         + court(range(n_base + 1, k + 1), "sortie longue avec D+" if debutant_long else vide)
         + (f" ({nom_spe()[len(SPE) + 2:]})" if 4 in paliers.values() else "")
@@ -236,6 +252,7 @@ def calculer(e):
     r.entrees += [f"niveau {NOMS_NIVEAUX[niveau]}", f"D+ {d_plus:g} m"]
     r.donnees = {"ligne": ligne, "categorie": cat, "blocs": blocs, "fraction": fraction,
                  "affutage_a_la_carte": carte_aff}
+    st = {**st, "carte_affutage": carte_aff, "debutant_long": debutant_long, "en_sl": en_sl}
     return {**st, "niveau": niveau, "ligne": ligne, "categorie": cat, "blocs_paliers": blocs,
             "fraction": fraction}, r
 
