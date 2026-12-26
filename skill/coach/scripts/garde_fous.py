@@ -185,6 +185,13 @@ def commande(e):
             # En reprise, la sortie longue est fixée et bornée par le tableau (06, règle 1 ; QS32)
             if types[lun] != "reprise" and (p_sl > 10 + 1e-9 or sl - sl_ref > 15):
                 fortes.append(f"sortie longue {fmt_pct(p_sl)} (+{sl - sl_ref:.0f} min)")
+            d_plus = None
+            if terrain == "trail" and all(x["d_plus"] is not None for x in seances + ss):
+                a, b = sum(x["d_plus"] for x in ss), sum(x["d_plus"] for x in seances)
+                if a:
+                    d_plus = a, b
+                    if pct(b, a) > 15 + 1e-9:           # QS48
+                        fortes.append(f"D+ {fmt_pct(pct(b, a))}")
             if all(x["dure"] is None for x in ss):
                 if n_dur:
                     alerte("séances dures non comparées : `dure` manque sur les séances de la "
@@ -215,16 +222,13 @@ def commande(e):
                     r.signaux.append(f"{tete} : {nom_vol} {fmt_pct(p)}, au-dessus du repère de "
                                      f"{REPERES[niveau]} % ; indicateur à dire, non bloquant "
                                      "(03, règle 2).")
-            if terrain == "trail" and all(x["d_plus"] is not None for x in seances + ss):
-                a, b = sum(x["d_plus"] for x in ss), sum(x["d_plus"] for x in seances)
-                if a:
-                    r.calculs.append(f"{tete}, D+ : {a:g} → {b:g} m ({fmt_pct(pct(b, a))}, repère "
-                                     "provisoire 10–15 %) (03, synthèse).")
-                    if pct(b, a) > 15 + 1e-9:
-                        r.signaux.append(
-                            f"Question sur le référentiel : {tete.lower()}, D+ "
-                            f"{fmt_pct(pct(b, a))} ; 03, règle 6, ne dit pas à partir de quand une "
-                            "hausse de D+ est forte (QS48).")
+            if d_plus is not None:
+                a, b = d_plus
+                r.calculs.append(f"{tete}, D+ : {a:g} → {b:g} m ({fmt_pct(pct(b, a))}, repère "
+                                 "provisoire 10–15 %) (03, règle 6).")
+            elif terrain == "trail":
+                r.signaux.append(f"{tete} : D+ non comparé, `d_plus_m` manque ou la semaine de "
+                                 "référence n'en a pas (03, règle 6).")
         depassements += len(d["depassements"])
         donnees.append(d)
 

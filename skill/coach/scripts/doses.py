@@ -189,6 +189,68 @@ def lire_depart(e):
                   lire(d, "series", "depart.series", int, defaut=1))
 
 
+def calculer_affutage(e, st, r, niveau, q, ref, semaines, palier_4):
+    """Dose d'affûtage (01, règle 9) : (segment de la ligne, données).
+
+    `ref` : dernière dose de charge, None si aucun bloc n'a eu de séance dure. `palier_4` faux :
+    pas de référence, on part de la dose de départ de l'effort spécifique `q` (QS47).
+    """
+    trail = st["objectif"]["sport"] == "trail"
+    en_sl = st.get("en_sl", False)
+    course = st["objectif"]["date"]
+    acces = ref is not None                 # à la carte : après des séances dures tolérées
+    if not palier_4:
+        if q == SPE_MARATHON and en_sl:
+            longues = lire(e, "sorties_longues_min", "sorties longues du dernier bloc : l'affûtage "
+                           "part de 20 % de la dernière", list)
+            if not longues:
+                raise DonneeManquante("Donnée manquante : sorties_longues_min (vide).")
+            ref = Format(1, arrondi5(0.20 * longues[-1]) * 60, 1, True)
+        else:
+            ref = depart(q, niveau, st.get("fraction"), st.get("ligne") == ULTRA)[0]
+        r.calculs.append(f"Référence de l'affûtage : aucun bloc au palier 4, dose de départ de "
+                         f"{q}, {fmt_dose(ref)} (01, règle 9).")
+    if en_sl and q in (SPE_MARATHON, SPE_TRAIL):
+        ref = Format(1, temps(ref), 1, True)        # séance courte : EF puis bloc continu
+    qa = st.get("carte_affutage") if niveau != "debutant" and acces else None
+    fa = depart(qa, niveau)[0] if qa else None
+    affutage = []
+    j4 = course - timedelta(days=4)
+    morceaux = []
+    if st.get("ligne") == "5–10 km" and fa:
+        g = affuter(fa, AFFUTAGE[2])
+        derniere = [s for s in semaines if s["type"] == "charge"][-1]
+        morceaux.append(f"A-2 (sem. {derniere['num']}) à la carte {qa} {fmt_format(g)}, "
+                        "principale entière")
+        r.calculs.append(
+            f"A-2 = sem. {derniere['num']}, dernière semaine de charge : principale entière ; "
+            f"à la carte {qa} {fmt_dose(g)}, 60 % de {fmt_s(temps(fa))}, à la place du palier "
+            "précédent (04, règle 12).")
+        affutage.append({"semaine": "A-2", "principale": None, "a_la_carte": fmt_format(g)})
+    for s in [s for s in st["semaines"] if s["phase"] == "affûtage"]:
+        a = int(s["type"][2:])
+        tete = f"{s['type']} (sem. {s['num']}, lun. {fmt_date(s['lundi'])})"
+        if a == 1 and j4 < s["lundi"]:
+            r.calculs.append(f"{tete} : aucune séance dure, J-4 ({fmt_date(j4)}) tombe en A-2 "
+                             "(01, règle 9).")
+            morceaux.append("A-1 aucune séance dure (J-4 en A-2)")
+            affutage.append({"semaine": "A-1", "principale": None, "a_la_carte": None})
+            continue
+        g = affuter(ref, AFFUTAGE[a], trail)
+        c = affuter(fa, AFFUTAGE[a]) if fa and a > 1 else None
+        r.calculs.append(
+            f"{tete} : {q}, {fmt_dose(g)}, {100 * AFFUTAGE[a]:.0f} % de {fmt_s(temps(ref))}"
+            + (" en séance courte" if en_sl else "")
+            + (f", à J-4, le {fmt_date(j4)}, puis EF et lignes droites" if a == 1 else "")
+            + (f" ; à la carte {qa} {fmt_dose(c)}, {100 * AFFUTAGE[a]:.0f} % de "
+               f"{fmt_s(temps(fa))}" if c else "") + " (01, règle 9).")
+        morceaux.append(f"{s['type']} " + ("principale J-4 " if a == 1 else "") + fmt_format(g)
+                        + (f", à la carte {qa} {fmt_format(c)}" if c else ""))
+        affutage.append({"semaine": s["type"], "principale": fmt_format(g),
+                         "a_la_carte": fmt_format(c) if c else None})
+    return (" · affûtage " + " · ".join(morceaux) if morceaux else ""), affutage
+
+
 def commande(e):
     numero = lire(e, "bloc", "numéro du bloc à doser", int)
     niveau = lire_choix(e, "niveau", "debutant, intermediaire ou confirme", NIVEAUX)
@@ -197,9 +259,9 @@ def commande(e):
     decoupage_ligne = r.ligne
     r.commande, r.calculs, r.signaux, r.donnees = "doses", [], [], {}
     semaines = [s for s in st["semaines"] if s["bloc"] == numero]
-    if not semaines:
+    if not semaines and st["blocs"]:
         raise DonneeManquante(f"Bloc {numero} absent du découpage : {decoupage_ligne}")
-    dernier = max(s["bloc"] or 0 for s in st["semaines"]) == numero
+    dernier = max(s["bloc"] or 0 for s in st["semaines"]) == numero or not st["blocs"]
     trail = st["objectif"]["sport"] == "trail"
     fraction, ultra = st.get("fraction"), st.get("ligne") == ULTRA
     en_sl = st.get("en_sl", False)
@@ -221,15 +283,26 @@ def commande(e):
     q = voulue or prevu.get("qualite")
     if q == SPE:
         q = spe()
-    if q is None:
-        r.ligne = (f"Calcul des doses (01, règle 9) : bloc {numero}, {NOMS_NIVEAUX[niveau]}, "
-                   f"{prevu['principale']} · aucune séance dure à doser.")
-        r.calculs.append(f"Bloc {numero} : {prevu['principale']}, aucune séance dure à doser "
-                         "(04, règle 11).")
+    if q is None or not semaines:
+        contenu = f"bloc {numero}, {prevu['principale']}" if semaines else "aucun bloc"
+        r.calculs.append(f"{contenu[0].upper()}{contenu[1:]} : aucune séance dure à doser "
+                         "(04, règles 11 et 13).")
+        texte_aff, affutage = "", []
         if dernier and st.get("debutant_long"):
             r.calculs.append("Affûtage : aucune séance dure, seule la sortie longue baisse "
                              "(01, règle 9).")
-        r.entrees.insert(0, "paliers refaits : " + decoupage_ligne)
+        elif dernier and niveau == "debutant":
+            r.calculs.append("Affûtage : aucune séance dure, le plan ne dépasse pas les premières "
+                             "semaines sans séance dure du débutant (01, règle 3).")
+        elif dernier:
+            texte_aff, affutage = calculer_affutage(e, st, r, niveau, q or spe(), None, semaines,
+                                                    False)
+        r.ligne = (f"Calcul des doses (01, règle 9) : {contenu}, {NOMS_NIVEAUX[niveau]} · aucune "
+                   f"séance dure à doser{texte_aff}.")
+        r.entrees.insert(0, ("découpage refait : " if velo else "paliers refaits : ")
+                         + decoupage_ligne)
+        r.donnees = {"bloc": numero, "qualite": None, "semaines": [], "a_la_carte": None,
+                     "affutage": affutage}
         return r
     pct_sl = q == SPE_MARATHON and en_sl
 
@@ -303,14 +376,11 @@ def commande(e):
             dose = f
             segments.append(f"sem. {rang} {fmt_dose(f)}")
         else:
-            f_all = reduire(dose, 0.60)
-            explication, hausse = f"60 % de {fmt_s(temps(dose))}, même fraction", ""
+            courte = dose.reps == 2 and dose.series == 1 and not dose.continu       # QS46
+            f_all = affuter(dose, 0.60, trail) if courte else reduire(dose, 0.60)
+            explication, hausse = (f"60 % de {fmt_s(temps(dose))}, "
+                                   + ("2 fractions plus courtes" if courte else "même fraction")), ""
             segments.append(f"allégée {fmt_dose(f_all)}")
-            if temps(f_all) == temps(dose):
-                r.signaux.append(
-                    f"Question sur le référentiel : sem. {s['num']}, allégée : au moins 2 "
-                    f"répétitions, donc {fmt_dose(f_all)} comme la semaine d'avant au lieu de "
-                    "60 % (QS46).")
         g = dose if s["type"] == "charge" else f_all
         recup, _ = recuperation(q, g)
         r.calculs.append(f"{tete} : {q}, {fmt_dose(g)}"
@@ -323,10 +393,6 @@ def commande(e):
     if any(n >= rang or n < 1 for n in non_tenues):
         r.signaux.append("non_tenues : la dernière semaine de charge du bloc ne change que le bloc "
                          "suivant (champ `depart`) (01, règle 9).")
-    if q == SPE_MARATHON and not en_sl:
-        r.signaux.append("Question sur le référentiel : récupération entre les blocs d'allure "
-                         "marathon du débutant non écrite ; 5:1 retenu, comme l'allure semi "
-                         "(QS45).")
     ratio = recuperation(q, dose)[1]
     if velo:
         r.calculs.append(f"Cible à vélo : {VELO[q]} (01, règle 9).")
@@ -363,54 +429,9 @@ def commande(e):
     # Affûtage (01, règle 9)
     texte_aff, affutage = "", []
     if dernier:
-        course = st["objectif"]["date"]
-        ref = dose
-        if not velo and prevu.get("palier") != 4 and voulue is None:
-            q = spe()
-            ref = None if q == SPE_MARATHON and en_sl else depart(q, niveau, fraction, ultra)[0]
-            r.signaux.append("Question sur le référentiel : aucun bloc au palier 4, l'affûtage n'a "
-                             "pas de dose de référence ; dose de départ de l'effort spécifique "
-                             "retenue" + ("" if ref else ", impossible pour l'allure marathon en "
-                                          "sortie longue") + " (QS47).")
-        if ref and en_sl and q in (SPE_MARATHON, SPE_TRAIL):
-            ref = Format(1, temps(ref), 1, True)        # séance courte : EF puis bloc continu
-        qa = st.get("carte_affutage") if niveau != "debutant" else None
-        fa = depart(qa, niveau)[0] if qa else None
-        j4 = course - timedelta(days=4)
-        morceaux = []
-        if ref and st.get("ligne") == "5–10 km" and fa:
-            g = affuter(fa, AFFUTAGE[2])
-            derniere = [s for s in semaines if s["type"] == "charge"][-1]
-            morceaux.append(f"A-2 (sem. {derniere['num']}) à la carte {qa} {fmt_format(g)}, "
-                            "principale entière")
-            r.calculs.append(
-                f"A-2 = sem. {derniere['num']}, dernière semaine de charge : principale entière ; "
-                f"à la carte {qa} {fmt_dose(g)}, 60 % de {fmt_s(temps(fa))}, à la place du palier "
-                "précédent (04, règle 12).")
-            affutage.append({"semaine": "A-2", "principale": None, "a_la_carte": fmt_format(g)})
-        for s in [s for s in st["semaines"] if s["phase"] == "affûtage"] if ref else []:
-            a = int(s["type"][2:])
-            tete = f"{s['type']} (sem. {s['num']}, lun. {fmt_date(s['lundi'])})"
-            if a == 1 and j4 < s["lundi"]:
-                r.calculs.append(f"{tete} : aucune séance dure, J-4 ({fmt_date(j4)}) tombe en A-2 "
-                                 "(01, règle 9).")
-                morceaux.append("A-1 aucune séance dure (J-4 en A-2)")
-                affutage.append({"semaine": "A-1", "principale": None, "a_la_carte": None})
-                continue
-            g = affuter(ref, AFFUTAGE[a], trail)
-            c = affuter(fa, AFFUTAGE[a]) if fa and a > 1 else None
-            r.calculs.append(
-                f"{tete} : {q}, {fmt_dose(g)}, {100 * AFFUTAGE[a]:.0f} % de {fmt_s(temps(ref))}"
-                + (" en séance courte" if en_sl else "")
-                + (f", à J-4, le {fmt_date(j4)}, puis EF et lignes droites" if a == 1 else "")
-                + (f" ; à la carte {qa} {fmt_dose(c)}, {100 * AFFUTAGE[a]:.0f} % de "
-                   f"{fmt_s(temps(fa))}" if c else "") + " (01, règle 9).")
-            morceaux.append(f"{s['type']} " + ("principale J-4 " if a == 1 else "") + fmt_format(g)
-                            + (f", à la carte {qa} {fmt_format(c)}" if c else ""))
-            affutage.append({"semaine": s["type"], "principale": fmt_format(g),
-                             "a_la_carte": fmt_format(c) if c else None})
-        if morceaux:
-            texte_aff = " · affûtage " + " · ".join(morceaux)
+        palier_4 = velo or voulue is not None or prevu.get("palier") == 4
+        texte_aff, affutage = calculer_affutage(e, st, r, niveau, q if palier_4 else spe(), dose,
+                                                semaines, palier_4)
 
     r.ligne = (f"Calcul des doses (01, règle 9) : bloc {numero}, principale "
                f"{prevu.get('principale') if voulue is None and prevu else q}, "

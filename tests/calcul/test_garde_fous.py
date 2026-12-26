@@ -91,6 +91,18 @@ class GardeFous(unittest.TestCase):
         r = commande(cas(semaine(0, 45, 197), passees))
         self.assertEqual(len(r.donnees["semaines"][0]["hausses_fortes"]), 1)
 
+    def test_denivele(self):
+        # QS48 : 3 × 200 = 600 m ; 690 m = +15 % ; 720 m = +20 %, hausse forte
+        def avec(s, d):
+            return [{**x, "d_plus_m": d} for x in s]
+        passees = [avec(semaine(-2, 45, 60), 200), avec(semaine(-1, 45, 60), 200)]
+        for d, n in ((230, 0), (240, 1)):
+            r = commande(cas(avec(semaine(0, 45, 60), d), passees, terrain="trail"))
+            self.assertEqual(len(r.donnees["semaines"][0]["hausses_fortes"]), n)
+        # D+ et séance dure de plus : deux hausses fortes
+        r = commande(cas(avec(semaine(0, 45, 60, dures=2), 240), passees, terrain="trail"))
+        self.assertFalse(r.donnees["respectes"])
+
     def test_reprise(self):
         # 06.1 : semaine sans séance dure, montées non comptées, cumul fixé par le tableau
         passees = [semaine(-2, 30, 200), semaine(-1, 20, 30, dures=0)]

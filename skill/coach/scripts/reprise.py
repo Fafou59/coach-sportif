@@ -265,10 +265,10 @@ def reprise_a(e, c, cat, ke, r):
             part = arrondi5(reste / len(dates) * ef / 60)
             if part > borne_ef:
                 r.signaux.append(
-                    f"Question sur le référentiel : {nom}, à parts égales chaque EF ferait "
+                    f"{nom} : à parts égales, chaque EF ferait "
                     f"{fmt_duree(part)}, plus que la sortie longue "
                     f"({fmt_duree(borne_ef)}) ; ramenée à cette durée, le volume du tableau n'est "
-                    "pas atteint (QS42).")
+                    "pas atteint, à dire à l'athlète (06, règle 1).")
                 part = borne_ef
             if part:
                 s["ef"] = [{"date": d.isoformat(), "minutes": part} for d in dates]
@@ -285,9 +285,6 @@ def reprise_a(e, c, cat, ke, r):
             jour = lun + timedelta(days=j_dur)
             s["seance_dure"] = {"date": jour.isoformat(), "format": f"{doses.fmt_format(f)} au Seuil"}
             texte += f" ; {JOURS[j_dur]} : {q} {doses.fmt_dose(f)}, dose de départ (01, règle 9)"
-            r.signaux.append(f"Question sur le référentiel : {nom}, 06, règle 1, ne nomme pas la "
-                             "qualité de la principale entre le retour de l'intensité et le bloc "
-                             "1 ; Seuil à sa dose de départ retenu (QS44).")
         r.calculs.append(texte + " (06, règle 1).")
         semaines.append(s)
     if dure and rang_dur == regle["bloc1"]:
@@ -329,13 +326,11 @@ def reprise_a(e, c, cat, ke, r):
 
 
 def reprise_b(e, c, cat, ke, r):
-    if cat == "cyclosportive":
-        raise DonneeManquante("Question sur le référentiel : 06, règle 1, ne donne pas les délais "
-                              "d'une cyclosportive courue en priorité B (QS43).")
-    regle = COURSES[cat]
+    velo = cat == "cyclosportive"
+    regle = {"b": 5, "ef": None} if velo else COURSES[cat]
     longue = cat in ("marathon", "ultra")
     delai, note = regle["b"], "délai de la course A raccourci de 30 %"
-    ef = math.ceil(regle["ef"][0] * 0.7)
+    ef = None if velo else math.ceil(regle["ef"][0] * 0.7)
     r1 = lundi(c["date"]) + timedelta(days=7)
     debut = c["date"] + timedelta(days=delai)
     if longue and lire(e, "course.rpe", "effort perçu de la course, sur 10 (Garmin)",
@@ -352,7 +347,8 @@ def reprise_b(e, c, cat, ke, r):
         raise DonneeManquante(f"Donnée manquante : volumes_prevus_km ({n} semaine(s) après la "
                               "course, volumes du plan en km) (06, règle 1).")
     recup = [(r1 + timedelta(days=7 * i), arrondi1(0.7 * v)) for i, v in enumerate(prevus)]
-    r.calculs.append(f"EF dès J+{ef} ({fmt_date(c['date'] + timedelta(days=ef))}) ; intensité dès "
+    r.calculs.append(("" if velo else f"EF dès J+{ef} ({fmt_date(c['date'] + timedelta(days=ef))}) ; ")
+                     + "intensité dès "
                      f"le {fmt_date(debut)} ({note}) → première principale : {JOURS[j_dur]} "
                      f"{fmt_date(retour)} (06, règle 1).")
     for (lun, v), p in zip(recup, prevus):

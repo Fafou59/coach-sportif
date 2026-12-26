@@ -113,6 +113,13 @@ class Regles(unittest.TestCase):
                          [(3, 2), (4, 3), (5, 4)])
         self.assertIn("bloc 3 P2 VMA", r.ligne)
 
+    def test_dernier_bloc_apres_la_base_est_specifique(self):
+        # QS51 : 6 semaines avant un marathon, W 3 = un bloc, après un bloc de base
+        faits = [{"phase": "base", "palier": 2, "semaines": 4}]
+        st, _ = calculer(cas(6, "route", 42.195, blocs_faits=faits))
+        self.assertEqual([(x["bloc"], x["phase"], x["palier"]) for x in st["blocs_paliers"]],
+                         [(2, "spécifique", 4)])
+
     def test_jamais_de_retour_en_base(self):
         # QS35 : un seul bloc restant après un bloc spécifique fait
         faits = [{"phase": "base", "palier": 2, "semaines": 4},

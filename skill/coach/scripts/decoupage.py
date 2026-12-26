@@ -110,7 +110,9 @@ def decouper(e):
     deja = len(faits)
     n_spec = min(2, k - 1) if k else 0
     retour = any(b["phase"] == "spécifique" for b in faits) and n_spec < k
-    if retour:                      # jamais de retour à une phase antérieure (QS35)
+    if k == 1 and faits:            # seul bloc restant : phase spécifique (QS51)
+        n_spec = 1
+    elif retour:                    # jamais de retour à une phase antérieure (QS35)
         n_spec = k
     n_base = k - n_spec
 
@@ -158,6 +160,8 @@ def decouper(e):
     r.calculs.append(
         f"Phases : phase spécifique déjà commencée, les {k} bloc(s) restant(s) y restent "
         "(04.13, point 7)." if retour else
+        "Phases : un seul bloc restant après des blocs faits, en phase spécifique "
+        "(04.13, point 7)." if k == 1 and faits else
         f"Phases : spécifique = min(2, k − 1) = {n_spec} dernier(s) bloc(s), base = {n_base} "
         f"(04.13, point 4).")
     for b in range(deja + 1, deja + k + 1):
@@ -189,11 +193,7 @@ def decouper(e):
         r.signaux.append(f"Plan plus court que l'affûtage ({N} < {T} semaines) : à signaler au verdict.")
     if W == 0:
         r.signaux.append("W = 0 : affûtage seul, aucun bloc (04.13, point 3).")
-    if k == 1 and n_base and deja:
-        r.signaux.append("Question sur le référentiel : un seul bloc restant après des blocs de "
-                         "base, il reste en base et le plan n'a pas de phase spécifique (04.13, "
-                         "points 4 et 7).")
-    elif k == 1 and n_base:
+    if k == 1 and n_base:
         r.signaux.append("Un seul bloc : il est en base ; l'allure de course vient de l'affûtage (04.13, point 4).")
 
     r.entrees += [

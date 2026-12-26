@@ -122,9 +122,8 @@ def commande(e):
             f"{fmt_allure(1000 / cs)} (02, règle 9 et tableau A bis).")
         if len(courses) > 1:
             autre = next((x for x in courses[1:] if abs(x["km"] - c["km"]) > 0.5), None)
-            r.signaux.append(
-                "Question sur le référentiel : plusieurs courses récentes ; la plus récente fixe "
-                "les allures, les autres servent de contrôle (QS49).")
+            r.calculs.append("Plusieurs courses récentes : la plus récente fixe les allures, les "
+                             "autres servent de contrôle (02, règle 9).")
             if autre:
                 k = math.log(c["s"] / autre["s"]) / math.log(c["km"] / autre["km"])
                 r.calculs.append(

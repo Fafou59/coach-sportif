@@ -96,10 +96,10 @@ Un bloc par appel. Les champs de `paliers` (à vélo : ceux de `decoupage`), plu
 | Champ | Contenu | Source |
 |---|---|---|
 | `date_plan` | après le démarrage : la date de la semaine 1 de la ligne « Calcul du découpage », pour retrouver les mêmes blocs | Plan |
-| `bloc` | numéro du bloc | Plan |
+| `bloc` | numéro du bloc ; `1` si le découpage n'a aucun bloc (affûtage seul) | Plan |
 | `depart` | semaine 2 **réellement tenue** du bloc précédent de même qualité, si elle diffère de la ligne : `{"repetitions": 3, "fraction_min": 10}` (`series` pour un 30/30) ; exigé après un nouveau découpage | Plan |
 | `non_tenues` | rangs des semaines de charge dont la principale n'a pas été tenue, ex. `[2]` : dose reconduite | bilans |
-| `sorties_longues_min` | marathon, bloc d'allure marathon : sorties longues des semaines de charge du bloc | série de `sortie-longue` |
+| `sorties_longues_min` | marathon, bloc d'allure marathon ou plan trop court pour en avoir un : sorties longues des semaines de charge du bloc | série de `sortie-longue` |
 | `principale`, `a_la_carte` | qualité choisie par l'athlète à la place du calcul ; `principale` exigée à vélo : `Seuil`, `Seuil haut`, `VMA`, `Puissance en côte` (course), `Endurance de vitesse` (confirmé) | réponse à la ❓ |
 | `retour_intensite` | bloc 1 après un 10 km, si le retour de l'intensité y tombe : sa date | ligne « Calcul de la reprise » |
 

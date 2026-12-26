@@ -161,6 +161,33 @@ class Blocs(unittest.TestCase):
     def test_sprints_du_bloc_1(self):
         self.assertIn("aucune séance dure à doser", commande(cas(18, "route", 21.1, bloc=1)).ligne)
 
+    def test_allegee_avec_deux_fractions(self):
+        # QS46 : 10 km, bloc 4 au Seuil : 24, 30, 2 × 15 ; allégée 18 min = 2 × 9
+        r = commande(cas(18, "route", 10, bloc=4))
+        self.assertEqual(formats(r), [24, 30, 30, 18])
+        self.assertIn("allégée 2 × 9 min", r.ligne)
+
+    def test_affutage_sans_palier_4(self):
+        # QS47 : semi, 5 semaines : W 3, un bloc de base en sprints ; référence 3 × 10 = 30 min
+        # A-2 : 18 min → 2 × 9 ; A-1 : 12 min → 2 × 6 ; pas d'à la carte sans séance dure avant
+        r = commande(cas(5, "route", 21.1, bloc=1))
+        self.assertEqual(r.donnees["affutage"], [
+            {"semaine": "A-2", "principale": "2 × 9 min", "a_la_carte": None},
+            {"semaine": "A-1", "principale": "2 × 6 min", "a_la_carte": None}])
+        # Affûtage seul, sans bloc
+        r = commande(cas(2, "route", 21.1, bloc=1))
+        self.assertEqual([a["principale"] for a in r.donnees["affutage"]],
+                         ["2 × 9 min", "2 × 6 min"])
+        # Marathon : 20 % de la dernière sortie longue, 150 → 30 min ; 80 % = 24 → 25
+        e = cas(6, "route", 42.195, bloc=1)
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+        r = commande({**e, "sorties_longues_min": [130, 140, 150]})
+        self.assertEqual(r.donnees["affutage"][0]["principale"], "25 min en continu")
+        # Débutant encore dans ses premières semaines : aucune séance dure (01.3)
+        r = commande(cas(5, "route", 21.1, niveau="debutant", bloc=1))
+        self.assertEqual(r.donnees["affutage"], [])
+
     def test_debutant_trail_long(self):
         r = commande(cas(16, "trail", 30, 1200, niveau="debutant", bloc=4))
         self.assertTrue(any("seule la sortie longue baisse" in c for c in r.calculs))

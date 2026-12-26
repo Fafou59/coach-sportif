@@ -122,6 +122,7 @@ class ObjectifEtCoherence(unittest.TestCase):
                 "d_plus_m": 0}
         r = commande(cas(courses=[cinq, DIX]))
         self.assertEqual((r.donnees["riegel"], r.donnees["cs_s_km"]), (1.06, 270))
+        self.assertTrue(any("la plus récente fixe" in c for c in r.calculs))
 
 
 if __name__ == "__main__":

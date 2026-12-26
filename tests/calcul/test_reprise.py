@@ -137,7 +137,7 @@ class CourseA(unittest.TestCase):
         # R1 : 60 % de 60 = 36 km sur 3 jours = 72 → 70 min > SL de R2 (58,5 → 60)
         r = commande(cas(volume=60))
         self.assertEqual({x["minutes"] for x in r.donnees["semaines"][0]["ef"]}, {60})
-        self.assertTrue(any("QS42" in s for s in r.signaux))
+        self.assertTrue(any("volume du tableau n'est pas atteint" in s for s in r.signaux))
 
     def test_cyclosportive(self):
         # Dimanche : J+7 est un dimanche → lundi 30/11 ; lundi : J+7 est un lundi
@@ -166,6 +166,12 @@ class CourseBouC(unittest.TestCase):
         d = commande(cas(priorite="B", volumes_prevus_km=[40])).donnees
         self.assertEqual(d["retour_intensite"], "2026-12-02")
         self.assertEqual(d["recuperation"], [{"lundi": "2026-11-23", "volume_km": 28}])
+
+    def test_cyclosportive_b(self):
+        # QS43 : J+5 = vendredi 27/11 → mercredi 02/12 ; une semaine à −30 %
+        d = commande(cas("velo", priorite="B", volumes_prevus_km=[200])).donnees
+        self.assertEqual(d["retour_intensite"], "2026-12-02")
+        self.assertEqual(d["recuperation"], [{"lundi": "2026-11-23", "volume_km": 140}])
 
     def test_marathon_b(self):
         # J+13 = samedi 05/12 → mercredi 09/12 ; deux semaines
