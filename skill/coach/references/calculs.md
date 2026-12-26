@@ -31,6 +31,7 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `paliers` | Calcul des paliers (course à pied) | Démarrage 6 | 04, règles 8, 11 et 12 |
 | `zones` | lignes des tableaux Bandes FC et Puissances (Repères) | Démarrage 4 ; fin de bloc si la LTHR ou la FTP change | 02, règles 5 à 7 |
 | `reprise` | Calcul de la reprise | Bilan de course ; Démarrage 6 et 8 après une course récente | 06, règle 1 |
+| `garde-fous` | aucune : contrôles montrés dans le message | Démarrage 7 ; bilan, temps 2 | 03, règles 1, 2, 6 et 10 |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
 
 ### `decoupage`
@@ -110,6 +111,18 @@ Exemple :
  "activites": [{"date": "2026-12-13", "duree_min": 110},
                {"date": "2026-12-06", "duree_min": 150, "course": "B"}]}
 ```
+
+### `garde-fous`
+
+Contrôle des semaines **construites** : 1,10 ×, cumul sur 2 semaines, hausses fortes. ❌ : corrige la semaine, puis relance.
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `niveau`, `terrain` | niveau ; `route` ou `trail` selon l'objectif | Athlète, Objectifs |
+| `activites` | séances de course faites depuis **6 semaines** : `date`, `duree_min`, `distance_km`, `dure` (`true` ou `false`), `d_plus_m` (trail), `temps_couru_min` (course-marche) | Garmin |
+| `types_semaines` | semaines passées non pleines, lundi → `allegee`, `affutage`, `recuperation` (après une course B ou C), `course` (semaine d'une course A), `reprise` ou `imprevu` | Plan |
+| `semaines` | semaines à contrôler, dans l'ordre : `lundi`, `type` (`pleine` par défaut), `seances` (mêmes champs que `activites`) | semaine construite |
+| `allure_ef_s_km` | convertit les séances prévues en durée | Repères |
 
 ## Mode dégradé
 

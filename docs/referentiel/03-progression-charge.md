@@ -26,7 +26,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **2. Volume hebdomadaire : hausse suivie en indicateur, cumul sur 2 semaines en garde-fou**
 - **Règle** (révisée le 17/11/2026) : suivre la hausse hebdomadaire du volume de course comme un indicateur, non bloquant ; seul le cumul sur deux semaines est un garde-fou. La « règle des 10 % » n'a pas fait la preuve de son efficacité. La sortie la plus longue reste limitée par la règle 1.
 - **Valeur par défaut** :
-  - Repère de hausse : 5–10 % par semaine ; au-delà des repères par niveau (ci-dessous), le coach le signale au bilan et ajuste d'après ce qu'il observe.
+  - Repère de hausse : 5–10 % par semaine, face à la dernière semaine pleine (règle 6, QS29) ; au-delà des repères par niveau (ci-dessous), le coach le signale au bilan et ajuste d'après ce qu'il observe.
   - Garde-fou : jamais plus de 30 % cumulés sur 2 semaines.
   - Lecture du garde-fou : semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée, d'affûtage ou de récupération **prévue au plan** (y compris la récupération après une course B ou C) ne sert jamais de référence : on la remplace par la dernière semaine pleine d'avant elle (Q100, Q102 ; habitude de coach, non prouvée). La semaine d'une course A compte comme une semaine d'affûtage (Q164). Une semaine réduite par un imprévu, ou la reprise après une course A, relève de la règle 8 (décisions Q99, Q100, Q102 des 20/11/2026 ; convention, indice D : aucune étude sur le retour après allègement, Nielsen 2014 portait sur des débutants sans semaine allégée).
 - **Indice** : D (repères 10 / 15 / 20 %, Buist : sans effet) — indicateur ; C (cumul ≤ 30 % sur 2 semaines, Nielsen ; Frandsen ne trouve pas de lien avec le ratio hebdomadaire) — garde-fou de prudence, non prouvé.
@@ -95,6 +95,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **6. Une seule variable à la fois**
 - **Règle** (révisée le 17/11/2026) : sur une même semaine, éviter d'augmenter fortement à la fois le volume, la sortie longue et l'intensité (ou le dénivelé en trail).
 - **Valeur par défaut** : une seule hausse **forte** par semaine (ex. ajouter une séance dure, monter le volume de plus de 10 %, monter la sortie longue de plus de 10 % ou de plus de 15 min). Les petites hausses (lignes droites, renfo d'apprentissage, + 5–10 % de volume, sortie longue + 10 % au plus **et** + 15 min au plus, Q148 du 28/11/2026) peuvent coexister avec elle.
+  - **Référence des hausses** (QS29 du 26/12/2026) : la dernière semaine pleine, comme pour le garde-fou des 30 % (règle 2) : une semaine allégée, d'affûtage, de récupération ou de course A est remplacée par la dernière semaine pleine d'avant elle. Revenir à son volume après une semaine allégée n'est donc pas une hausse forte.
   - **Dose des séances dures** (QD4 du 18/12/2026) : une hausse de dose de la règle 9 du fichier 01 (pas de 25 % au plus) est une petite hausse ; le premier bloc d'un nouveau palier, qui repart d'une dose de départ, n'est pas une hausse forte.
   - **Reprise après course** (Q157 du 28/11/2026) : avant le retour de l'intensité, les montées du tableau de reprise (fichier 06, règle 1) ne comptent pas comme hausses fortes ; la semaine du retour de l'intensité, l'intensité est la seule hausse forte ; ensuite, la règle s'applique sans exception.
 - **Indice** : D — valeur de départ.
