@@ -6,6 +6,7 @@ Sous-commande `reprise`.
 import math
 from datetime import timedelta
 
+import doses
 from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, Resultat, allure_ef, arrondi1,
                     arrondi5, fmt_allure, fmt_date, fmt_duree, lire, lire_choix, lire_date,
                     lire_priorite, lundi, mediane, plancher5)
@@ -279,6 +280,14 @@ def reprise_a(e, c, cat, ke, r):
             s["seance_dure"] = {"date": retour.isoformat(), "format": SEANCE}
             texte += (f" ; {JOURS[j_dur]} : {SEANCE} dans la sortie, seule séance dure et seule "
                       "hausse forte")
+        elif i > rang_dur and dure:
+            q, f = doses.SEUIL, doses.depart(doses.SEUIL, niveau)[0]
+            jour = lun + timedelta(days=j_dur)
+            s["seance_dure"] = {"date": jour.isoformat(), "format": f"{doses.fmt_format(f)} au Seuil"}
+            texte += f" ; {JOURS[j_dur]} : {q} {doses.fmt_dose(f)}, dose de départ (01, règle 9)"
+            r.signaux.append(f"Question sur le référentiel : {nom}, 06, règle 1, ne nomme pas la "
+                             "qualité de la principale entre le retour de l'intensité et le bloc "
+                             "1 ; Seuil à sa dose de départ retenu (QS44).")
         r.calculs.append(texte + " (06, règle 1).")
         semaines.append(s)
     if dure and rang_dur == regle["bloc1"]:
@@ -287,7 +296,7 @@ def reprise_a(e, c, cat, ke, r):
                          "(la principale de R1 tombait avant J+5) (06, règle 1).")
     if dure:
         r.calculs.append("Semaine du retour de l'intensité et la suivante : à la carte Aucune ou "
-                         "Légère ; la suivante, principale à la dose de `doses` (06, règle 1).")
+                         "Légère ; la suivante, principale à la dose de la règle 9 du fichier 01 (06, règle 1).")
 
     rang = (lundi(date_plan) - r1).days // 7 + 1
     cours = ""

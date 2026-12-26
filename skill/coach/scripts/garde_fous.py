@@ -221,7 +221,7 @@ def commande(e):
                         r.signaux.append(
                             f"Question sur le référentiel : {tete.lower()}, D+ "
                             f"{fmt_pct(pct(b, a))} ; 03, règle 6, ne dit pas à partir de quand une "
-                            "hausse de D+ est forte (QS44).")
+                            "hausse de D+ est forte (QS48).")
         depassements += len(d["depassements"])
         donnees.append(d)
 

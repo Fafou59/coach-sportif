@@ -89,6 +89,8 @@ class CourseA(unittest.TestCase):
         self.assertEqual(r.donnees["debut_bloc1"], "2026-12-21")
         self.assertEqual(r.donnees["retour_intensite"], "2026-12-09")
         self.assertTrue(any("footings" in s for s in r.signaux))
+        # R4, après le retour de l'intensité : Seuil à la dose de départ (QS44)
+        self.assertEqual(r.donnees["semaines"][3]["seance_dure"]["format"], "3 × 8 min au Seuil")
         # J+6 = samedi : il ne reste que le dimanche
         self.assertEqual([x["date"] for x in r.donnees["semaines"][0]["ef"]], ["2026-11-29"])
 

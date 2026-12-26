@@ -30,6 +30,7 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `decoupage` | Calcul du découpage | Démarrage 6 ; fin de bloc (nouveau découpage) | 04, règles 4 et 13 |
 | `paliers` | Calcul des paliers (course à pied) | Démarrage 6 | 04, règles 8, 11 et 12 |
 | `zones` | lignes des tableaux Bandes FC et Puissances (Repères) | Démarrage 4 ; fin de bloc si la LTHR ou la FTP change | 02, règles 5 à 7 |
+| `doses` | Calcul des doses | Démarrage 7 ; fin de bloc | 01, règles 8 et 9 |
 | `reprise` | Calcul de la reprise | Bilan de course ; Démarrage 6 et 8 après une course récente | 06, règle 1 |
 | `garde-fous` | aucune : contrôles montrés dans le message | Démarrage 7 ; bilan, temps 2 | 03, règles 1, 2, 6 et 10 |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
@@ -70,6 +71,20 @@ Un sport par appel.
 | `lthr_bpm` | FC au seuil du sport : moyenne des 20 dernières min de 30 min à fond, ou d'un 10 km à fond | Garmin |
 | `plafond_parole_bpm` | plafond Facile au test de la parole, s'il est fait | Repères |
 | `ftp_w`, ou `puissance_20min_w` avec `date` et `date_effort`, ou `puissance_1min_rampe_w` | vélo : FTP connue, meilleur effort de 20 min, ou meilleure minute du test rampe | Garmin, `get_power_duration_curve` |
+
+### `doses`
+
+Un bloc par appel. Les champs de `paliers` (à vélo : ceux de `decoupage`), plus :
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `date_plan` | après le démarrage : la date de la semaine 1 de la ligne « Calcul du découpage », pour retrouver les mêmes blocs | Plan |
+| `bloc` | numéro du bloc | Plan |
+| `depart` | semaine 2 **réellement tenue** du bloc précédent de même qualité, si elle diffère de la ligne : `{"repetitions": 3, "fraction_min": 10}` (`series` pour un 30/30) ; exigé après un nouveau découpage | Plan |
+| `non_tenues` | rangs des semaines de charge dont la principale n'a pas été tenue, ex. `[2]` : dose reconduite | bilans |
+| `sorties_longues_min` | marathon, bloc d'allure marathon : sorties longues des semaines de charge du bloc | série de `sortie-longue` |
+| `principale`, `a_la_carte` | qualité choisie par l'athlète à la place du calcul ; `principale` exigée à vélo : `Seuil`, `Seuil haut`, `VMA`, `Puissance en côte` (course), `Endurance de vitesse` (confirmé) | réponse à la ❓ |
+| `retour_intensite` | bloc 1 après un 10 km, si le retour de l'intensité y tombe : sa date | ligne « Calcul de la reprise » |
 
 ### `reprise`
 

@@ -84,8 +84,7 @@ def lire_blocs_faits(e):
         phase = lire_choix(b, "phase", nom, ("base", "specifique"))
         blocs.append({"phase": phase.replace("specifique", "spécifique"),
                       "palier": lire_choix(b, "palier", nom, (None, 1, 2, 3, 4), defaut=None),
-                      "semaines": lire(b, "semaines", f"{nom}.semaines, nombre de semaines", int),
-                      "format_semaine_2": b.get("format_semaine_2")})
+                      "semaines": lire(b, "semaines", f"{nom}.semaines, nombre de semaines", int)})
     return blocs
 
 
