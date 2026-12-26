@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from commun import DonneeManquante  # noqa: E402
+import allures  # noqa: E402
 import decoupage  # noqa: E402
 import doses  # noqa: E402
 import garde_fous  # noqa: E402
@@ -27,6 +28,7 @@ import sortie_longue  # noqa: E402
 import zones  # noqa: E402
 
 COMMANDES = {
+    "allures": allures.commande,
     "decoupage": decoupage.commande,
     "doses": doses.commande,
     "garde-fous": garde_fous.commande,

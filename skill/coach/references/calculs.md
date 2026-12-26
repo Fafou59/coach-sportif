@@ -27,6 +27,7 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 
 | Sous-commande | Ligne du carnet | Étapes | Règles |
 |---|---|---|---|
+| `allures` | lignes du tableau Allures (Repères) | Démarrage 4 ; fin de bloc ; bilan de course | 02, règles 2, 3, 9 et 10, tableau A bis |
 | `decoupage` | Calcul du découpage | Démarrage 6 ; fin de bloc (nouveau découpage) | 04, règles 4 et 13 |
 | `paliers` | Calcul des paliers (course à pied) | Démarrage 6 | 04, règles 8, 11 et 12 |
 | `zones` | lignes des tableaux Bandes FC et Puissances (Repères) | Démarrage 4 ; fin de bloc si la LTHR ou la FTP change | 02, règles 5 à 7 |
@@ -34,6 +35,22 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `reprise` | Calcul de la reprise | Bilan de course ; Démarrage 6 et 8 après une course récente | 06, règle 1 |
 | `garde-fous` | aucune : contrôles montrés dans le message | Démarrage 7 ; bilan, temps 2 | 03, règles 1, 2, 6 et 10 |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
+
+### `allures`
+
+Donne tout ce que tu as : le script choisit la meilleure donnée (course, test, vitesse critique, estimation) et contrôle la cohérence.
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `date_plan` | aujourd'hui | conversation |
+| `objectif_a` | `sport` ; route : `distance_km`, et `chrono_vise_min` s'il est validé | Objectifs |
+| `courses` | courses sur route, y compris anciennes ou vallonnées (contrôle) : `nom`, `date`, `distance_km`, `duree_s`, `d_plus_m` | Garmin |
+| `entrainement_continu` | `true` si l'entraînement a continué normalement depuis la course (fenêtre de 12 semaines au lieu de 8) | Garmin |
+| `test` | `allure` donnée par le test (`VMA`, `Seuil`, `5 km`…), `s_km`, `source` avec protocole et date | tests |
+| `efforts` | efforts quasi maximaux de 3 à 20 min des 16 dernières semaines : `date`, `distance_m`, `duree_s` | Garmin |
+| `estimation` | `allure`, `s_km`, `source` ; `sans_donnee_recente` = `true` après une blessure ou plus de 3 semaines d'arrêt | séances au seuil, historique, estimation Garmin |
+| `activites` | sorties des 6 dernières semaines : `date`, `duree_min`, `distance_km`, `facile` | Garmin |
+| `seances_tenues` | séances dures tenues : `date`, `allure`, `s_km` des fractions | Garmin |
 
 ### `decoupage`
 
@@ -141,4 +158,4 @@ Contrôle des semaines **construites** : 1,10 ×, cumul sur 2 semaines, hausses 
 
 ## Mode dégradé
 
-Le script ne tourne pas (erreur Python, fichier absent, exécution de code coupée) : dis-le en une ligne, fais le calcul à la main avec la règle citée dans le tableau des sous-commandes (sortie longue : `demarrage.md` § Calcul de la sortie longue), et marque chaque chiffre « calculé sans le script », dans le message comme au carnet.
+Le script ne tourne pas (erreur Python, fichier absent, exécution de code coupée) : dis-le en une ligne, lis dans le référentiel les règles citées au tableau des sous-commandes, fais le calcul à la main, et marque chaque chiffre « calculé sans le script », dans le message comme au carnet.
