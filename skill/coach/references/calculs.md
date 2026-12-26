@@ -30,6 +30,7 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `decoupage` | Calcul du découpage | Démarrage 6 ; fin de bloc (nouveau découpage) | 04, règles 4 et 13 |
 | `paliers` | Calcul des paliers (course à pied) | Démarrage 6 | 04, règles 8, 11 et 12 |
 | `zones` | lignes des tableaux Bandes FC et Puissances (Repères) | Démarrage 4 ; fin de bloc si la LTHR ou la FTP change | 02, règles 5 à 7 |
+| `reprise` | Calcul de la reprise | Bilan de course ; Démarrage 6 et 8 après une course récente | 06, règle 1 |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
 
 ### `decoupage`
@@ -68,6 +69,23 @@ Un sport par appel.
 | `lthr_bpm` | FC au seuil du sport : moyenne des 20 dernières min de 30 min à fond, ou d'un 10 km à fond | Garmin |
 | `plafond_parole_bpm` | plafond Facile au test de la parole, s'il est fait | Repères |
 | `ftp_w`, ou `puissance_20min_w` avec `date` et `date_effort`, ou `puissance_1min_rampe_w` | vélo : FTP connue, meilleur effort de 20 min, ou meilleure minute du test rampe | Garmin, `get_power_duration_curve` |
+
+### `reprise`
+
+À lancer avant `decoupage` après une course A : `debut_bloc1` et `depart_reprise_min` se lisent dans sa ligne.
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `date_plan` | aujourd'hui | conversation |
+| `course` | `nom`, `date`, `sport`, `distance_km`, `d_plus_m` (trail), `duree_min`, `priorite` ; course B : `rpe` sur 10 | Garmin, Profil de course, Objectifs |
+| `niveau` | `debutant`, `intermediaire` ou `confirme` | Athlète |
+| `haut_fourchettes` | `true` sur critère observé : récupération lente, blessures, tendons sensibles | Athlète |
+| `seances_dures` | débutant : `true` si le plan contient des séances dures | Plan |
+| `semaine_type` | rôle de chaque jour de course : `principale`, `a_la_carte`, `ef` ou `sortie_longue`, ex. `{"mardi": "principale", "dimanche": "sortie_longue"}` | Plan, Semaine-type |
+| `activites` | course A : séances de course des **10 semaines** avant la course : `date`, `duree_min`, `distance_km`, `course` = priorité, `facile` | Garmin |
+| `allure_ef_s_km` | allure EF ; sans elle, médiane des sorties `facile` | Repères |
+| `footings` | marathon, ultra : `true` ou `false`, réponse de l'athlète à la ❓ | conversation |
+| `volumes_prevus_km` | course B : volumes prévus au plan pour la semaine suivante (deux pour un marathon ou plus) | Plan |
 
 ### `sortie-longue`
 

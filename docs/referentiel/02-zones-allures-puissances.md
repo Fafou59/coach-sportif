@@ -116,6 +116,7 @@ Ce fichier fixe comment le coach définit les zones d'intensité de chaque athl�
   2. Sinon, CS depuis les données d'entraînement (règle 3).
   3. Sinon, estimation de faible confiance (historique, test de la parole, estimation Garmin en dernier recours) et test terrain proposé, placé en semaine d'allègement.
   - Limite haute de l'EF : vérifiée au test de la parole, quel que soit le niveau.
+  - **Conversion minutes ↔ km** des séances prévues (QS28 du 26/12/2026) : allure EF du carnet ; à défaut, médiane des allures réelles des sorties faciles des 6 dernières semaines.
   - **Contrôle de cohérence** avant de retenir les allures, face aux courses et séances récentes de l'athlète : EF plus lente que l'allure marathon ; Seuil plus rapide que l'allure marathon ; Seuil haut proche de l'allure 10 km ; VMA plus rapide que l'allure 5 km ; allures proches de celles des séances réellement tenues. Un écart se dit et s'explique (forme actuelle, course ancienne, chaleur), sinon le calcul est repris (décision Q126 du 21/11/2026).
   - Les courses utilisées respectent la fenêtre de récence (8 ou 12 semaines) ; une course plus ancienne sert seulement au contrôle de cohérence, citée avec sa date.
 - **Indice** : B (cascade course > CS > estimation ; pas de Riegel brut au marathon, Vickers) — règle ; D (récence de 8 ou 12 semaines) — valeur de départ ; D (pas de test maximal après un marathon, une blessure ou avant 3 mois de pratique) — garde-fou de prudence, non prouvé ; D (contrôle de cohérence, Q126) — garde-fou de prudence, non prouvé.

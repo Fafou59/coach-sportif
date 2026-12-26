@@ -20,12 +20,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from commun import DonneeManquante  # noqa: E402
 import decoupage  # noqa: E402
 import paliers  # noqa: E402
+import reprise  # noqa: E402
 import sortie_longue  # noqa: E402
 import zones  # noqa: E402
 
 COMMANDES = {
     "decoupage": decoupage.commande,
     "paliers": paliers.commande,
+    "reprise": reprise.commande,
     "sortie-longue": sortie_longue.commande,
     "zones": zones.commande,
 }
