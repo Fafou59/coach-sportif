@@ -172,13 +172,13 @@ Dernière séance analysée : <date> (check, bilan ou bilan de course ; le check
 | Bloc | Semaines | Phase | Palier | Qualité principale | Qualité d'entretien | Volume/sem. |
 |---|---|---|---|---|---|---|
 
-Calcul du découpage : <objectif A, date> · semaine 1 le <date> · N <n>, affûtage <T>, W <n> · <k> blocs : <2+1, 3+1, …, dernier sans semaine allégée> · base <n> blocs, spécifique <n> blocs · rythme <3+1 ou 2+1>. Les bilans de fin de bloc recopient cette ligne ; un nouveau découpage remplace la ligne et va au journal.
+Calcul du découpage : <Ligne carnet de `calcul.py decoupage`>. Les bilans de fin de bloc la recopient ; un nouveau découpage la remplace et va au journal.
 
-Calcul des paliers (course à pied ; vélo : supprimer la ligne) : <km-effort pour un trail, ligne 5–10 km / semi / marathon pour la route>, <catégorie>, <niveau> · base <n> blocs : <paliers> · spécifique <n> blocs : <paliers ; trail : durée de fraction du palier 4 et sa source> · à la carte : palier précédent · affûtage : palier 4 + palier 3, à leur dose d'affûtage (route 5–10 km : palier 4 + VMA).
+Calcul des paliers : <Ligne carnet de `calcul.py paliers` ; vélo : supprimer la ligne>
 
-Calcul de la sortie longue : départ <durée> (médiane des 4 semaines au <date>) · pic visé <durée> (borne : plafond 05.3 / 75 % de la course / contrainte) · <n> semaines de charge, <m> allégées · + <x> min par semaine en moyenne, chaque hausse ≤ 1,10 × (pic inatteignable : <valeur atteinte>). Le bloc détaillé et les bilans suivent ce calcul ; un changement passe par une correction validée.
+Calcul de la sortie longue : <Ligne carnet de `calcul.py sortie-longue`>. Un changement passe par une correction validée.
 
-Calcul de la reprise (après une course A, sinon supprimer la ligne) : <course, date> · ligne <10 km / semi / marathon / ultra> (<km-effort pour un trail>) · volume de référence <km> et sortie longue de référence <durée> (médianes des 4 semaines au <date>) · R1 <km>, R2 <km, sortie longue>… · retour de l'intensité <date, séance> · bloc 1 le <date> : <km>, sortie longue <durée>. Les bilans de la reprise recopient ces chiffres.
+Calcul de la reprise : <Ligne carnet de `calcul.py reprise` après une course A ou B, sinon supprimer la ligne>
 
 ## Semaine-type
 | Jour | Séance (sport, qualité ou endurance, durée max) |
@@ -186,7 +186,7 @@ Calcul de la reprise (après une course A, sinon supprimer la ligne) : <course, 
 
 ## Bloc en cours : bloc <n> (<3+1 ou 2+1>), du <date> au <date>
 Qualité principale : … · Qualité d'entretien : …
-Calcul des doses (01, règle 9) : principale <qualité>, <niveau>, <départ ou repris de la semaine 2 du bloc <n>> · sem. 1 <format, temps cumulé> · sem. 2 <…> · sem. 3 <…> · allégée <…> · récupération <ratio> · à la carte <qualité> : Soutenue <format>, Moyenne <format> · dernier bloc avant la course : affûtage A-3 <format> · A-2 <format, à la carte> · A-1 principale J-4 <format>. Les bilans recopient ces formats ; une dose reconduite (séance non tenue, dérive) est notée au journal.
+Calcul des doses (01, règle 9) : <Ligne carnet de `calcul.py doses` pour ce bloc>. Une dose reconduite (séance non tenue, dérive) est notée au journal.
 | Semaine | Jour | Séance (nomenclature Garmin) | Statut |
 |---|---|---|---|
 

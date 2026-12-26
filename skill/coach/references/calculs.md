@@ -14,7 +14,7 @@
    ```
 
 3. Utilise la sortie :
-   - **Ligne carnet** : recopiée telle quelle au carnet.
+   - **Ligne carnet** : recopiée telle quelle au carnet (`garde-fous` n'en a pas).
    - **Calculs** : montrés dans le message, une ligne par chiffre (tu peux les mettre en tableau sans changer un chiffre).
    - **Signaux** : chacun devient une ligne du verdict ou une ❓ ; « Choix de l'athlète » : ❓ avec la valeur du script comme recommandation ; « Question sur le référentiel » : SKILL.md, Règles et preuves.
    - **Entrées** : gardées pour toi ; elles servent à vérifier que deux calculs partent des mêmes données.

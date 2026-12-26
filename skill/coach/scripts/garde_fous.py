@@ -182,7 +182,8 @@ def commande(e):
             fortes = []
             if p > 10 + 1e-9:
                 fortes.append(f"{nom_vol} {fmt_pct(p)}")
-            if p_sl > 10 + 1e-9 or sl - sl_ref > 15:
+            # En reprise, la sortie longue est fixée et bornée par le tableau (06, règle 1 ; QS32)
+            if types[lun] != "reprise" and (p_sl > 10 + 1e-9 or sl - sl_ref > 15):
                 fortes.append(f"sortie longue {fmt_pct(p_sl)} (+{sl - sl_ref:.0f} min)")
             if all(x["dure"] is None for x in ss):
                 if n_dur:
@@ -191,6 +192,8 @@ def commande(e):
             elif n_dur > n_ref:
                 fortes.append(f"séances dures {n_ref} → {n_dur}")
             d["hausses_fortes"] = fortes
+            if types[lun] == "reprise" and n_dur > 1:
+                alerte(f"{n_dur} séances dures pendant la reprise : une seule (06, règle 1).")
             r.calculs.append(
                 f"{tete}, face à la semaine du {fmt_date(lr)} : {nom_vol} {nb(ref, unite_vol)} → "
                 f"{nb(vol, unite_vol)} ({fmt_pct(p)}, repère {REPERES[niveau]} %) ; plus longue "

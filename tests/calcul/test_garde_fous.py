@@ -99,6 +99,13 @@ class GardeFous(unittest.TestCase):
         self.assertTrue(r.donnees["respectes"])
         self.assertEqual(r.donnees["semaines"][0]["hausses_fortes"], [])
 
+    def test_une_seule_seance_dure_en_reprise(self):
+        passees = [semaine(-2, 30, 200), semaine(-1, 40, 50, dures=0)]
+        types = {-2: "course", -1: "reprise"}
+        for dures, attendu in ((1, True), (2, False)):
+            r = commande(cas(semaine(0, 40, 60, dures=dures), passees, types, "reprise"))
+            self.assertEqual(r.donnees["respectes"], attendu)
+
     def test_imprevu(self):
         r = commande(cas(semaine(0, 40, 60), [semaine(-2, 10, 30), semaine(-1, 40, 60)],
                          {-2: "imprevu"}))
