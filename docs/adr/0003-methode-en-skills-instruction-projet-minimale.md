@@ -8,3 +8,8 @@ En Free, les instructions et fichiers d'un projet sont relus à chaque message, 
 
 ## Option écartée
 - Méthode dans les instructions de projet : installation plus simple, mais relue à chaque message (quota) et non modulaire.
+
+## Revue pour le forfait payant (04/12/2026, QP4, QP5, ticket #55)
+Confirmé, avec une autre justification. Sur forfait payant, le quota et la fenêtre de contexte (1 million de tokens pour les modèles récents) pèsent moins. La méthode reste dans le skill pour la **modularité** : une mise à jour = un seul ZIP, sans toucher aux carnets ; les annexes ne sont lues qu'à la demande, ce qui garde le contexte léger.
+
+Le démarrage en étapes courtes sauvegardées et la lecture de Garmin par synthèses courtes restent pour la même raison, plus deux autres : une conversation interrompue reprend là où le carnet s'est arrêté, et l'athlète valide chaque étape. La section « Économie de quota » du skill devient « Économie de contexte », sans changement de comportement (v0.5).

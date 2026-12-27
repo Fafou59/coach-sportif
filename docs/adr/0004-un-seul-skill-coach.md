@@ -11,3 +11,4 @@ Q22 prévoyait cinq skills (`coach`, `coach-demarrage`, `coach-check`, `coach-bi
 - Cinq skills avec copie du référentiel par script : mises à jour lourdes et risque de skills désynchronisés.
 - Lecture croisée entre skills (`/mnt/skills/user/…`) : comportement non documenté, déjà cassé une fois.
 - Tout dans les instructions de projet : relu à chaque message (référentiel ≈ 40–50 k tokens), coût de quota prohibitif en Free.
+- Plugin regroupant plusieurs skills (revue du 04/12/2026, QP8, ticket #55) : installable dans le chat sur forfait payant, mais réservé aux forfaits payants, et le partage de fichiers entre skills d'un même plugin n'est pas documenté. Il n'apporte donc pas ce qui motivait plusieurs skills.
