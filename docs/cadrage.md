@@ -5,7 +5,7 @@ Récapitulatif de l'interview des 14, 16 et 17/11/2026 (Q1 à Q64), **validé pa
 Les décisions prises après Q64 (Q65–Q88 : architecture du kit, carnet, conventions Garmin, messages, questions) vivent dans les tickets fermés de la [carte de wayfinding](https://github.com/Fafou59/coach-sportif/issues/1) ; ce cadrage en reprend l'essentiel.
 
 ## 1. Produit et contraintes
-- Coach d'endurance pour un cercle privé (toi et ta copine d'abord), **gratuit sur Claude Free**, installable par un proche sans compétence technique.
+- Coach d'endurance pour un cercle privé (toi et ta copine d'abord), **sur un forfait Claude payant** (Pro conseillé ; Free possible, avec des pauses de quota : Q136, Q259, Q260), installable par un proche sans compétence technique.
 - Problèmes à résoudre en priorité (Q1) : plans fiables sur le plan sportif, continuité entre les conversations, suivi qui ne dépend pas de relances.
 - Sports couverts (Q2) : course (route et trail), vélo, renfo, mobilité. Natation et triathlon : plus tard.
 - Niveaux (Q3) : du débutant au confirmé amateur ; le niveau règle des curseurs, pas des parcours séparés.
