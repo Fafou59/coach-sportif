@@ -198,7 +198,7 @@ def commande(e):
               f"milieu de {fmt_duree(bas)}–{fmt_duree(haut)}, {ligne}, {NOMS_NIVEAUX[niveau]}, "
               "arrondi à 5 min inférieur")
     bornes = [(plancher5((bas + haut) / 2), "plafond 05.3", detail)]
-    if duree_course < 300:
+    if duree_course < 300 and (o["sport"] != "route" or o["distance_km"] > 25):      # Q150, Q222
         bornes.append((plancher5(0.75 * duree_course), "75 % de la course",
                        f"0,75 × {fmt_duree(duree_course)}, arrondi à 5 min inférieur"))
     if contrainte is not None:

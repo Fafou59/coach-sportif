@@ -43,11 +43,13 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
   - Nombre de sorties au plafond avant un marathon : 2–3, la dernière 3 semaines avant la course, soit la dernière semaine de charge du plan (fichier 04 règle 13 : 3 semaines d'affûtage, sans semaine allégée avant).
   - Marathonien visant plus de 4 h 30 (révisé le 17/11/2026) : sortie longue jusqu'à 3 h 30 en course-marche, toujours dans la limite de 1,10 × (fichier 03 règle 1).
   - **Course de moins de 5 h** (décision Q150 du 28/11/2026) : le pic ne dépasse pas non plus **75 % de la durée de course estimée** (le plus petit des deux plafonds s'applique). Au-delà de 5 h de course, le tableau s'applique seul.
+  - **Route jusqu'à 25 km** (lignes 10 km et semi ; Q222 du 27/12/2026) : les 75 % ne s'appliquent pas, le tableau s'applique seul. Le repère vient des plans marathon, où la sortie longue est plus courte que la course ; sur 10 km et semi, le tableau prévoit plus long que la course. Ex. 10 km en 45 min, confirmé : 1 h 35, pas 30 min.
 - **Indice** : D — valeur de départ (tableau et garde-fou des 75 %).
-- **Niveau de preuve** : Faible. Conventions de plans publiés (**sources secondaires**, dont Daniels). Doherty et al. (2020, méta-régression) montrent que la longueur de la plus longue sortie est associée au chrono marathon, sans établir de dose optimale ni de plafond. Knopp et al. (2024) : 92 plans marathon publiés convergent vers un pic de 30–32 km quel que soit le volume, soit ≈ 75 % de la distance, origine du repère des 75 % ; aucune étude ne fixe le pic en part de la durée de course. Ultra : la plus longue sortie va avec une meilleure performance (Knechtle 2011 sur 24 h ; Tan 2017 sur 161 km, non significatif), ce qui ne pousse pas à plafonner plus bas.
+- **Niveau de preuve** : Faible. Conventions de plans publiés (**sources secondaires**, dont Daniels). Doherty et al. (2020, méta-régression) montrent que la longueur de la plus longue sortie est associée au chrono marathon, sans établir de dose optimale ni de plafond. Knopp et al. (2024) : 92 plans marathon publiés convergent vers un pic de 30–32 km quel que soit le volume, soit ≈ 75 % de la distance, origine du repère des 75 % ; aucune étude ne fixe le pic en part de la durée de course. Semi : une plus longue sortie de plus de 21 km va avec un meilleur chrono, sans lien trouvé avec les blessures (Fokkema 2020, 556 participants, observationnel, résumé lu). Ultra : la plus longue sortie va avec une meilleure performance (Knechtle 2011 sur 24 h ; Tan 2017 sur 161 km, non significatif), ce qui ne pousse pas à plafonner plus bas.
 - **Sources** :
   - Doherty et al., 2020, *J Sci Med Sport* 23:182–188, doi:10.1016/j.jsams.2019.09.013
   - Knopp et al., 2024, *Sports Med Open*, doi:10.1186/s40798-024-00717-5
+  - Fokkema et al., 2020, *Scand J Med Sci Sports*, doi:10.1111/sms.13725, PMC7496388
   - Knechtle et al., 2011, *J Strength Cond Res*, doi:10.1519/JSC.0b013e3181f6b0c7
   - Tan, Tan & Bosch, 2017, *Int J Exerc Sci*, PMC5609674
   - Daniels, *Daniels' Running Formula*, Human Kinetics (livre, **source secondaire**)
@@ -177,7 +179,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 |---|---|
 | Progression | Pic visé d'abord, ligne régulière du départ au pic, chaque semaine de charge arrondie à 5 min (QS17, 20/12), 1,10 × en plafond contrôlé, jamais en rythme ; pic inatteignable = signal du Verdict (Q147, Q149, 28/11) |
 | Hausse forte de sortie longue | Au-delà de 10 % ou de 15 min ; en deçà, petite hausse (Q148, 28/11) |
-| Pic et durée de course | Course < 5 h : pic ≤ 75 % de la durée estimée, en plus du tableau de la règle 3 (Q150, 28/11) |
+| Pic et durée de course | Marathon ou trail de moins de 5 h : pic ≤ 75 % de la durée estimée, en plus du tableau de la règle 3 (Q150, 28/11) ; route jusqu'à 25 km : tableau seul (Q222, 27/12) |
 | Sorties par semaine | Repère 4 (marathon, trail), 3 acceptées ; < 3 ou < 30 km/sem. avant un marathon = signal ; plus que le repère accepté en EF, dans les garde-fous (Q152, Q154, 28/11) |
 | Départ du plan | Médiane des plus longues sorties hebdomadaires des 4 dernières semaines courues, semaines de course sautées, semaine en cours exclue (QS19, QS20, 20/12) ; plafond calculé sur la plus longue séance des 30 j, courses comprises (Q153, 28/11) ; après une reprise après course, dernière sortie longue de la reprise (Q161, 28/11) |
 | Unité de prescription | Durée ; durée + D+ en trail. Plafond 1,10 × : durée en trail, distance sur route si elle est connue, sinon durée (QS18, 20/12) |

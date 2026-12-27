@@ -101,10 +101,21 @@ class Semi(unittest.TestCase):
         e.update(kw)
         return e
 
-    def test_borne_75_pourcent(self):
-        # 05.3 : milieu 1 h 45–2 h = 112,5 → 110 ; 75 % × 125 = 93,75 → 90 : 90 l'emporte
+    def test_semi_et_10_km_tableau_seul(self):
+        # 05.3, Q222 : semi, milieu de 1 h 45–2 h = 112,5 → 110, sans les 75 % (93 min)
         r = commande(self.entrees())
-        self.assertEqual((r.donnees["pic"], r.donnees["borne"]), (90, "75 % de la course"))
+        self.assertEqual((r.donnees["pic"], r.donnees["borne"]), (110, "plafond 05.3"))
+        # 10 km en 45 min, confirmé : milieu de 90–105 = 97,5 → 95, pas 30
+        e = self.entrees(niveau="confirme")
+        e["objectif_a"].update(distance_km=10, duree_estimee_min=45)
+        self.assertEqual(commande(e).donnees["pic"], 95)
+
+    def test_borne_75_pourcent(self):
+        # Marathon en 3 h 20 : milieu de 165–180 = 172,5 → 170 ; 75 % × 200 = 150 l'emporte
+        e = self.entrees()
+        e["objectif_a"].update(distance_km=42.195, duree_estimee_min=200)
+        r = commande(e)
+        self.assertEqual((r.donnees["pic"], r.donnees["borne"]), (150, "75 % de la course"))
 
     def test_contrainte(self):
         r = commande(self.entrees(contrainte_weekend_min=85))

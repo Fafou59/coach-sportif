@@ -99,7 +99,7 @@ Suites données le 28/11/2026 (ticket « Sortie longue et répartition du volume
 | 03.1 | Plafond, pas rythme ; zone +1 à +10 % (HRR 1,19, IC 0,90–1,57) et avertissement des auteurs sur les pas successifs ajoutés | B — règle |
 | 03.6 | Hausse forte de sortie longue : > 10 % ou > 15 min | D — valeur de départ |
 | 05.1 | Pic visé d'abord ; hausses égales en minutes par semaine de charge (arrondi 5 min) ; « départ × 1,10ⁿ » proscrit ; pic inatteignable = signal du Verdict | B (plafond) — règle ; D — valeur de départ |
-| 05.3 | Course < 5 h : pic ≤ 75 % de la durée estimée (Knopp 2024 : pic marathon 30–32 km) | D — valeur de départ |
+| 05.3 | Marathon ou trail < 5 h : pic ≤ 75 % de la durée estimée ; route jusqu'à 25 km : tableau seul (Q222) (Knopp 2024 : pic marathon 30–32 km) | D — valeur de départ |
 | 05.4 | Repères par volume : ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties | D — indicateur |
 | 05.11 | Sorties par semaine : repère 4, 3 acceptées, plus accepté en EF dans les garde-fous | D — valeur de départ |
 | 05.11 | < 30 km/semaine avant un marathon : signal du Verdict (Rasmussen 2013) | C — indicateur |
