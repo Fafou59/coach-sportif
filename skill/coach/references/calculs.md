@@ -15,6 +15,7 @@
 
 3. Utilise la sortie :
    - **Ligne carnet** : recopiée telle quelle au carnet (`garde-fous` n'en a pas).
+   - **Message** (`grille` seulement) : recopié tel quel dans le message.
    - **Calculs** : montrés dans le message, une ligne par chiffre (tu peux les mettre en tableau sans changer un chiffre).
    - **Signaux** : chacun devient une ligne du verdict ou une ❓ ; « Choix de l'athlète » : ❓ avec la valeur du script comme recommandation.
    - **Entrées** : gardées pour toi ; elles servent à vérifier que deux calculs partent des mêmes données.
@@ -33,7 +34,8 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `zones` | lignes des tableaux Bandes FC et Puissances (Repères) | Démarrage 4 ; fin de bloc si la LTHR ou la FTP change | 02, règles 5 à 7 |
 | `doses` | Calcul des doses | Démarrage 7 ; fin de bloc | 01, règles 8 et 9 |
 | `reprise` | Calcul de la reprise | Bilan de course ; Démarrage 6 et 8 après une course récente | 06, règle 1 |
-| `garde-fous` | aucune : contrôles montrés dans le message | Démarrage 7 ; bilan, temps 2 | 03, règles 1, 2, 6 et 10 |
+| `garde-fous` | aucune : indicateurs du bilan | Bilan, temps 1 (semaine faite) | 03, règles 1, 2, 6 et 10 |
+| `grille` | Grille d'autocontrôle | Démarrage 7 ; fin de bloc ; bilan, temps 2 ; bilan express | [grille.md](grille.md) |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
 | `volume` | Calcul du volume | Démarrage 6 et 7 ; fin de bloc | 03, règle 11 |
 
@@ -167,15 +169,40 @@ Les champs de `sortie-longue`, plus :
 
 ### `garde-fous`
 
-Contrôle des semaines **construites** : 1,10 ×, cumul sur 2 semaines, hausses fortes. ❌ : corrige la semaine, puis relance.
+Contrôle de la semaine **faite** : 1,10 ×, cumul sur 2 semaines, hausses fortes. Avant de présenter un plan, c'est `grille`, qui les reprend.
 
 | Champ | Contenu | Source |
 |---|---|---|
 | `niveau`, `terrain` | niveau ; `route` ou `trail` selon l'objectif | Athlète, Objectifs |
 | `activites` | séances de course faites depuis **6 semaines** : `date`, `duree_min`, `distance_km`, `dure` (`true` ou `false`), `d_plus_m` (trail), `temps_couru_min` (course-marche) | Garmin |
 | `types_semaines` | semaines passées non pleines, lundi → `allegee`, `affutage`, `recuperation` (après une course B ou C), `course` (semaine d'une course A), `reprise` ou `imprevu` | Plan |
-| `semaines` | semaines à contrôler, dans l'ordre : `lundi`, `type` (`pleine` par défaut), `seances` (mêmes champs que `activites`) | semaine construite |
+| `semaines` | semaines à contrôler, dans l'ordre : `lundi`, `type` (`pleine` par défaut), `seances` (mêmes champs que `activites` ; `dure` exigé, `premiere_descente` s'il y a lieu) | Garmin |
+| `dures_autres` | dates des séances dures à vélo, passées et prévues | Garmin, Plan |
 | `allure_ef_s_km` | convertit les séances prévues en durée | Repères |
+
+### `grille`
+
+Les 12 lignes de [grille.md](grille.md), sur un bloc, une reprise ou une semaine. Refait `garde-fous`, et pour un bloc `volume` et `doses`, pour une reprise `reprise`.
+
+Les champs de `garde-fous` (`terrain` peut valoir `velo`), plus :
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `date` | aujourd'hui | conversation |
+| `semaines` | semaine entamée (bilan express) : ses séances déjà faites et celles à venir, sans les répéter dans `activites` | Garmin, plan construit |
+| `semaines[].seances[]` | en plus : `role` (`principale`, `a_la_carte`, `sortie_longue`, `ef`, `course`) ; séance dure : `qualite` et `format`, recopiés de la ligne « Calcul des doses » (créneau à la carte pas encore choisi : sans `format`) ; course : `course` = priorité, `dure` = `true` ; trail : `descente_min`, `premiere_descente`, `descente_rapide` | plan construit |
+| `plan` | bloc : les données passées à `volume` **et** à `doses`, `bloc` et `seances_dures` compris. Toutes les semaines du bloc sont exigées | JSON des calculs |
+| `reprise` | semaines de reprise : les données passées à `reprise` | JSON du calcul |
+| `course_a` | date de la prochaine course A, `null` s'il n'y en a pas ; inutile avec `plan` | Objectifs |
+| `renfo` | séances de renfo : `date`, `contenu` (`lourd`, `pliometrie`, `apprentissage`, `activation`, `haut`), `apres_seance` si une séance dure tombe le même jour, `premier` = `true` pour la toute première ; `[]` si aucune | plan construit |
+| `lundi_suivant_dur` | seulement si un renfo lourd tombe le dernier dimanche : le lendemain est-il un jour dur ? | Plan |
+| `contraintes` | `jours` : durée maximale par jour de course, `null` = sans limite ; `absences` : dates indisponibles, `[]` si aucune | Athlète |
+| `acces_a_la_carte` | l'athlète y a-t-il droit (01, règle 8) ? Exigé dès qu'une séance à la carte est dure | Plan |
+| `retour_intensite` | après une course | Plan, ligne « Calcul de la reprise » |
+| `derive_recuperation` | confirmé, deux séances dures à 24 h : une métrique dérive-t-elle ? | Repères |
+| `constats` | tes lignes, avec ce que tu as comparé : `{"G12": "aucun imprévu ouvert"}`, ou `{"G12": {"statut": "❌", "texte": "…"}}`. Toujours G11 et G12 ; sans `plan` ni `reprise`, aussi G7 à G9 ; à vélo, aussi G1 à G3 | carnet |
+| `maintenus` | ❌ gardé → ⚠️, avec sa raison : `{"G8": "réduit par G3"}` | réponse de l'athlète, grille.md |
+| `corriges` | corrections déjà faites : `[{"lignes": ["G7"], "texte": "sem. 5, sortie longue 1 h 40 → 1 h 35"}]` | passage précédent |
 
 ## Mode dégradé
 

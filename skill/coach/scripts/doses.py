@@ -302,7 +302,8 @@ def commande(e):
         r.entrees.insert(0, ("découpage refait : " if velo else "paliers refaits : ")
                          + decoupage_ligne)
         r.donnees = {"bloc": numero, "qualite": None, "semaines": [], "a_la_carte": None,
-                     "affutage": affutage}
+                     "affutage": affutage,
+                     "affutage_qualites": [q or spe(), st.get("carte_affutage")]}
         return r
     pct_sl = q == SPE_MARATHON and en_sl
 
@@ -357,7 +358,8 @@ def commande(e):
                 r.calculs.append(f"{tete} : 3 × 4 min au Seuil, retour de l'intensité, seule "
                                  "séance dure (06, règle 1).")
                 segments.append("sem. 1 3 × 4 min au Seuil (retour de l'intensité)")
-                formats.append({"semaine": s["num"], "type": "retour", "minutes": 12})
+                formats.append({"semaine": s["num"], "lundi": s["lundi"].isoformat(),
+                                "type": "retour", "format": "3 × 4 min", "minutes": 12})
                 continue
             if not premiere:
                 if rang - 1 in non_tenues:
@@ -388,7 +390,8 @@ def commande(e):
                             else "")
                          + (f", récupération {recup}" if recup else "")
                          + f" ({explication}{hausse}) (01, règle 9).")
-        formats.append({"semaine": s["num"], "type": s["type"], "repetitions": g.reps,
+        formats.append({"semaine": s["num"], "lundi": s["lundi"].isoformat(), "type": s["type"],
+                        "format": fmt_format(g), "repetitions": g.reps,
                         "series": g.series, "fraction_s": g.frac, "minutes": temps(g) / 60})
     if any(n >= rang or n < 1 for n in non_tenues):
         r.signaux.append("non_tenues : la dernière semaine de charge du bloc ne change que le bloc "
@@ -443,5 +446,7 @@ def commande(e):
     if voulue:
         r.entrees.append(f"qualité principale choisie : {q}")
     r.donnees = {"bloc": numero, "qualite": q, "semaines": formats, "a_la_carte": carte,
-                 "affutage": affutage}
+                 "affutage": affutage, "affutage_qualites": [
+                     q if velo or voulue is not None or prevu.get("palier") == 4 else spe(),
+                     st.get("carte_affutage")]}
     return r

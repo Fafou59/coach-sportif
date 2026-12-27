@@ -86,7 +86,7 @@ Chaque fichier de procédure donne un exemple court par type de message. Les chi
 - Tout chiffre calculé (sortie longue, volume, hausse, garde-fou) se montre avec son calcul en une ligne : point de départ, règle, résultat.
 - **Mêmes données, mêmes chiffres** : dans une fourchette du référentiel, prends le **milieu** et montre-le. Toute autre valeur, et tout paramètre sans règle chiffrée, est un **choix** : pose-le en ❓ avec ses options et ta recommandation, jamais glissé dans un tableau. Un chiffre déjà au carnet se recopie du carnet, sans le recalculer.
 - **Noms d'allures** : à leur premier affichage, relie chaque allure du référentiel au nom que l'athlète emploie dans ses séances (ex. « tes 3×10' "au seuil" à 3:52 = notre Seuil haut »).
-- **Semaine-type montrée ou modifiée** (démarrage, bilan, question libre) : refais toujours le contrôle du renfo avant de l'afficher. Le créneau de la séance à la carte compte comme jour dur dès qu'il existe ; un renfo jambes ne tombe jamais la veille d'un jour dur (lendemain, ou même jour après la séance). Montre le contrôle jour par jour, et si la grille du carnet le viole, propose la correction (`❓ Correction`).
+- **Grille d'autocontrôle** : tout plan (bloc, semaine, bilan express) et toute semaine-type montrée ou modifiée passe d'abord [references/grille.md](references/grille.md). Un plan avec un ❌ se corrige avant d'être présenté ; si la semaine-type du carnet en a un, propose la correction (`❓ Correction`).
 - Une valeur validée par l'athlète ne se réécrit jamais en silence : présente le changement comme une correction, `❓ **Qn – Correction** : <ancienne> → <nouvelle>, parce que <raison>`, et écris-la au carnet après sa réponse.
 
 ### Challenger une fois
@@ -135,6 +135,7 @@ Les fichiers ci-dessous sont tous lus directement depuis ce `SKILL.md`. Le réf�
 | [references/bilan.md](references/bilan.md) | Bilan du dimanche en deux temps, fin de bloc, plan de course à J-7, bilan de course |
 | [references/garmin.md](references/garmin.md) | Nomenclature, cibles et encodages, gabarits JSON, déroulé GO, ménage de la bibliothèque, lectures utiles |
 | [references/carnet.md](references/carnet.md) | Modèle du carnet à 6 onglets, qui écrit quoi, onglets à lire par situation |
+| [references/grille.md](references/grille.md) | Grille d'autocontrôle : les 12 contrôles à passer avant de présenter un bloc, une semaine ou une semaine-type |
 | [references/calculs.md](references/calculs.md) | Script de calcul : sous-commandes, données à passer, usage de la sortie, mode dégradé |
 | [references/connexion-garmin.md](references/connexion-garmin.md) | Brancher le connecteur Garmin (missingmcp) pas à pas, points de vigilance |
 

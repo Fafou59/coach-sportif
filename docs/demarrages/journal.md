@@ -41,6 +41,22 @@ Les trois erreurs de fond (D1, D2, D3) ont été repérées par l'athlète, pas 
 - **D9 Référentiel ambigu** : 02, règle 9 (quand baisser les repères de 5–10 %) ; 01, règle 8 (les 4 semaines avec une séance dure avant d'ouvrir l'à la carte comptent-elles depuis une reprise ?). **Réglé** (Q160 du 28/11/2026) : 02.9 par Q126 (v0.4.1) ; 01.8 par Q134, les « 2 premières semaines du retour de l'intensité » étant la semaine du retour et la suivante (06, règle 1).
 - **D3 et D4, suite** (28/11/2026) : la sortie longue, les EF et le volume de la reprise après course sont désormais chiffrés semaine par semaine (06, règle 1, Q155–Q170) ; la semaine du retour de l'intensité n'admet plus d'autre hausse forte.
 
+### Défauts et grille d'autocontrôle (Q246, 27/12/2026)
+
+Chaque défaut correspond à une ligne de la [grille](../../skill/coach/references/grille.md), ou à un refus décidé.
+
+| Défaut | Ligne, ou refus et sa raison |
+|---|---|
+| D1 Allures | G11 : allures des séances = onglet Repères ; leur calcul est contrôlé par `allures` |
+| D2 Qualités du bloc | G9 : qualité et dose = calcul des paliers et des doses, ou choix noté |
+| D3 Chiffres instables | G7, G8 et G9 : sortie longue, volume et dose refaits par le script |
+| D4 Trois hausses fortes | G3 ; sortie longue de la reprise : G7. Une semaine pleine typée « reprise » est refusée |
+| D5 Carnet et calendrier | **Refusé** : la grille passe avant la création des séances. Contrôle à la création (garmin.md, points 1 et 7) et à l'étape 8, point 4 |
+| D6 Valeurs périmées | **Refusé** : le carnet, pas le plan. Relecture à l'étape 8, point 4 |
+| D7 Format | **Refusé** : le message, pas le plan. Format B (SKILL.md) |
+| D8 Mineurs | **Refusé** : le profil, pas le plan. Étapes 1 et 4 |
+| D9 Référentiel ambigu | Réglé avant la grille (Q126, Q134, Q160) |
+
 ## Athlète 2 : démarrage en cours (skill v0.4, compte Free)
 
 - **C6 Quota** : limite atteinte après 3 ou 4 étapes du démarrage ; pause, puis reprise après la réinitialisation du quota. À qualifier : reprise sans perte depuis le carnet ?

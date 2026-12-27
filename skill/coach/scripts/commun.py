@@ -181,13 +181,17 @@ class Resultat:
     def __init__(self, commande):
         self.commande = commande
         self.ligne = ""
+        self.message = None         # `grille` : texte à recopier dans le message
         self.calculs = []
         self.signaux = []
         self.entrees = []
         self.donnees = {}
 
     def texte(self):
-        parts = ["## Ligne carnet", self.ligne, "", "## Calculs"]
+        parts = ["## Ligne carnet", self.ligne, ""]
+        if self.message:
+            parts += ["## Message", self.message, ""]
+        parts += ["## Calculs"]
         parts += [f"- {c}" for c in self.calculs]
         parts += ["", "## Signaux"]
         parts += [f"- {s}" for s in self.signaux] or ["- Aucun."]

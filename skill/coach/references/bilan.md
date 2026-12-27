@@ -34,23 +34,10 @@ Seulement sur signal (durée de sommeil hors plage, ou forme ≤ 2) : sommeil re
 1. **Imprévus ouverts** et **douleur** : feu tricolore d'abord (référentiel 06, règle 4) ; un imprévu ouvert prime sur le bloc détaillé. **Dérive** : grille du référentiel 08 (règle 6). Forme, jambes, stress et motivation pèsent avec les données ; un indicateur seul ne déclenche rien.
 2. Dis clairement si une adaptation est nécessaire ou non, et pourquoi.
 3. **Séance à la carte** : si l'athlète y a droit (référentiel 01, règle 8 : intermédiaire ou confirmé, ≈ 3 h 30/semaine et au moins 4 séances, après 4 semaines avec une séance dure bien tolérée), **recommande une option d'après les réponses du temps 1**. Dérive en cours : Aucune ou Légère seulement. Intermédiaire dont la sortie longue contient de l'allure spécifique : Aucune ou Légère. Jamais d'endurance de vitesse en à la carte. L'athlète choisit avant le GO ; seule l'option retenue est créée. S'il n'y a pas droit : « pas encore disponible », sans recommander d'option.
-   **Ouverture de l'à la carte** (premier bilan où l'athlète y a droit), et chaque fois que Moyenne ou Soutenue est retenue : c'est un jour dur. Relis la semaine-type (onglet Plan) : un renfo jambes la veille de ce jour se déplace au lendemain d'un jour dur ou au même jour après lui (07, règle 6), ou l'option se limite à Aucune ou Légère. Semaine-type changée : écris-la au carnet et annonce-le.
-4. Construis la semaine à partir du bloc détaillé et des lignes « Calcul du volume » et « Calcul des doses » (onglet Plan) — pendant une reprise après course, à partir de la ligne « Calcul de la reprise » — et des contraintes annoncées. Lance `calcul.py garde-fous` (calculs.md) sur la semaine **construite** : il contrôle les lignes marquées « script » du tableau ; vérifie les autres jour par jour. Le message liste chaque contrôle avec ce qui a été comparé (ex. « Renfo jambes mar → mer EF ✅ », « SL 1 h 20 ≤ 1,10 × 1 h 15 (sortie du 09/11) = 1 h 22 ✅ »). Un garde-fou que tu n'as pas comparé ne s'affiche pas comme respecté.
-
-   | Garde-fou | Référentiel |
-   |---|---|
-   | Budget de séances dures (course + vélo) selon le niveau | 01, règle 3 |
-   | 48 h entre deux séances dures (24 h tolérées : confirmé, 2e au Seuil, aucune dérive) ; 72 h après une descente rapide | 01, règle 4 |
-   | Dose de la principale : format de la ligne « Calcul des doses » ; il ne monte que si la séance précédente de la même qualité a été tenue (toutes les fractions, la dernière dans la cible) et sans dérive, sinon dose reconduite et notée au journal. En affûtage : segment « affûtage », jamais de hausse ; séance non tenue ou dérive : à la carte limitée à Aucune ou Légère | 01, règle 9 |
-   | Pas de renfo lourd des jambes ni de pliométrie dans les 24 h avant une séance dure (principale, à la carte Moyenne ou Soutenue, course, test) | 07, règle 6 |
-   | Script : chaque sortie de course ≤ 1,10 × la plus longue des 30 derniers jours, séance entière | 03, règle 1 |
-   | Débutant : 1,10 × sur la séance entière, marche comprise, sans plafond sous 30 min (script) ; temps couru + 10–15 %/semaine | 03, règle 10 |
-   | Script : semaine N ≤ 1,30 × semaine N-2, ou la dernière semaine pleine d'avant elle ; semaine réduite par un imprévu : volume de reprise selon la durée de l'arrêt | 03, règles 2 et 8 |
-   | Reprise après course : volume, sortie longue, EF et séance dure de la ligne « Calcul de la reprise », sans écart | 06, règle 1 ; 03, règle 8 |
-   | Script : une seule hausse forte par semaine ; ajoute-lui la première descente en EF | 03, règle 6 |
-   | Plafond de durée de la sortie longue | 05, règle 3 |
-   | Rappel glucides dans la description au-delà de 75 min | 09, règles 1 et 10 |
-
+   **Ouverture de l'à la carte** (premier bilan où l'athlète y a droit) : son créneau devient un jour dur. Repasse la semaine-type à la grille (G5, G6) ; changée, écris-la au carnet et annonce-le.
+4. Construis la semaine à partir du bloc détaillé et des lignes « Calcul du volume » et « Calcul des doses » (onglet Plan) — pendant une reprise après course, à partir de la ligne « Calcul de la reprise » — et des contraintes annoncées.
+   **Dose de la principale** : format de la ligne « Calcul des doses ». Il ne monte que si la séance précédente de la même qualité a été tenue (toutes les fractions, la dernière dans la cible) et sans dérive ; sinon, dose reconduite et notée au journal. En affûtage : segment « affûtage », jamais de hausse ; séance non tenue ou dérive : à la carte limitée à Aucune ou Légère (01, règle 9).
+   Passe la semaine construite à la **grille d'autocontrôle** ([grille.md](grille.md)) ; son message suit le tableau de la semaine.
 5. Message format B : adaptation, tableau de la semaine **jusqu'au lundi d'après** (séances déjà créées exclues), séance principale ★, option à la carte ; puis le tableau des séances à retirer de la bibliothèque (garmin.md, Ménage de la bibliothèque : séances sans occurrence future seulement). Un seul bloc ✅ GO requis pour les deux listes.
 6. Après GO : création, planification, relecture, confirmation (garmin.md) ; ménage de la bibliothèque (`delete_workouts`, aperçu puis confirmation).
 7. Carnet, sans demander de validation (annonce en une ligne ce qui est écrit) : onglet Plan (statut des séances, ligne du suivi hebdomadaire, journal des décisions, dernière séance analysée, imprévus ouverts mis à jour), onglet Repères (plage) déjà à jour. Le carnet s'écrit au temps 2 même sans GO Garmin, et aussi en MODE RÉPÉTITION.
@@ -67,8 +54,7 @@ Au bilan qui clôt la semaine d'allègement, en plus du temps 2 :
    - **Doses** : `calcul.py doses` pour ce bloc, avec les semaines non tenues ; même qualité que le bloc fini et semaine 2 différente de la ligne : `depart` = la séance réellement tenue. Bloc avant l'affûtage : la ligne contient aussi les doses d'affûtage.
    - Volume : série de la ligne « Calcul du volume », recopiée ; tout écart est une correction.
    - Sorties longues et EF : relance `calcul.py volume` avec les données du démarrage (`date_plan` et activités d'avant cette date) et les `seances_dures` du bloc. La Ligne carnet obtenue est celle du Plan ; sinon une donnée d'entrée diffère : retrouve-la avant de continuer. Nouveau découpage, contrainte ou temps disponible changé : nouvelle ligne, montrée avec l'ancienne et validée.
-   - Contrôles de l'étape 7 du démarrage (points 2 à 4), dont `calcul.py garde-fous` sur toutes les semaines du bloc, écrits dans le message.
-   - Bloc détaillé séance par séance et **validé** par l'athlète (04, règle 3). Revois la préférence de terrain et de descente (04, règles 8 et 11).
+   - Bloc détaillé séance par séance, passé à la **grille d'autocontrôle** ([grille.md](grille.md)) sur toutes ses semaines, puis **validé** par l'athlète (04, règle 3). Revois la préférence de terrain et de descente (04, règles 8 et 11).
 5. **Archive** : déplace le détail du bloc terminé et son journal de Plan vers Archives ; les imprévus encore ouverts restent dans Plan.
 6. Propose un **export Markdown** du carnet (sauvegarde).
 
@@ -136,7 +122,13 @@ Chiffres inventés pour montrer la forme ; les vrais viennent du carnet (onglet 
 > | Dim | `R \| SL 1h10` |
 > | Lun 1/12 | `R \| EF 40'` |
 >
-> Contrôles : renfo jambes ven → sam repos ✅ · SL 1 h 10 ≤ 1,10 × 1 h 20 (sortie du 16/11) ✅ · 1 séance dure ✅
+> **Grille d'autocontrôle : semaine, 24/11 → 30/11 · 12/12 ✅**
+> - **Charge (G1–G3)** ✅ sortie la plus longue 1 h 10 ≤ 1 h 28 · cumul au plus −8 % · aucune hausse forte
+> - **Séances dures et renfo (G4–G6)** ✅ 1 séance dure par semaine · 48 h tenues, jeudi · renfo lourd vendredi, jamais la veille
+> - **Conforme aux calculs (G7–G9)** ✅ sortie longue, volume et dose du bloc 2, semaine 4
+> - **Ta situation (G10–G12)** ✅ mardi évité, tes durées · allures de ton carnet · aucun imprévu ouvert
+>
+> Écris « grille » pour le détail.
 >
 > À la carte : je recommande **Aucune** (jambes 2/5, allègement).
 > ### À retirer de la bibliothèque
