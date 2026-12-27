@@ -2,7 +2,7 @@
 
 À dérouler quand les outils Garmin sont absents de la conversation, ou quand un appel Garmin échoue sur une erreur de connexion ou d'authentification. Regarde d'abord l'onglet Athlète : « Garmin : branché » → le connecteur existe déjà, va directement au § Si ça ne marche pas ; « Garmin : non branché, choix du… » → mode dégradé sans reproposer. Propose d'abord le branchement, risques compris (§ 1), puis guide l'athlète **une étape à la fois**, en mots simples, et attends qu'il confirme avant la suivante. N'invente aucune donnée Garmin en attendant : passe en mode dégradé (SKILL.md) si l'athlète veut avancer sans connecteur.
 
-Le connecteur est **missingmcp**, un service tiers qui relie Garmin Connect à Claude (cadrage Q8). Les libellés de menus ci-dessous viennent de la page missingmcp (en anglais) et de l'aide Claude ; ceux marqués « à vérifier » n'ont pas été confirmés dans l'interface en français.
+Le connecteur est **missingmcp**, un service tiers qui relie Garmin Connect à Claude (cadrage Q8). Les libellés de menus ci-dessous viennent de l'aide Claude en français et de la page missingmcp (27/12/2026). L'interface change d'un compte à l'autre : donne le lien direct d'abord, et si un libellé manque à l'écran, demande à l'athlète ce qu'il voit.
 
 ## 1. Proposer, risques d'abord
 
@@ -19,24 +19,24 @@ Réponse « non » : note-le dans l'onglet Athlète, dès que le carnet existe (
 - **Conditions Garmin** : elles demandent de ne pas confier ses identifiants à un tiers ; la page missingmcp le reconnaît. C'est à l'athlète de décider.
 - **Pérennité** : le service peut cesser de fonctionner si Garmin change son système de connexion ou bloque cet accès ; il faut aussi **se reconnecter** quand les jetons expirent (durée non publiée).
 - **Révocation** : la connexion peut être retirée à tout moment en supprimant le connecteur dans Claude (la révocation côté missingmcp n'est pas détaillée par la page).
-- **Quota** : le connecteur expose environ 157 outils, chargés dans chaque conversation ; l'effet sur le quota du forfait gratuit reste à mesurer.
+- **Quota** : le connecteur expose environ 157 outils, chargés dans chaque conversation ; il consomme donc une part du quota de messages.
 
 ## 2. Avant de commencer
 
-- Un compte Claude (le forfait gratuit suffit) et un compte Garmin Connect.
-- Dans Claude : **Paramètres > Capacités > « Exécution de code et création de fichiers »** activé. Sans cette option, ni le skill ni le carnet (Claude Doc) ne fonctionnent.
+- Un compte Claude (forfait payant conseillé ; gratuit possible, avec des pauses de quota) et un compte Garmin Connect.
+- https://claude.ai/settings/capabilities (**Paramètres > Capacités**) : **« Exécution de code et création de fichiers »**, ou « Créer et modifier des fichiers », activé. Sans cette option, ni le skill ni le carnet (Claude Doc) ne fonctionnent.
 - Le forfait gratuit n'accepte **qu'un seul connecteur personnalisé** : Garmin l'occupe. Claude Docs n'en est pas un et reste disponible.
-- L'ajout du connecteur se fait sur **claude.ai dans un navigateur ou dans l'appli de bureau**, pas depuis l'appli mobile ; il se synchronise ensuite avec le téléphone. Athlète sur téléphone : il fait les étapes 1 à 3 sur un ordinateur, puis revient ici ; en attendant, la procédure en cours continue en mode dégradé si elle le peut.
+- L'ajout du connecteur se fait sur **claude.ai dans un navigateur ou dans l'appli de bureau** (sur mobile, il est encore en bêta) ; il se synchronise ensuite avec le téléphone. Athlète sur téléphone : il fait les étapes 1 à 3 sur un ordinateur, puis revient ici ; en attendant, la procédure en cours continue en mode dégradé si elle le peut.
 
 ## 3. Étapes
 
 1. **Ouvrir la page du service** : https://missingmcp.com/garmin. Elle donne l'adresse du connecteur : `https://missingmcp.com/garmin/mcp`.
-2. **Ajouter le connecteur dans Claude** : menu **Personnaliser > Connecteurs**, bouton **+ Ajouter**, puis **Ajouter un connecteur personnalisé** (en anglais : Customize > Connectors > + Add > Add custom connector ; libellés français à vérifier, le menu peut aussi se trouver sous Paramètres > Connecteurs).
+2. **Ajouter le connecteur dans Claude** : https://claude.ai/customize/connectors, bouton **+ Ajouter**, puis **Ajouter un connecteur personnalisé** (en anglais : + Add > Add custom connector).
    - Nom : `Garmin`.
    - Adresse : `https://missingmcp.com/garmin/mcp`.
-   - Client OAuth : choisir l'enregistrement automatique (« Register automatically » ; libellé à vérifier).
+   - Méthode de connexion : **OAuth**, puis **Enregistrement automatique (DCR)** (en anglais : « Register automatically »).
 3. **Se connecter à Garmin** : Claude ouvre une page de connexion missingmcp. Saisir l'e-mail et le mot de passe Garmin Connect, puis le code de vérification si Garmin en demande un (double authentification prise en charge). Ces identifiants se saisissent sur cette page, jamais dans la conversation.
-4. **Activer le connecteur dans la conversation du coach** : menu **+** de la zone de message > **Connecteurs** > Garmin activé (à vérifier). Si Google Drive est connecté, le désactiver dans les conversations du coach, pour que Claude ne cherche pas le carnet dans Drive.
+4. **Activer le connecteur dans la conversation du coach** : menu **+** de la zone de message > **Connecteurs** > Garmin activé. Si Google Drive est connecté, le désactiver dans les conversations du coach, pour que Claude ne cherche pas le carnet dans Drive.
 5. **Vérifier** : l'athlète écrit « Quelle est ma dernière activité Garmin ? ». Tu lis `get_activities_by_date` sur les 7 derniers jours et réponds par une ligne : date, sport, durée. Si ça marche, le connecteur est branché : note « Garmin : branché le <date> » dans l'onglet Athlète (dès que le carnet existe) et reprends la procédure en cours.
 
 ## Si ça ne marche pas
@@ -44,5 +44,5 @@ Réponse « non » : note-le dans l'onglet Athlète, dès que le carnet existe (
 | Symptôme | Piste |
 |---|---|
 | Aucun outil Garmin dans la conversation | Connecteur non activé dans cette conversation (étape 4) |
-| Erreur d'authentification après des semaines sans souci | Session Garmin expirée : refaire l'étape 3 (se reconnecter depuis le connecteur, libellé à vérifier) |
+| Erreur d'authentification après des semaines sans souci | Session Garmin expirée : sur https://claude.ai/customize/connectors/yours, ouvrir Garmin, **Déconnecter** (aussi dans le menu « … »), puis **Connecter** et refaire l'étape 3 |
 | Échec persistant | Le service peut être en panne ou bloqué par Garmin : mode dégradé, réessayer plus tard |
