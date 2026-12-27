@@ -95,6 +95,10 @@ _À éviter_ : séance intense, séance de qualité
 Sortie longue la plus longue que le plan vise pour un objectif, fixée d'après l'objectif et le niveau. Le plan y monte par des hausses régulières depuis le départ, chacune sous le plafond de 1,10 × ; s'il est impossible à atteindre sous ce plafond, c'est un signal du verdict.
 _À éviter_ : sortie longue max, plafond (le plafond de 1,10 × est une limite de sécurité, pas un but)
 
+**Pic de volume** :
+Volume de la semaine de course la plus chargée du plan, visé la dernière semaine de charge avant l'affûtage. Il découle du pic de sortie longue et du nombre de sorties ; le plan y monte par petites hausses, et un athlète déjà au-dessus garde son volume.
+_À éviter_ : volume max, volume cible, kilométrage de pointe
+
 **Hausse forte** :
 Hausse de charge qui compte dans la limite d'une par semaine : séance dure ajoutée, volume de course en hausse de plus de 10 %, sortie longue en hausse de plus de 10 % ou de plus de 15 min. Les autres hausses sont des petites hausses et peuvent tomber la même semaine qu'elle.
 _À éviter_ : grosse hausse, saut

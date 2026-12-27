@@ -61,6 +61,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
   - moins de 45 km/semaine : ≈ 45–50 % ;
   - autour de 60 km/semaine : ≈ 40 % ;
   - plus de 100 km/semaine : ≈ 25 %.
+  - Au plan, une sortie longue de plus de **60 %** du volume de sa semaine est un signal du Verdict, non bloquant (Q231 du 27/12/2026) : le plus souvent, trop peu de sorties pour l'objectif.
   - Au-dessus du repère, le réflexe est d'**allonger peu à peu les autres sorties** (dans les garde-fous du fichier 03), pas de couper la sortie longue.
 - **Indice** : D — indicateur.
 - **Niveau de preuve** : Faible. Aucune étude ne relie ce ratio aux blessures ni à la performance ; Frandsen (2025) ne trouve aucun lien entre blessures et mesures hebdomadaires. Repères calculés à partir des 92 plans marathon de Knopp et al. (2024) : ≈ 46–51 % à faible volume (4,1 sorties/semaine), ≈ 40 % au volume moyen, ≈ 25 % au gros volume. Le « 25–30 % » attribué à Daniels (**source secondaire**) ne vaut que pour les gros volumes.
@@ -186,7 +187,7 @@ Ce fichier fixe comment le coach prescrit la sortie longue en course (route et t
 | Départ du plan | Médiane des plus longues sorties hebdomadaires des 4 dernières semaines courues, semaines de course sautées, semaine en cours exclue (QS19, QS20, 20/12) ; plafond calculé sur la plus longue séance des 30 j, courses comprises (Q153, 28/11) ; après une reprise après course, dernière sortie longue de la reprise (Q161, 28/11) |
 | Unité de prescription | Durée ; durée + D+ en trail. Plafond 1,10 × : durée en trail, distance sur route si elle est connue, sinon durée (QS18, 20/12) |
 | Plafonds de durée | Tableau de la règle 3, valeur de départ (marathon : 3 h ; jusqu'à 3 h 30 en course-marche au-delà de 4 h 30 visées, 17/11) |
-| Part du volume hebdomadaire | Indicateur, pas règle : repères par volume ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties (Q151, 28/11) |
+| Part du volume hebdomadaire | Indicateur, pas règle ; plus de 60 % au plan = signal du Verdict (Q231, 27/12) ; repères par volume ≈ 45–50 % (< 45 km/sem.), ≈ 40 % (≈ 60 km), ≈ 25 % (> 100 km) ; au-dessus, allonger les autres sorties (Q151, 28/11) |
 | Allure spécifique en sortie longue | Palier 4 d'un marathon seulement (intermédiaire, confirmé), chaque semaine du palier, 20–40 % du temps en fin de sortie, compte comme séance dure et comme séance principale ; jamais pendant l'affûtage (29/11) |
 | Marche en côte (trail) | FC hors de la bande visée (critère principal), repère ≈ 25 % de pente ; marche active en sortie longue dès 30 km-effort ; bâtons en option, gains et inconvénients dits (Q180, 28/11) |
 | Week-end choc | Non proposé (aucune preuve) ; accepté à la demande de l'athlète avec garde-fous |

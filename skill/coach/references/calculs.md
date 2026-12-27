@@ -35,6 +35,7 @@ Le calcul est terminé quand la Ligne carnet est au carnet et que chaque Signal 
 | `reprise` | Calcul de la reprise | Bilan de course ; Démarrage 6 et 8 après une course récente | 06, règle 1 |
 | `garde-fous` | aucune : contrôles montrés dans le message | Démarrage 7 ; bilan, temps 2 | 03, règles 1, 2, 6 et 10 |
 | `sortie-longue` | Calcul de la sortie longue | Démarrage 4, 6 et 7 | 05, règles 1, 3 et 12 ; 03, règles 1 et 6 |
+| `volume` | Calcul du volume | Démarrage 6 et 7 ; fin de bloc | 03, règle 11 |
 
 ### `allures`
 
@@ -116,9 +117,9 @@ Un bloc par appel. Les champs de `paliers` (à vélo : ceux de `decoupage`), plu
 | `seances_dures` | débutant : `true` si le plan contient des séances dures | Plan |
 | `semaine_type` | rôle de chaque jour de course : `principale`, `a_la_carte`, `ef` ou `sortie_longue`, ex. `{"mardi": "principale", "dimanche": "sortie_longue"}` | Plan, Semaine-type |
 | `activites` | course A : séances de course des **10 semaines** avant la course : `date`, `duree_min`, `distance_km`, `course` = priorité, `facile` | Garmin |
-| `allure_ef_s_km` | allure EF ; sans elle, médiane des sorties `facile` | Repères |
+| `allure_ef_s_km` | route : allure EF ; sans elle, médiane des sorties `facile` | Repères |
 | `footings` | marathon, ultra : `true` ou `false`, réponse de l'athlète à la ❓ | conversation |
-| `volumes_prevus_km` | course B : volumes prévus au plan pour la semaine suivante (deux pour un marathon ou plus) | Plan |
+| `volumes_prevus_km` (trail : `volumes_prevus_min`) | course B : volumes prévus au plan pour la semaine suivante (deux pour un marathon ou plus) | Plan, ligne « Calcul du volume » |
 
 ### `sortie-longue`
 
@@ -143,6 +144,24 @@ Exemple :
  "activites": [{"date": "2026-12-13", "duree_min": 110},
                {"date": "2026-12-06", "duree_min": 150, "course": "B"}]}
 ```
+
+La série va jusqu'à A-2 ; la semaine de la course n'a pas de sortie longue. Débutant qui ne court pas encore : `activites` = `[]`.
+
+### `volume`
+
+Volume de chaque semaine du plan, affûtage compris. Refait le découpage et la sortie longue : donne les **mêmes valeurs** qu'à `sortie-longue`. Course à pied seulement.
+
+Les champs de `sortie-longue`, plus :
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `semaine_type` | rôle de chaque jour de course, comme pour `reprise` ; fixe le nombre de sorties | Plan, Semaine-type |
+| `duree_max_min` | durée maximale par jour de course, ex. `{"mardi": 60}` ; le jour de la sortie longue reste dans `contrainte_weekend_min` | Athlète, contraintes |
+| `volume_max` | seulement si l'athlète demande moins de volume : `{"min": 240}` ou, sur route, `{"km": 40}` | réponse de l'athlète |
+| `activites[].temps_couru_min` | course-marche : temps couru de chaque séance ; le plan passe alors en durée | Garmin |
+| `types_semaines` | comme pour `garde-fous` | Plan |
+| `volume_reference_km` et `volume_bloc1_km` (ou `_min`) | exigés après une course A, dans l'unité du nouveau plan : km sur route, min en trail et en course-marche (avec `temps_couru_depart_min` : temps couru de la dernière semaine de reprise) | ligne « Calcul de la reprise » |
+| `seances_dures` | pour détailler les EF d'un bloc : durée **totale** des séances dures par numéro de semaine, ex. `{"4": {"principale": 55}}`, `{}` pour une semaine sans séance dure | `doses`, plus échauffement, récupérations et retour au calme |
 
 ### `garde-fous`
 

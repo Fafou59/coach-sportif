@@ -1,4 +1,4 @@
-"""Test de bout en bout : les 8 sous-commandes en ligne de commande, sur un même athlète.
+"""Test de bout en bout : les 9 sous-commandes en ligne de commande, sur un même athlète.
 
 Semi couru en A le 22/11/2026, puis un marathon : la sortie de `reprise` nourrit la suite, comme
 le fait le coach.
@@ -18,7 +18,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 SCRIPT = RACINE / "skill" / "coach" / "scripts" / "calcul.py"
 COMMANDES = {"allures", "decoupage", "doses", "garde-fous", "paliers", "reprise",
-             "sortie-longue", "zones"}
+             "sortie-longue", "volume", "zones"}
 
 
 def lancer(commande, e, *options):
@@ -55,6 +55,13 @@ class BoutEnBout(unittest.TestCase):
                 for a in base["activites"]]
         sl = self.donnees("sortie-longue", {**plan, "activites": acts})
         self.assertEqual(sl["depart"], reprise["depart_reprise_min"])
+        volume = self.donnees("volume", {**plan, "activites": acts,
+                                         "semaine_type": base["semaine_type"],
+                                         "volume_reference_km": reprise["volume_reference_km"],
+                                         "volume_bloc1_km": reprise["volume_bloc1_km"]})
+        self.assertEqual(volume["serie"][0]["volume"], reprise["semaines"][-1]["volume_km"])
+        self.assertEqual([s["sortie_longue_min"] for s in volume["serie"][:-1]],
+                         [s["minutes"] for s in sl["serie"]])
         bloc4 = [s["num"] for s in self.donnees("decoupage", plan)["semaines"]
                  if s["bloc"] == 4 and s["type"] == "charge"]
         longues = [s["minutes"] for s in sl["serie"] if s["semaine"] in bloc4]
@@ -88,7 +95,7 @@ class BoutEnBout(unittest.TestCase):
         self.assertEqual(p.returncode, 1)
         self.assertIn("ÉCHEC : Donnée manquante", p.stderr.decode())
 
-    def test_les_8_sous_commandes_sont_documentees(self):
+    def test_les_9_sous_commandes_sont_documentees(self):
         code = SCRIPT.read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r'^    "([a-z-]+)": ', code, re.M)), COMMANDES)
         doc = (RACINE / "skill" / "coach" / "references" / "calculs.md").read_text(encoding="utf-8")

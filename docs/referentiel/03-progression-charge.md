@@ -80,7 +80,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **5. Semaines d'allègement**
 - **Règle** : programmer une semaine allégée régulièrement, ou plus tôt si des signaux d'alerte apparaissent.
 - **Valeur par défaut** :
-  - Une semaine allégée toutes les 3–4 semaines, avec 20–40 % de volume en moins et l'intensité maintenue : même qualité, même allure, moins de temps cumulé (fichier 01 règle 9).
+  - Une semaine allégée toutes les 3–4 semaines, avec 20–40 % de volume en moins et l'intensité maintenue : même qualité, même allure, moins de temps cumulé (fichier 01 règle 9). Au plan : 70 % de la dernière semaine de charge, 80 % si la sortie longue est maintenue (règle 11).
   - Allègement anticipé si l'un de ces signaux apparaît :
     - douleur qui modifie la foulée ;
     - RPE anormalement haute sur au moins 2 séances faciles ;
@@ -120,6 +120,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - Arrêt de 1–2 semaines : reprise à 70–80 % du volume précédent.
   - Arrêt de 3–4 semaines : reprise à 50 %.
   - Arrêt de plus de 4 semaines : reprise à 30–50 %, sans intensité pendant 1–2 semaines.
+  - Départ d'un plan après un arrêt : 75, 50 ou 40 % (règle 11).
   - **Après une course A** (décision Q93 du 18/11/2026, chiffrée le 28/11/2026, Q155–Q170) : la Reprise après course suit le tableau semaine par semaine du fichier 06 (règle 1), et le premier bloc repart à **75 % du volume de référence d'avant la course** (milieu de 70–80 %). Ensuite, le garde-fou des 30 % cumulés sur 2 semaines (règle 2) s'applique normalement, contrôlé depuis la semaine réellement précédente, reprise comprise ; le tableau du fichier 06 est construit pour le respecter. Raison : le garde-fou vient d'une étude sur des débutants (Nielsen 2014), mais rien ne prouve qu'un coureur entraîné puisse s'en passer en revenant vers un volume déjà toléré. Course B ou C : fichier 06, règle 1.
 - **Indice** : D — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible. Ce sont des conventions de pratique, sans étude vérifiée.
@@ -158,6 +159,33 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - Relph et al., 2023, *Int J Environ Res Public Health* 20:6682, doi:10.3390/ijerph20176682
   - Fokkema et al., 2019, *J Sci Med Sport* 22:32–36, doi:10.1016/j.jsams.2018.06.003
 
+**11. Volume de chaque semaine du plan** (décisions Q220–Q231 du 27/12/2026)
+- **Règle** : le coach calcule le volume de course de chaque semaine du plan, il ne le choisit pas : départ mesuré, pic déduit de la sortie longue et du nombre de sorties, montée régulière entre les deux. Mêmes données, mêmes chiffres. Vélo non couvert (fichier 05 règle 7, et règle 7 ci-dessus).
+- **Valeur par défaut** :
+  - **Unité** (Q220) : tout se calcule en durée. Affichage : **km** sur route (convertis à l'allure EF, fichier 02 règle 9), **durée** en trail, **durée totale marche comprise** en course-marche, avec le temps couru à part (+10 % au plus par semaine de charge, sans dépasser la durée totale). Arrondi au km (0,5 km sous 10 km) ou à 5 min (1 min sous 50 min) ; vers le bas quand un plafond s'applique.
+  - **Départ** (Q221), qui n'est pas la semaine 1 : elle fait déjà la première marche.
+    - Cas normal : médiane des volumes des 4 dernières semaines courues, semaines de course sautées, semaine en cours exclue (méthode du fichier 05 règle 12).
+    - Après une course A : la semaine 1 vaut exactement 75 % du volume de référence (fichier 06 règle 1), puis la ligne monte.
+    - Après un arrêt : 75 % de la médiane (1–2 semaines sans course), 50 % (3–4), 40 % (plus de 4), milieu des fourchettes de la règle 8.
+    - Débutant qui ne court pas encore : 30 min de course-marche par sortie (3 sorties par défaut), dont 18 min courues (3 × 6 min, règle 10).
+  - **Pic** (Q223), atteint la dernière semaine de charge : pic de sortie longue (fichier 05 règle 3) + (sorties − 1) × **40 / 50 / 60 min** (débutant / intermédiaire / confirmé), chaque durée limitée par le temps disponible ce jour-là. Ex. marathon, intermédiaire, 4 sorties : 2 h 45 + 3 × 50 min = 5 h 15, soit 53 km à 6:00/km.
+  - **Athlète déjà au-dessus du pic** (Q224) : il garde son volume, sans baisse ; après une course A, le pic ne descend pas sous le volume de référence.
+  - **Demande de l'athlète** (Q224), par exemple moins de temps : elle plafonne le pic, et le départ s'il est au-dessus. Une contrainte se respecte sans discuter ; le coach dit une fois le coût (volume associé au chrono, fichier 05 règle 3) et que la forme se maintient avec un tiers à deux tiers de volume en moins si l'intensité est gardée (règle 9).
+  - **Hausse** (Q225) : ligne droite du départ au pic sur les semaines de charge. Ordre de priorité : garde-fou des 30 % sur 2 semaines (règle 2), puis **+10 % au plus** face à la dernière semaine de charge, puis la ligne. Le volume reste ainsi une petite hausse, et la sortie longue peut monter la même semaine (règle 6). Pic non atteint : signal du Verdict, non bloquant.
+  - **Semaine allégée** (Q226) : **70 %** de la dernière semaine de charge, **80 %** si l'athlète y maintient sa sortie longue. La semaine de charge suivante repart de la dernière semaine de charge.
+  - **Affûtage** (Q227) : **80 / 60 / 40 %** de la dernière semaine de charge en A-3, A-2, A-1, course non comprise (fichier 04 règle 4).
+  - **Répartition** (Q228) : la sortie longue, puis les séances dures (durée totale, échauffement compris), puis les EF à parts égales. Une EF ne dépasse ni la durée possible ce jour-là ni la sortie longue ; sous 30 min (20 min chez le débutant), une EF de moins. Ce qui ne tient pas dans les jours disponibles baisse le volume, avec un signal ; jamais de jour ajouté.
+  - **Course B ou C** (Q229) : comprise dans le volume de sa semaine, inchangé ; la récupération suit le fichier 06 règle 1 (−30 % du volume prévu), puis la ligne reprend.
+- **Indice** : D (pic, 70 / 80 %, répartition, départ) — valeur de départ ; A (principe de l'affûtage, fichier 04 règle 4) — règle ; C (+10 % : respecte la règle 6, ne protège pas en soi, Buist 2008) — garde-fou de prudence, non prouvé.
+- **Niveau de preuve** : Faible. Aucune étude ne fixe un volume par niveau et par objectif.
+  - Pic recoupé avec 92 plans marathon : 58,6 km par semaine au pic, 4,1 sorties, sortie longue ≈ 51 % à faible volume (Knopp 2024) ; la formule donne 53 km et 52 %.
+  - Volume et chrono : marathon plus lent sous 40 km par semaine, plus rapide au-dessus de 65 ; semi plus rapide au-dessus de 32 ; pas de lien trouvé avec les blessures (Fokkema 2020, observationnel, résumé lu).
+  - La hausse de 10 % n'a pas réduit les blessures dans le seul essai (Buist 2008, règle 2).
+- **Sources** :
+  - Knopp et al., 2024, *Sports Med Open*, doi:10.1186/s40798-024-00717-5
+  - Fokkema et al., 2020, *Scand J Med Sci Sports*, doi:10.1111/sms.13725, PMC7496388
+  - Buist et al., 2008, *Am J Sports Med* 36:33–39, doi:10.1177/0363546507307505
+
 ## Valeurs par défaut par niveau (synthèse)
 
 | Paramètre | Débutant | Intermédiaire | Confirmé |
@@ -167,6 +195,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 | Plafond de la sortie la plus longue | ≤ 1,10 × max 30 j | ≤ 1,10 × max 30 j | ≤ 1,10 × max 30 j |
 | Semaine allégée | Toutes les 4 sem. (3 sur critère observé) | Toutes les 4 sem. (3 sur critère observé) | Toutes les 4 sem. (3 sur critère observé) |
 | Hausse de la charge RPE totale (indicateur) | ≈ 10 % | ≈ 15 % | ≈ 15 % |
+| Durée repère d'une sortie au pic, hors sortie longue (règle 11) | 40 min | 50 min | 60 min |
 
 ## Ce qui ne fait pas consensus
 
@@ -194,3 +223,4 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 | Progression du débutant | Course-marche ; 1,10 × sur la séance entière, sans plafond sous 30 min ; temps couru + 10–15 %/sem. (règle 10, 19/11) |
 | Garde-fou des 30 % après une semaine allégée | Semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée prévue au plan n'est jamais la référence (dernière semaine pleine d'avant) ; imprévu ou reprise après course A : règle 8 (20/11) ; semaine de course A = semaine d'affûtage (Q164, 28/11) |
 | Reprise après une course A | Tableau semaine par semaine du fichier 06 (règle 1), bloc 1 à 75 % du volume de référence ; montées de la reprise hors règle 6 avant le retour de l'intensité (Q155–Q170, 28/11) |
+| Volume de chaque semaine du plan | Calculé : départ = médiane des 4 dernières semaines (75 % de la référence après une course A) ; pic = pic de sortie longue + (sorties − 1) × 40 / 50 / 60 min ; ligne régulière, +10 % au plus ; allégée 70 % (80 % si sortie longue maintenue) ; affûtage 80 / 60 / 40 %, course non comprise ; km sur route, durée en trail et en course-marche (règle 11, Q220–Q231, 27/12) |

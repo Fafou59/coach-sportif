@@ -107,6 +107,20 @@ Suites données le 28/11/2026 (ticket « Sortie longue et répartition du volume
 
 Sources ajoutées : Knopp et al. 2024 (92 plans marathon), Knechtle et al. 2011 (24 h), Tan et al. 2017 (161 km), Abrahamson et al. 2025 (Garmin-RUNSAFE), Yamaguchi et al. 2023, Rasmussen et al. 2013.
 
+Suites données le 27/12/2026 (ticket « Volume de course par semaine du plan : quelle règle chiffrée ? », décisions Q220–Q231) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 03.11 | Volume de chaque semaine calculé : départ, pic, ligne régulière, répartition | D — valeur de départ |
+| 03.11 | +10 % au plus par semaine de charge, après le garde-fou des 30 % (Buist 2008 : la règle des 10 % ne réduit pas les blessures) | C — garde-fou de prudence, non prouvé |
+| 03.5, 03.8 | Allégée à 70 % (80 % si sortie longue maintenue) ; départ après un arrêt à 75 / 50 / 40 % | D — valeur de départ |
+| 04.4, 05.1 | Affûtage : volume 80 / 60 / 40 %, course non comprise ; sortie longue 80 / 60 % puis aucune | A (principe) — règle ; D (pourcentages) — valeur de départ |
+| 05.3 | Les 75 % de la durée de course ne visent plus la route jusqu'à 25 km | D — valeur de départ |
+| 05.4 | Sortie longue > 60 % du volume : signal du verdict | D — indicateur |
+| 03.2, 06.1 | Volume compté en durée en trail | S — choix de conception |
+
+Source ajoutée : Fokkema et al. 2020 (volume, plus longue sortie et chrono sur semi et marathon ; résumé lu).
+
 Suites données le 28/11/2026 (ticket « Reprise après une course : quelle règle chiffrée ? », décisions Q155–Q170, sources de [recherches/reprise-apres-course.md](recherches/reprise-apres-course.md)) :
 
 | ID | Suite | Indice — statut |

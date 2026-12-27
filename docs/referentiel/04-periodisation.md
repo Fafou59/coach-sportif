@@ -46,7 +46,8 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
   - 3 + 1 pour tous (révisé le 17/11/2026) ; 2 + 1 sur critère observé : récupération lente (allègements anticipés répétés, métriques qui dérivent), après un Imprévu, ou débutant chez qui une récupération lente est observée. L'âge seul n'est pas un critère.
   - Nombre et longueur des blocs : calculés par la règle 13 (Q211, Q216 du 18/12/2026). Des blocs plus courts, placés en tête du plan, ajustent le compte des semaines : 2 + 1 pour un athlète en 3 + 1, 1 + 1 pour un athlète en 2 + 1. Le dernier bloc avant l'affûtage n'a pas de semaine allégée : l'affûtage en tient lieu (Q209).
   - Passage en 2 + 1 sur critère, ou retour en 3 + 1 : nouveau découpage des semaines restantes (règle 13).
-  - Semaine allégée : −20 à −40 % de volume, intensité maintenue : même qualité, même allure, 60 % du temps cumulé de la dernière semaine de charge (fichier 01 règle 9, décision QD5 du 18/12/2026). Les allures nommées sont recalées en fin de Bloc, sans plafond (fichier 02 règle 10) ; elles restent fixes pendant le Bloc.
+  - Volume de chaque semaine : calculé (fichier 03 règle 11).
+  - Semaine allégée : −20 à −40 % de volume (−30 % au plan, fichier 03 règle 11), intensité maintenue : même qualité, même allure, 60 % du temps cumulé de la dernière semaine de charge (fichier 01 règle 9, décision QD5 du 18/12/2026). Les allures nommées sont recalées en fin de Bloc, sans plafond (fichier 02 règle 10) ; elles restent fixes pendant le Bloc.
   - Dose de chaque séance dure et progression d'une semaine à l'autre : fichier 01 règle 9.
   - Une seule hausse forte par semaine (fichier 03 règle 6).
 - **Indice** : D — valeur de départ.
@@ -57,7 +58,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 - **Règle** : réduire progressivement le volume, garder l'intensité et presque toute la fréquence des séances.
 - **Valeur par défaut** :
   - Durée : 7–10 j (10 km, cyclosportive courte) ; 10–14 j (semi, trail < 30 km-effort) ; 14–21 j (marathon, trail de 30 km-effort ou plus, ultra). Le plan macro la compte en **semaines entières**, bornes hautes des fourchettes, quel que soit le niveau (Q210 du 18/12/2026) : **1 semaine** (route < 15 km, cyclosportive), **2** (semi, trail < 30 km-effort), **3** (marathon, trail de 30 km-effort ou plus, ultra). La semaine de course est la dernière ; l'affûtage remplace la semaine allégée du dernier bloc (règle 13).
-  - Volume : −40 à −60 % sur la dernière semaine par rapport au pic, réduction progressive (ex. −20 %, −40 %, −60 %).
+  - Volume : −40 à −60 % sur la dernière semaine par rapport au pic, réduction progressive. Au plan (Q227 du 27/12/2026) : **80, 60 puis 40 %** de la dernière semaine de charge en A-3, A-2, A-1, **course non comprise** ; un affûtage de 2 semaines suit 60 puis 40 %, d'une semaine 40 %. Sortie longue : fichier 05 règle 1.
   - Intensité : séances courtes maintenues, volume de fractionné réduit ; leur qualité : règle 11 (trail) ou 12 (route) ; leur dose : **dose d'affûtage** du fichier 01, règle 9 (80, 60 puis 40 % selon la semaine comptée depuis la course, dernière séance dure à J-4 ; décisions QA1–QA10 du 19/12/2026).
   - Fréquence : ≥ 80 % des séances habituelles.
 - **Indice** : A (principe, Bosquet, Wang) — règle ; C (durées par distance) — valeur de départ ; S (semaines entières : mêmes données, même découpage) — choix de conception.
@@ -76,6 +77,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
   - Course C : aucun allègement, courue comme séance au tempo ou en allure spécifique.
   - Course B : mini-affûtage de 3–5 j (volume −20 à −30 %, pas de séance dure dans les 72 h avant).
   - Placement : idéalement 3–6 semaines avant l'objectif A (2 semaines ou plus pour un 10 km A), en principe pas pendant l'affûtage.
+  - Volume : la course est comprise dans le volume prévu de sa semaine, qui ne change pas (Q229 du 27/12/2026, fichier 03 règle 11).
   - Récupération après une course B : règles du fichier 06.
 - **Indice** : D — valeur de départ.
 - **Niveau de preuve** : Faible. Pratique de coaching ; aucune étude sur le mini-affûtage n'a été trouvée.
