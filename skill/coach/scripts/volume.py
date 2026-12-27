@@ -19,7 +19,9 @@ DUREE_REPERE = {"debutant": 40, "intermediaire": 50, "confirme": 60}   # min, ho
 HAUSSE, CUMUL = 1.10, 1.30
 ALLEGEE = {"-25%": 0.70, "maintenue": 0.80}          # selon la sortie longue allégée
 AFFUTAGE = {"A-3": 0.80, "A-2": 0.60, "A-1": 0.40}
-COURU_DEPART = 18                                    # min par séance, exemple de 03, règle 10
+# Course-marche, selon que l'athlète tient 12 min sans s'arrêter (Q243).
+COURU_DEPART = {True: 18, False: 8}                  # min par séance (03, règles 10 et 11)
+HAUSSE_COURU = {True: 1.10, False: 1.15}
 PART_SIGNAL = 0.60
 
 
@@ -129,6 +131,14 @@ def commande(e):
     # Unité (Q220)
     couru = a_zero or (niveau == "debutant" and bool(acts)
                        and all(a.get("temps_couru_min") is not None for a in acts))
+    tient_12 = True
+    if couru:
+        tient_12 = lire(e, "tient_12_min", "l'athlète court-il 12 min sans s'arrêter ? true ou "
+                        "false, à lui demander (03, règle 10)", bool,
+                        defaut=... if a_zero else True)
+        r.calculs.append(f"Temps couru : {'tient' if tient_12 else 'ne tient pas encore'} 12 min "
+                         f"sans s'arrêter, +{100 * (HAUSSE_COURU[tient_12] - 1):.0f} % au plus par "
+                         "semaine de charge (03, règle 11).")
     if o["sport"] == "trail" or couru:
         u = Unite("min")
         r.calculs.append("Unité : durée (" + ("course-marche, marche comprise ; temps couru suivi à "
@@ -173,10 +183,10 @@ def commande(e):
     elif a_zero:
         nb = len(semaine_type)
         depart = float(nb * sortie_longue.DEPART_DEBUTANT)
-        depart_couru = float(nb * COURU_DEPART)
+        depart_couru = float(nb * COURU_DEPART[tient_12])
         src = f"débutant qui ne court pas encore, {nb} × {sortie_longue.DEPART_DEBUTANT} min"
-        r.calculs.append(f"Départ : {u.fmt(depart)} ({src}), dont {COURU_DEPART} min courues par "
-                         "séance (3 × 6 min) (03, règles 10 et 11).")
+        r.calculs.append(f"Départ : {u.fmt(depart)} ({src}), dont {COURU_DEPART[tient_12]} min courues "
+                         f"par séance ({'3 × 6 min' if tient_12 else '8 × 1 min'}) (03, règles 10 et 11).")
     else:
         ok = sorted((lu for lu in reel if lu not in semaines_course), reverse=True)[:4]
         if not ok:
@@ -284,7 +294,7 @@ def commande(e):
             hausse = 100 * (v / prec - 1)
             note += f", {hausse:+.0f} %".replace("-", "−")
             if couru:
-                c = min(v, max(math.floor(HAUSSE * prec_couru + 1e-9), math.floor(prec_couru)))
+                c = min(v, max(math.floor(HAUSSE_COURU[tient_12] * prec_couru + 1e-9), math.floor(prec_couru)))
                 ref = cumul(s["lundi"], reel_couru, prevus_couru)
                 if ref:
                     c = min(c, math.floor(CUMUL * ref + 1e-9))
@@ -313,6 +323,12 @@ def commande(e):
     if au_plafond:
         r.signaux.append(f"{len(au_plafond)} semaine(s) de charge sur {n} à +10 %, au plafond (sem. "
                          + liste(map(str, au_plafond)) + ") (03, règle 11).")
+    if couru and not tient_12:
+        r.signaux.append("Débutant qui ne tient pas encore 12 min : temps couru au pic "
+                         f"{fmt_duree(max(x['couru'] for x in charges))} par semaine, soit "
+                         f"{fmt_duree(max(x['couru'] for x in charges) / len(semaine_type))} par "
+                         "séance ; si la course dure plus, elle se finit en course-marche, à dire "
+                         "au verdict (03, règle 11).")
     if cumules:
         r.signaux.append("Semaine(s) " + liste(map(str, cumules)) + " ramenée(s) sous 1,30 × la "
                          "semaine N-2, qui prime (03, règles 2 et 11).")

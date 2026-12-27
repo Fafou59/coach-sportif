@@ -188,11 +188,23 @@ class Depart(unittest.TestCase):
 
     def test_debutant_a_zero(self):
         # 3 × 30 = 90 min, 3 × 18 = 54 courues → 59
-        r = commande(debutant(activites=[]))
+        r = commande(debutant(activites=[], tient_12_min=True))
         self.assertEqual((r.donnees["depart"], serie(r)[0], serie(r, "couru_min")[0]),
                          (90, 95, 59))
         with self.assertRaises(DonneeManquante):
             commande(marathon(activites=[]))
+        with self.assertRaises(DonneeManquante):            # Q243 : à demander à l'athlète
+            commande(debutant(activites=[]))
+
+    def test_debutant_qui_ne_tient_pas_12_min(self):
+        # Q243, 5 km : 3 × 8 = 24 ; +15 % à la minute inférieure : 27, 31, 35 ; allégée 70 % : 24 ;
+        # 40 ; 46 → 45 (1,30 × 35) ; 51 ; 35 ; 58 ; 66 ; 75 ; A-1 40 % : 30
+        e = debutant(activites=[], tient_12_min=False, objectif_a=objectif("route", 5, 12, 40))
+        r = commande(e)
+        self.assertEqual(serie(r, "couru_min"), [27, 31, 35, 24, 40, 45, 51, 35, 58, 66, 75, 30])
+        self.assertEqual([s["sortie_longue_min"] for s in r.donnees["serie"]][-2], 45)
+        self.assertTrue(signal(r, "25 min par séance"))
+        self.assertEqual([x for x in controle(e).signaux if "❌" in x], [])
 
 
 class Pic(unittest.TestCase):
@@ -322,7 +334,7 @@ class Options(unittest.TestCase):
 
     def test_deux_passages_meme_texte(self):
         self.assertEqual(commande(trail()).texte(), commande(trail()).texte())
-        for e in (marathon(), debutant(), debutant(activites=[]), trail()):
+        for e in (marathon(), debutant(), debutant(activites=[], tient_12_min=False), trail()):
             self.assertNotIn("None", commande(e).texte())
 
 

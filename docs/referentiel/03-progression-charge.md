@@ -142,7 +142,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **10. Progression du débutant : course-marche et plancher de 30 minutes** (décision Q98 du 19/11/2026)
 - **Règle** : chez le débutant, la séance se construit en **course-marche**, et la règle 1 (1,10 ×) s'applique à la **séance entière** (durée ou distance, marche comprise), jamais au bloc couru en continu. En dessous de **30 min de séance**, le plafond 1,10 × ne s'applique pas.
 - **Valeur par défaut** :
-  - Démarrage d'emblée à 20–30 min de course-marche (ex. 5' marche, 3 × (6' course / 2' marche), 5' marche pour un débutant qui tient 12 min) ; durée totale + 5 min par semaine jusqu'à 30 min, puis règle 1.
+  - Démarrage d'emblée à 20–30 min de course-marche (ex. 5' marche, 3 × (6' course / 2' marche), 5' marche pour un débutant qui tient 12 min sans s'arrêter ; 8 × 1' course entrecoupées de marche pour celui qui ne les tient pas encore, Q243 du 27/12/2026) ; durée totale + 5 min par semaine jusqu'à 30 min, puis règle 1.
   - Temps couru dans la séance : + 10 à 15 % par semaine ; garde-fou de la règle 2 (≤ 30 % cumulés sur 2 semaines) appliqué à ce temps couru.
   - Bloc continu : s'allonge librement dans la séance en échange de la marche ; éviter de le doubler d'une séance à l'autre.
   - Fréquence : 3 séances par semaine par défaut ; 2 acceptées, avec une progression annoncée plus lente.
@@ -162,12 +162,12 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 **11. Volume de chaque semaine du plan** (décisions Q220–Q231 du 27/12/2026)
 - **Règle** : le coach calcule le volume de course de chaque semaine du plan, il ne le choisit pas : départ mesuré, pic déduit de la sortie longue et du nombre de sorties, montée régulière entre les deux. Mêmes données, mêmes chiffres. Vélo non couvert (fichier 05 règle 7, et règle 7 ci-dessus).
 - **Valeur par défaut** :
-  - **Unité** (Q220) : tout se calcule en durée. Affichage : **km** sur route (convertis à l'allure EF, fichier 02 règle 9), **durée** en trail, **durée totale marche comprise** en course-marche, avec le temps couru à part (+10 % au plus par semaine de charge, sans dépasser la durée totale). Arrondi au km (0,5 km sous 10 km) ou à 5 min (1 min sous 50 min) ; vers le bas quand un plafond s'applique.
+  - **Unité** (Q220) : tout se calcule en durée. Affichage : **km** sur route (convertis à l'allure EF, fichier 02 règle 9), **durée** en trail, **durée totale marche comprise** en course-marche, avec le temps couru à part (+10 % au plus par semaine de charge ; **+15 %** pour le débutant qui ne tient pas encore 12 min sans s'arrêter, Q243 ; toujours sous le garde-fou des 30 % sur 2 semaines, sans dépasser la durée totale). Arrondi au km (0,5 km sous 10 km) ou à 5 min (1 min sous 50 min) ; vers le bas quand un plafond s'applique.
   - **Départ** (Q221), qui n'est pas la semaine 1 : elle fait déjà la première marche.
     - Cas normal : médiane des volumes des 4 dernières semaines courues, semaines de course sautées, semaine en cours exclue (méthode du fichier 05 règle 12).
     - Après une course A : la semaine 1 vaut exactement 75 % du volume de référence (fichier 06 règle 1), puis la ligne monte.
     - Après un arrêt : 75 % de la médiane (1–2 semaines sans course), 50 % (3–4), 40 % (plus de 4), milieu des fourchettes de la règle 8.
-    - Débutant qui ne court pas encore : 30 min de course-marche par sortie (3 sorties par défaut), dont 18 min courues (3 × 6 min, règle 10).
+    - Débutant qui ne court pas encore : 30 min de course-marche par sortie (3 sorties par défaut), dont **18 min** courues (3 × 6 min) s'il tient 12 min sans s'arrêter, **8 min** (8 × 1 min) sinon ; le coach le lui demande (Q243). Ex. 5 km dans 12 semaines, 3 sorties, départ à 8 min : 25 min courues par séance au pic ; la course se finit en course-marche, dit au Verdict.
   - **Pic** (Q223), atteint la dernière semaine de charge : pic de sortie longue (fichier 05 règle 3) + (sorties − 1) × **40 / 50 / 60 min** (débutant / intermédiaire / confirmé), chaque durée limitée par le temps disponible ce jour-là. Ex. marathon, intermédiaire, 4 sorties : 2 h 50 + 3 × 50 min = 5 h 20, soit 53 km à 6:00/km.
   - **Athlète déjà au-dessus du pic** (Q224) : il garde son volume, sans baisse ; après une course A, le pic ne descend pas sous le volume de référence.
   - **Demande de l'athlète** (Q224), par exemple moins de temps : elle plafonne le pic, et le départ s'il est au-dessus. Une contrainte se respecte sans discuter ; le coach dit une fois le coût (volume associé au chrono, fichier 05 règle 3) et que la forme se maintient avec un tiers à deux tiers de volume en moins si l'intensité est gardée (règle 9).
@@ -181,10 +181,12 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - Pic recoupé avec 92 plans marathon : 58,6 km par semaine au pic, 4,1 sorties, sortie longue ≈ 51 % à faible volume (Knopp 2024) ; la formule donne 53 km et 53 %.
   - Volume et chrono : marathon plus lent sous 40 km par semaine, plus rapide au-dessus de 65 ; semi plus rapide au-dessus de 32 ; pas de lien trouvé avec les blessures (Fokkema 2020, observationnel, résumé lu).
   - La hausse de 10 % n'a pas réduit les blessures dans le seul essai (Buist 2008, règle 2).
+  - Débutant : le plan Couch to 5K du NHS (**source secondaire**) commence à 8 min courues sur 28 min 30 de séance, 3 fois par semaine, et passe à 9, 9 puis 16 min les semaines suivantes.
 - **Sources** :
   - Knopp et al., 2024, *Sports Med Open*, doi:10.1186/s40798-024-00717-5
   - Fokkema et al., 2020, *Scand J Med Sci Sports*, doi:10.1111/sms.13725, PMC7496388
   - Buist et al., 2008, *Am J Sports Med* 36:33–39, doi:10.1177/0363546507307505
+  - NHS, *Couch to 5K running plan*, nhs.uk (**source secondaire**, lue le 27/12/2026)
 
 ## Valeurs par défaut par niveau (synthèse)
 
@@ -220,7 +222,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 | Fréquence des semaines allégées | Toutes les 3–4 semaines, −20 à −40 % ; 3 + 1 pour tous, 2 + 1 sur critère observé (17/11) |
 | Progression du dénivelé en trail | ≈ +10–15 % de D+ hebdomadaire, **provisoire, sans preuve** (indice D — valeur de départ) |
 | Temps disponible réduit (Imprévu) | Dose minimale : intensité gardée, ≥ 2 séances/semaine, volume −1/3 à −2/3, renfo 1 séance (B) (17/11) |
-| Progression du débutant | Course-marche ; 1,10 × sur la séance entière, sans plafond sous 30 min ; temps couru + 10–15 %/sem. (règle 10, 19/11) |
+| Progression du débutant | Course-marche ; 1,10 × sur la séance entière, sans plafond sous 30 min ; temps couru + 10–15 %/sem. (règle 10, 19/11) ; au plan, départ à 18 min courues et +10 % s'il tient 12 min, 8 min et +15 % sinon (Q243, 27/12) |
 | Garde-fou des 30 % après une semaine allégée | Semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée prévue au plan n'est jamais la référence (dernière semaine pleine d'avant) ; imprévu ou reprise après course A : règle 8 (20/11) ; semaine de course A = semaine d'affûtage (Q164, 28/11) |
 | Reprise après une course A | Tableau semaine par semaine du fichier 06 (règle 1), bloc 1 à 75 % du volume de référence ; montées de la reprise hors règle 6 avant le retour de l'intensité (Q155–Q170, 28/11) |
 | Volume de chaque semaine du plan | Calculé : départ = médiane des 4 dernières semaines (75 % de la référence après une course A) ; pic = pic de sortie longue + (sorties − 1) × 40 / 50 / 60 min ; ligne régulière, +10 % au plus ; allégée 70 % (80 % si sortie longue maintenue) ; affûtage 80 / 60 / 40 %, course non comprise ; km sur route, durée en trail et en course-marche (règle 11, Q220–Q231, 27/12) |
