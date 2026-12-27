@@ -16,7 +16,7 @@
 3. Utilise la sortie :
    - **Ligne carnet** : recopiée telle quelle au carnet (`garde-fous` n'en a pas).
    - **Calculs** : montrés dans le message, une ligne par chiffre (tu peux les mettre en tableau sans changer un chiffre).
-   - **Signaux** : chacun devient une ligne du verdict ou une ❓ ; « Choix de l'athlète » : ❓ avec la valeur du script comme recommandation ; « Question sur le référentiel » : SKILL.md, Règles et preuves.
+   - **Signaux** : chacun devient une ligne du verdict ou une ❓ ; « Choix de l'athlète » : ❓ avec la valeur du script comme recommandation.
    - **Entrées** : gardées pour toi ; elles servent à vérifier que deux calculs partent des mêmes données.
 4. `ÉCHEC : Donnée manquante …` : demande la donnée à l'athlète ou lis-la dans Garmin, puis relance. Un choix de l'athlète (rythme 2 + 1, semaine allégée maintenue) entre dans le JSON.
 5. **Relance** seulement si une donnée ou un choix du JSON a changé ; sinon recopie la ligne du carnet.
@@ -132,7 +132,8 @@ Les champs de `decoupage`, plus :
 | `activites` | chaque séance de course des **6 semaines** avant `date_plan` : `date`, `duree_min`, `distance_km` (route), `facile` = `true` pour une sortie facile, et pour une course `course` = sa priorité (`A`, `B` ou `C`) | Garmin, `get_activities_by_date` |
 | `contrainte_weekend_min` | durée maximale du week-end, si l'athlète en a une | Athlète, contraintes |
 | `allegee` | `-25%` (par défaut) ou `maintenue` | choix de l'athlète |
-| `allure_ef_s_km` | route : allure EF, en secondes par km ; sans elle, le script prend la médiane des sorties `facile` | Repères |
+| `allure_ef_s_km` | route : allure EF, en secondes par km ; sans elle, le script prend la médiane des sorties `facile` ; l'une des deux est exigée de plus de 25 km au marathon | Repères |
+| `objectif_a.d_plus_m` | exigé en trail et sur route au-delà du marathon (`0` si plat) : la course s'y classe en km-effort | Profil de course |
 | `depart_reprise_min` | exigé après une course A : dernière sortie longue de la reprise, en min | Plan, ligne « Calcul de la reprise » |
 
 Exemple :
@@ -145,7 +146,7 @@ Exemple :
                {"date": "2026-12-06", "duree_min": 150, "course": "B"}]}
 ```
 
-La série va jusqu'à A-2 ; la semaine de la course n'a pas de sortie longue. Débutant qui ne court pas encore : `activites` = `[]`.
+La série va jusqu'à A-2 ; la semaine de la course n'a pas de sortie longue. Débutant qui ne court pas encore : `activites` = `[]`. Arrêt avant le plan : donne les séances telles quelles, le script compte les semaines sans course et réduit le départ.
 
 ### `volume`
 
@@ -159,6 +160,7 @@ Les champs de `sortie-longue`, plus :
 | `duree_max_min` | durée maximale par jour de course, ex. `{"mardi": 60}` ; le jour de la sortie longue reste dans `contrainte_weekend_min` | Athlète, contraintes |
 | `volume_max` | seulement si l'athlète demande moins de volume : `{"min": 240}` ou, sur route, `{"km": 40}` | réponse de l'athlète |
 | `activites[].temps_couru_min` | course-marche : temps couru de chaque séance ; le plan passe alors en durée | Garmin |
+| `tient_12_min` | course-marche : `true` si l'athlète court 12 min sans s'arrêter, sinon `false` ; exigé d'un débutant qui ne court pas encore | réponse à la ❓ (demarrage.md, étape 6) |
 | `types_semaines` | comme pour `garde-fous` | Plan |
 | `volume_reference_km` et `volume_bloc1_km` (ou `_min`) | exigés après une course A, dans l'unité du nouveau plan : km sur route, min en trail et en course-marche (avec `temps_couru_depart_min` : temps couru de la dernière semaine de reprise) | ligne « Calcul de la reprise » |
 | `seances_dures` | pour détailler les EF d'un bloc : durée **totale** des séances dures par numéro de semaine, ex. `{"4": {"principale": 55}}`, `{}` pour une semaine sans séance dure | `doses`, plus échauffement, récupérations et retour au calme |

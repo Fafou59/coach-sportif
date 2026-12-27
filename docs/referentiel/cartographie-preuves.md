@@ -121,6 +121,20 @@ Suites données le 27/12/2026 (ticket « Volume de course par semaine du plan : 
 
 Source ajoutée : Fokkema et al. 2020 (volume, plus longue sortie et chrono sur semi et marathon ; résumé lu).
 
+Suites données le 27/12/2026 (ticket « Trous du tableau 05.3 : durée maximale de la sortie longue », décisions Q232–Q244) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 05.3 | Une valeur par course et par niveau ; trail en km-effort (15, 30, 60, 115) ; lignes < 8 km et au-delà du marathon | D — valeur de départ |
+| 05.3 | Marathon : 75 % de la distance à l'allure EF (Knopp 2024), à la place de 75 % de la durée ; trail : 75 % de la durée de 30 km-effort à 5 h de course | D — valeur de départ |
+| 05.3 | Débutant dès 30 km-effort : valeur calculée, signal « déconseillé » | D (valeur) ; C (déconseillé) — garde-fou de prudence |
+| 05.3 | Marathon : 2 sorties au pic | D — valeur de départ |
+| 05.12 | Après un arrêt, sortie longue de départ à 75 / 50 / 40 % de la médiane, comme le volume ; 30 min au moins | D — valeur de départ |
+| 04.7 | Repères de durée de préparation en km-effort (< 30, 30–115, > 115), sans trou entre 30 et 40 km | D — valeur de départ, repère au Verdict |
+| 03.10, 03.11 | Débutant qui ne tient pas 12 min : 8 min courues par séance au départ (NHS), +15 % au plus par semaine (Buist 2008 : +10 % pas plus sûr) | D — valeur de départ |
+
+Sources ajoutées : Higdon, Marathon Handbook, NHS Couch to 5K (**sources secondaires**).
+
 Suites données le 28/11/2026 (ticket « Reprise après une course : quelle règle chiffrée ? », décisions Q155–Q170, sources de [recherches/reprise-apres-course.md](recherches/reprise-apres-course.md)) :
 
 | ID | Suite | Indice — statut |

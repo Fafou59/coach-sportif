@@ -100,11 +100,12 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 | 10 km | 8–12 sem. (depuis 0 : 12–16) | 6–8 sem. | 6 sem. |
 | Semi-marathon | 12–16 sem. | 10–12 sem. | 8–10 sem. |
 | Marathon | 20–24 sem., après ≥ 6 mois de course | 16–18 sem. | 12–16 sem. |
-| Trail court (< 30 km) | 12 sem. | 8–10 sem. | 8 sem. |
-| Trail 40–80 km | déconseillé la 1re année | 16–20 sem. | 12–16 sem. |
-| Ultra > 80 km | déconseillé | 24 sem. + 1 trail ≥ 40 km réalisé | 16–24 sem. |
+| Trail court (< 30 km-effort) | 12 sem. | 8–10 sem. | 8 sem. |
+| Trail 30–115 km-effort | déconseillé la 1re année | 16–20 sem. | 12–16 sem. |
+| Ultra > 115 km-effort | déconseillé | 24 sem. + 1 trail ≥ 40 km réalisé | 16–24 sem. |
 | Cyclosportive | 12–16 sem. | 8–12 sem. | 8 sem. |
 
+  - Trail en km-effort (Q244 du 27/12/2026), mêmes bornes que le fichier 05 règle 3 ; durées inchangées.
   - Plan macro par défaut : 12–24 semaines. Au-delà de 24 semaines, allonger la phase de base (horizon maximal : 1 an ; la règle 13 donne les semaines en plus à la base), ou insérer un objectif B.
   - Contrôle de faisabilité (prime sur le tableau) : le nombre de semaines doit permettre d'atteindre la sortie longue cible en respectant 1,10 × (fichier 03 règle 1) et les semaines allégées.
 - **Indice** : D (durées du tableau) — valeur de départ, repère au Verdict ; C (trail long et ultra déconseillés au novice, Hoffman & Krishnan) — garde-fou de prudence, non prouvé.
@@ -244,7 +245,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 **12. Qualités par phase pour la route : escalier de paliers** (décisions Q194–Q207 du 29/11/2026, voir `recherches/qualites-par-phase-route.md`)
 - **Règle** : pour un objectif A sur route, la mécanique de la règle 11 s'applique telle quelle : tableau par défaut calculé et proposé en question à l'étape 6 du Démarrage (un autre choix = préférence notée au Carnet) ; liste fermée de qualités ; 4 paliers, 2 en base et 2 en spécifique, répartis dans chaque phase comme en règle 11 (⌊n/2⌋ puis ⌈n/2⌉) ; un bloc sans séance dure n'est pas un palier ; début de l'escalier selon le niveau ; à la carte = palier précédent de la ligne ; terrain selon la catégorie du Profil de course (tableau des terrains de la règle 11).
 - **Valeur par défaut** :
-  - **Ligne** selon la distance officielle de la course : moins de 15 km → 5–10 km ; 15 à 25 km → semi ; plus de 25 km → marathon. Ligne 5–10 km : allure 5 km jusqu'à 7,5 km de course, allure 10 km au-delà (QS39 du 26/12/2026). Au-delà de 42 km : ligne marathon, et le coach dit que la course sort du référentiel. La distance ne bouge pas au recalage, contrairement à une durée de course estimée.
+  - **Ligne** selon la distance officielle de la course : moins de 15 km → 5–10 km ; 15 à 25 km → semi ; plus de 25 km → marathon. Ligne 5–10 km : allure 5 km jusqu'à 7,5 km de course, allure 10 km au-delà (QS39 du 26/12/2026). Au-delà de 42 km : ligne marathon, et le coach dit que la course sort du référentiel (sortie longue : lignes trail, fichier 05 règle 3). La distance ne bouge pas au recalage, contrairement à une durée de course estimée.
 
     | Ligne | Palier 1 | Palier 2 | Palier 3 | Palier 4 |
     |---|---|---|---|---|
