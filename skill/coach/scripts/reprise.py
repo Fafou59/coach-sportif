@@ -77,19 +77,25 @@ def lire_semaine_type(e, dure):
     return dict(sorted(st.items()))
 
 
-def references(e, course):
-    """Volume et sortie longue de référence (06, règle 1 ; 05, règle 12 ; QS31)."""
+def references(e, course, trail):
+    """Volume (km et min) et sortie longue de référence (06, règle 1 ; 05, règle 12 ; QS31).
+
+    Trail : la distance est facultative, le volume compte en durée (Q220).
+    """
     fin = lundi(course) - timedelta(days=14)     # les 3 dernières semaines, celle de course comprise
-    volumes, longues, avec_course = {}, {}, set()
+    volumes, durees, longues, avec_course, sans_km = {}, {}, {}, set(), False
     for n, a in enumerate(lire(e, "activites", "séances de course Garmin des 10 semaines avant "
                                "la course : date, duree_min, distance_km, course", list)):
         jj = lire_date(a, "date", f"activites[{n}].date")
         if jj >= fin:
             continue
         du = float(lire(a, "duree_min", f"activites[{n}].duree_min", (int, float)))
-        km = float(lire(a, "distance_km", f"activites[{n}].distance_km", (int, float)))
+        km = lire(a, "distance_km", f"activites[{n}].distance_km", (int, float),
+                  **({"defaut": None} if trail else {}))
+        sans_km = sans_km or km is None
         lu = lundi(jj)
-        volumes[lu] = volumes.get(lu, 0) + km
+        volumes[lu] = volumes.get(lu, 0) + (km or 0)
+        durees[lu] = durees.get(lu, 0) + du
         longues[lu] = max(longues.get(lu, 0), du)
         if a.get("course"):
             avec_course.add(lu)
@@ -99,7 +105,8 @@ def references(e, course):
         raise DonneeManquante(
             f"Donnée manquante : aucune semaine courue avant le {fmt_date(fin)} (3 dernières "
             "semaines avant la course exclues) ; volume de référence incalculable (06, règle 1).")
-    return fin, [volumes[x] for x in v], [longues[x] for x in s]
+    return (fin, None if sans_km else [volumes[x] for x in v], [durees[x] for x in v],
+            [longues[x] for x in s])
 
 
 def km(x):
@@ -144,22 +151,35 @@ def reprise_a(e, c, cat, ke, r):
                               "longue.")
     j_dur = next((j for j, role in semaine_type.items() if role == "principale"), None)
     date_plan = lire_date(e, "date_plan", "date du calcul")
-    ef, source_ef = allure_ef(e, date_plan)
-    if ef is None:
+    trail = c["sport"] == "trail"       # volumes en durée (Q220) ; route : en km
+    ef, source_ef = (None, "") if trail else allure_ef(e, date_plan)
+    if ef is None and not trail:
         raise DonneeManquante("Donnée manquante : allure_ef_s_km (allure EF du carnet), ou "
                               "`facile` sur les sorties faciles d'`activites` (02, règle 9).")
-    fin, vols, longs = references(e, c["date"])
+    fin, vols_km, vols_min, longs = references(e, c["date"], trail)
+    vols = vols_min if trail else vols_km
     v_ref, sl_ref = mediane(vols), mediane(longs)
+
+    def montre(u):
+        return fmt_duree(u) if trail else km(round(u, 1))
+
+    def en_unite(minutes):
+        return minutes if trail else minutes * 60 / ef
+
+    def plancher(u):
+        return plancher5(u) if trail else math.floor(u + 1e-9)
+
     r.calculs.append(
-        f"Volume de référence : {km(round(v_ref, 1))} (médiane de "
-        + " / ".join(km(round(x, 1)) for x in vols)
+        f"Volume de référence : {montre(v_ref)} (médiane de "
+        + " / ".join(montre(x) for x in vols)
         + f", semaines courues avant le {fmt_date(fin)}) ; sortie longue de référence : "
         f"{fmt_duree(sl_ref)} (médiane de " + " / ".join(fmt_duree(x) for x in longs)
         + ", semaines de course sautées) (06, règle 1).")
     if min(len(vols), len(longs)) < 4:
         r.signaux.append(f"Références sur {min(len(vols), len(longs))} semaine(s) au lieu de 4 : "
                          "lire plus loin dans Garmin (06, règle 1).")
-    r.calculs.append(f"Conversion minutes ↔ km à l'allure EF ({source_ef}) (02, règle 9).")
+    r.calculs.append("Volumes en durée (trail) (03, règle 2)." if trail else
+                     f"Conversion minutes ↔ km à l'allure EF ({source_ef}) (02, règle 9).")
 
     # Calendrier
     debut_ef = c["date"] + timedelta(days=regle["ef"][1 if haut else 0])
@@ -220,21 +240,21 @@ def reprise_a(e, c, cat, ke, r):
         plafond = i in regle["plafond"] and not est_bloc1
         vol, note = v_ref * pct / 100, ""
         if plafond:
-            volume = math.floor(vol + 1e-9)
+            volume = plancher(vol)
         else:
-            volume = arrondi1(vol)
+            volume = arrondi5(vol) if trail else arrondi1(vol)
             borne = None
             if i == rang_dur and i > 1:
                 borne = 1.10 * volumes[-1]
             elif est_bloc1 and i > 2:
                 borne = 1.30 * volumes[-2]
             if borne and volume > borne + 1e-9:
-                volume, note = math.floor(borne + 1e-9), ", arrondi vers le bas (03, règle 2)"
+                volume, note = plancher(borne), ", arrondi vers le bas (03, règle 2)"
         volumes.append(volume)
-        s = {"nom": nom, "lundi": lun.isoformat(), "volume_km": volume, "pct": pct,
+        s = {"nom": nom, "lundi": lun.isoformat(), "volume_min" if trail else "volume_km": volume, "pct": pct,
              "sortie_longue_min": None, "ef": [], "seance_dure": None}
-        texte = (f"{nom} (lun. {fmt_date(lun)}) : {'≤ ' if plafond else ''}{volume} km "
-                 f"({pct} % de {km(round(v_ref, 1))}{note})")
+        texte = (f"{nom} (lun. {fmt_date(lun)}) : {'≤ ' if plafond else ''}{montre(volume)} "
+                 f"({pct} % de {montre(v_ref)}{note})")
         if est_bloc1:
             r.calculs.append(texte + f" ; sortie longue : départ {fmt_duree(depart)} ({src}), "
                              "puis `sortie-longue` (05, règle 12).")
@@ -247,10 +267,10 @@ def reprise_a(e, c, cat, ke, r):
             jour_sl = lun + timedelta(days=j_sl)
             if jour_sl >= debut_ef:
                 s["sortie_longue_min"] = val
-                reste -= val * 60 / ef
+                reste -= en_unite(val)
                 texte += f" ; sortie longue {fmt_duree(val)} ({note_sl})"
         if i == 1 and footings:
-            total_f = regle["footings"] * 60 / ef
+            total_f = en_unite(regle["footings"])
             n_f = min(len(footings), int(reste / total_f + 1e-9))
             footings = footings[:n_f]
             reste -= n_f * total_f
@@ -262,7 +282,7 @@ def reprise_a(e, c, cat, ke, r):
         if dates and reste > 0:
             borne_ef = longues[1][0] if i == 1 and len(longues) > 1 else (
                 depart if i == 1 else longues[i - 1][0])
-            part = arrondi5(reste / len(dates) * ef / 60)
+            part = arrondi5(reste / len(dates) / en_unite(1))
             if part > borne_ef:
                 r.signaux.append(
                     f"{nom} : à parts égales, chaque EF ferait "
@@ -301,24 +321,34 @@ def reprise_a(e, c, cat, ke, r):
         cours = f"R{rang}"
         r.calculs.append(f"Au {fmt_date(date_plan)} : semaine {cours} en cours, repartir de cette "
                          "ligne (06, règle 1).")
+    # L'objectif suivant peut changer d'unité (03, règle 11) : les deux sont au carnet
+    autres = vols_km if trail else vols_min
+    a_ref = mediane(autres) if autres else None
+    a_bloc1 = None if a_ref is None else (arrondi1 if trail else arrondi5)(a_ref * PCT_BLOC1 / 100)
+    autre = "" if a_ref is None else (
+        f" · pour un plan en km : référence {km(round(a_ref, 1))}, bloc 1 {km(a_bloc1)}" if trail
+        else f" · pour un plan en durée : référence {fmt_duree(a_ref)}, bloc 1 {fmt_duree(a_bloc1)}")
     r.ligne = (
-        f"{tete} · volume de référence {km(round(v_ref, 1))} et sortie longue de référence "
+        f"{tete} · volume de référence {montre(v_ref)} et sortie longue de référence "
         f"{fmt_duree(sl_ref)} (médianes des {len(vols)} semaines au "
         f"{fmt_date(fin - timedelta(days=1))}) · "
-        + ", ".join(f"{s['nom']} {'≤ ' if n + 1 in regle['plafond'] else ''}{s['volume_km']} km"
+        + ", ".join(f"{s['nom']} {'≤ ' if n + 1 in regle['plafond'] else ''}{montre(volumes[n])}"
                     + (f" (sortie longue {fmt_duree(s['sortie_longue_min'])})"
                        if s["sortie_longue_min"] else "")
                     for n, s in enumerate(semaines[:-1]))
         + (f" · retour de l'intensité {fmt_date(retour)}, {SEANCE}" if dure else
            " · aucune séance dure")
-        + f" · bloc 1 le {fmt_date(bloc1)} : {volumes[-1]} km, sortie longue : départ "
-        f"{fmt_duree(depart)}.")
+        + f" · bloc 1 le {fmt_date(bloc1)} : {montre(volumes[-1])}, sortie longue : départ "
+        f"{fmt_duree(depart)}{autre}.")
     r.entrees += [f"niveau {NOMS_NIVEAUX[niveau]}" + (", haut des fourchettes" if haut else ""),
-                  f"allure EF {fmt_allure(ef)}",
+                  "volumes en durée" if trail else f"allure EF {fmt_allure(ef)}",
                   "semaine-type : " + ", ".join(f"{JOURS[j]} {role}"
                                                 for j, role in semaine_type.items()),
                   f"{len(e['activites'])} séance(s) de course"]
-    r.donnees = {"categorie": cat, "volume_reference_km": v_ref, "sortie_longue_reference_min": sl_ref,
+    r.donnees = {"categorie": cat, "volume_reference_km": a_ref if trail else v_ref,
+                 "volume_reference_min": v_ref if trail else a_ref,
+                 "volume_bloc1_km": a_bloc1 if trail else volumes[-1],
+                 "volume_bloc1_min": volumes[-1] if trail else a_bloc1, "sortie_longue_reference_min": sl_ref,
                  "ef_des": debut_ef.isoformat(),
                  "retour_intensite": retour.isoformat() if retour else None,
                  "debut_bloc1": bloc1.isoformat(), "depart_reprise_min": depart,
@@ -341,28 +371,33 @@ def reprise_b(e, c, cat, ke, r):
     j_dur = next(j for j, role in st.items() if role == "principale")
     retour = debut + timedelta(days=(j_dur - debut.weekday()) % 7)
     n = 2 if longue else 1
-    prevus = lire(e, "volumes_prevus_km", "volumes prévus au plan pour les semaines de "
+    en_min = c["sport"] == "trail"      # volumes du plan en durée (Q220)
+    cle = "volumes_prevus_min" if en_min else "volumes_prevus_km"
+    prevus = lire(e, cle, "volumes prévus au plan pour les semaines de "
                   "récupération", list, defaut=[])[:n]
     if len(prevus) < n:
-        raise DonneeManquante(f"Donnée manquante : volumes_prevus_km ({n} semaine(s) après la "
-                              "course, volumes du plan en km) (06, règle 1).")
-    recup = [(r1 + timedelta(days=7 * i), arrondi1(0.7 * v)) for i, v in enumerate(prevus)]
+        raise DonneeManquante(f"Donnée manquante : {cle} ({n} semaine(s) après la "
+                              "course, ligne « Calcul du volume » du Plan) (06, règle 1).")
+    montre = fmt_duree if en_min else km
+    arrondir = arrondi5 if en_min else arrondi1
+    recup = [(r1 + timedelta(days=7 * i), arrondir(0.7 * v)) for i, v in enumerate(prevus)]
     r.calculs.append(("" if velo else f"EF dès J+{ef} ({fmt_date(c['date'] + timedelta(days=ef))}) ; ")
                      + "intensité dès "
                      f"le {fmt_date(debut)} ({note}) → première principale : {JOURS[j_dur]} "
                      f"{fmt_date(retour)} (06, règle 1).")
     for (lun, v), p in zip(recup, prevus):
-        r.calculs.append(f"Semaine du {fmt_date(lun)} : {v} km (−30 % de {km(p)}) ; si le plan y "
+        r.calculs.append(f"Semaine du {fmt_date(lun)} : {montre(v)} (−30 % de {montre(p)}) ; si le plan y "
                          "prévoit déjà une semaine allégée, elle suffit, sans baisse en plus "
                          "(06, règle 1).")
     r.calculs.append("Le plan reprend ensuite, sans bloc 1 ni bloc déplacé (04, règle 13).")
     r.ligne = (f"Calcul de la reprise : {c['nom']}, {fmt_date(c['date'])}, course B · ligne {cat}"
                + (f" ({ke:g} km-effort)".replace(".", ",") if ke is not None else "")
-               + " · récupération : " + ", ".join(f"sem. du {fmt_date(lun)} {v} km"
+               + " · récupération : " + ", ".join(f"sem. du {fmt_date(lun)} {montre(v)}"
                                                   for lun, v in recup)
                + f" · retour de l'intensité {fmt_date(retour)} · le plan reprend sans bloc déplacé.")
     r.donnees = {"categorie": cat, "retour_intensite": retour.isoformat(),
-                 "recuperation": [{"lundi": lun.isoformat(), "volume_km": v} for lun, v in recup]}
+                 "recuperation": [{"lundi": lun.isoformat(), "volume_min" if en_min else "volume_km": v}
+                                  for lun, v in recup]}
 
 
 def commande(e):

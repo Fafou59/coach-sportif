@@ -28,6 +28,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Valeur par défaut** :
   - Repère de hausse : 5–10 % par semaine, face à la dernière semaine pleine (règle 6, QS29) ; au-delà des repères par niveau (ci-dessous), le coach le signale au bilan et ajuste d'après ce qu'il observe.
   - Garde-fou : jamais plus de 30 % cumulés sur 2 semaines.
+  - Unité (Q220 du 27/12/2026) : distance sur route quand les activités la donnent, sinon durée ; **durée en trail** ; temps couru chez le débutant en course-marche (règle 10).
   - Lecture du garde-fou : semaine N ≤ 1,30 × semaine N-2 ; une semaine allégée, d'affûtage ou de récupération **prévue au plan** (y compris la récupération après une course B ou C) ne sert jamais de référence : on la remplace par la dernière semaine pleine d'avant elle (Q100, Q102 ; habitude de coach, non prouvée). La semaine d'une course A compte comme une semaine d'affûtage (Q164). Une semaine réduite par un imprévu, ou la reprise après une course A, relève de la règle 8 (décisions Q99, Q100, Q102 des 20/11/2026 ; convention, indice D : aucune étude sur le retour après allègement, Nielsen 2014 portait sur des débutants sans semaine allégée).
 - **Indice** : D (repères 10 / 15 / 20 %, Buist : sans effet) — indicateur ; C (cumul ≤ 30 % sur 2 semaines, Nielsen ; Frandsen ne trouve pas de lien avec le ratio hebdomadaire) — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible à Moyen.

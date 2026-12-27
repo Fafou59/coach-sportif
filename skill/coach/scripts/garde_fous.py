@@ -80,10 +80,10 @@ def commande(e):
     unite_sl = "km" if terrain == "route" and km_ok else "min"
     if niveau == "debutant" and all(x["couru"] is not None for x in toutes):
         cle_vol, unite_vol, nom_vol = "couru", "min", "temps couru"
-    elif km_ok:
+    elif km_ok and terrain == "route":      # trail : en durée (03, règle 2 ; Q220)
         cle_vol, unite_vol, nom_vol = "km", "km", "volume"
     else:
-        cle_vol, unite_vol, nom_vol = "min", "min", "volume en durée"
+        cle_vol, unite_vol, nom_vol = "min", "min", "volume" if terrain == "trail" else "volume en durée"
     r.calculs.append(
         "Unités : 1,10 × " + ("en distance" if unite_sl == "km" else "en durée")
         + (" (trail)" if terrain == "trail" else "" if unite_sl == "km" else
