@@ -1,0 +1,316 @@
+"""Tests du volume par semaine (03, règle 11 ; Q220–Q231), calculés à la main.
+
+Lancer : python -m unittest discover tests/calcul
+"""
+
+import sys
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skill" / "coach" / "scripts"))
+
+import garde_fous  # noqa: E402
+from commun import DonneeManquante  # noqa: E402
+from volume import Unite, commande, ligne_reguliere, repartir  # noqa: E402
+
+LUNDI = date(2026, 12, 28)
+SEMAINE = {"mardi": "principale", "jeudi": "ef", "samedi": "ef", "dimanche": "sortie_longue"}
+
+
+def passe(seances, ef=360, couru=None, semaines=6):
+    """`semaines` semaines identiques avant le plan : seances = [(jour, min)]."""
+    acts = []
+    for n in range(1, semaines + 1):
+        for j, m in seances:
+            a = {"date": (LUNDI + timedelta(days=j - 7 * n)).isoformat(), "duree_min": m,
+                 "dure": False}
+            if ef:
+                a["distance_km"] = m * 60 / ef
+            if couru:
+                a["temps_couru_min"] = couru
+            acts.append(a)
+    return acts
+
+
+def objectif(sport, km, semaines, duree, d_plus=0):
+    return {"nom": "Objectif", "sport": sport, "distance_km": km, "d_plus_m": d_plus,
+            "duree_estimee_min": duree,
+            "date": (LUNDI + timedelta(days=7 * semaines - 1)).isoformat()}
+
+
+def marathon(**kw):
+    """190 min = 31,7 km par semaine à 6:00/km, 20 semaines, 4 sorties."""
+    return {"date_plan": LUNDI.isoformat(), "niveau": "intermediaire", "allure_ef_s_km": 360,
+            "objectif_a": objectif("route", 42.195, 20, 225), "semaine_type": SEMAINE,
+            "activites": passe([(1, 40), (3, 35), (5, 35), (6, 80)]), **kw}
+
+
+def debutant(**kw):
+    """3 × 30 min de course-marche dont 20 courues, 10 km dans 12 semaines."""
+    return {"date_plan": LUNDI.isoformat(), "niveau": "debutant",
+            "objectif_a": objectif("route", 10, 12, 80),
+            "semaine_type": {"mardi": "ef", "jeudi": "ef", "dimanche": "sortie_longue"},
+            "activites": passe([(1, 30), (3, 30), (6, 30)], couru=20), **kw}
+
+
+def trail(**kw):
+    """345 min par semaine, 60 km et 3 000 m de D+ dans 24 semaines, 5 sorties."""
+    return {"date_plan": LUNDI.isoformat(), "niveau": "confirme",
+            "objectif_a": objectif("trail", 60, 24, 540, 3000),
+            "semaine_type": {"mardi": "principale", "mercredi": "ef", "jeudi": "a_la_carte",
+                             "samedi": "ef", "dimanche": "sortie_longue"},
+            "activites": passe([(1, 60), (2, 60), (3, 60), (5, 45), (6, 120)], ef=None), **kw}
+
+
+def serie(r, cle="volume"):
+    return [s[cle] for s in r.donnees["serie"]]
+
+
+def signal(r, texte):
+    return any(texte in s for s in r.signaux)
+
+
+class TroisAthletes(unittest.TestCase):
+    """Les trois plans validés avec les questions Q220–Q230."""
+
+    def test_marathon(self):
+        # Pic : 165 + 3 × 50 = 315 min = 52,5 km ; 31,67 + 20,83 × j / 13 ;
+        # allégée 70 % de 35 = 24,5 → 25 ; affûtage de 53 : 42,4, 31,8, 21,2
+        r = commande(marathon())
+        self.assertEqual(serie(r), [33, 35, 25, 36, 38, 27, 40, 41, 43, 30, 44, 46, 48, 34,
+                                    49, 51, 53, 42, 32, 21])
+        self.assertEqual(r.signaux, [])
+
+    def test_debutant_course_marche(self):
+        # Pic : 65 + 2 × 40 = 145 min ; 90 + 55 × j / 9 à 5 min près ; sem. 3 : 108 → 110
+        r = commande(debutant())
+        self.assertEqual(serie(r), [95, 100, 110, 75, 115, 120, 125, 90, 135, 140, 145, 60])
+        # Temps couru : 60 × 1,10 = 66, 72, 79, puis 86… ; allégée 70 % de 79 = 55
+        self.assertEqual(serie(r, "couru_min"),
+                         [66, 72, 79, 55, 86, 94, 103, 72, 113, 124, 136, 54])
+
+    def test_trail(self):
+        # Pic : 270 + 4 × 60 = 510 min ; 345 + 165 × j / 16, à 5 min près
+        r = commande(trail())
+        v = serie(r)
+        self.assertEqual(v[:6], [355, 365, 255, 375, 385, 270])
+        self.assertEqual(v[-6:], [490, 500, 510, 410, 305, 205])
+
+
+class GardeFous(unittest.TestCase):
+
+    def test_les_plans_passent_les_garde_fous(self):
+        for e in (marathon(), debutant(), trail(),
+                  marathon(niveau="confirme", activites=passe([(1, 70), (3, 70), (5, 70),
+                                                               (6, 120)]))):
+            r = commande({**e, "seances_dures": {str(n): {} for n in range(1, len(serie(
+                commande(e))) + 1)}})
+            semaines = []
+            for s in r.donnees["serie"]:
+                lun = date.fromisoformat(s["lundi"])
+                jours = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+                seances = [{"date": (lun + timedelta(days=jours.index(x["jour"]))).isoformat(),
+                            "duree_min": x["minutes"], "dure": False} for x in s["ef"]]
+                if s["sortie_longue_min"]:
+                    seances.append({"date": (lun + timedelta(days=6)).isoformat(),
+                                    "duree_min": s["sortie_longue_min"], "dure": False})
+                genre = {"charge": "pleine", "allégée": "allegee"}.get(s["type"], "affutage")
+                semaines.append({"lundi": s["lundi"], "type": genre, "seances": seances})
+            g = {"niveau": e["niveau"], "terrain": e["objectif_a"]["sport"],
+                 "activites": e["activites"], "semaines": semaines}
+            if g["terrain"] == "route":
+                g["allure_ef_s_km"] = 360
+            r = garde_fous.commande(g)
+            self.assertTrue(r.donnees["respectes"], r.signaux)
+
+
+class Depart(unittest.TestCase):
+
+    def test_mediane_sans_course_ni_semaine_en_cours(self):
+        # 28, 34, 31, 33 km → 32 ; semaine de course (90 km) et semaine en cours exclues
+        acts = []
+        for n, km in enumerate((33, 31, 90, 34, 28, 10), start=1):
+            a = {"date": (LUNDI + timedelta(days=6 - 7 * n)).isoformat(), "duree_min": 90,
+                 "distance_km": km}
+            if km == 90:
+                a["course"] = "C"
+            acts.append(a)
+        acts.append({"date": "2026-12-29", "duree_min": 60, "distance_km": 50})
+        r = commande(marathon(activites=acts, date_plan="2026-12-30",
+                              semaine_type={"jeudi": "ef", "dimanche": "sortie_longue"}))
+        self.assertEqual(r.donnees["depart"], 32)
+
+    def test_apres_course_a(self):
+        # Q221 : semaine 1 = bloc 1 exactement (36), puis la ligne ; +10 % au plus : 39, 42
+        e = marathon(courses_recentes=[{"date": "2026-11-22", "priorite": "A"}],
+                     debut_bloc1="2026-12-28", depart_reprise_min=75,
+                     volume_bloc1_km=36, volume_reference_km=48)
+        r = commande(e)
+        # Ligne : 36 + 16,5 × (j − 1) / 12 : 36 ; 37,4 ; allégée 26 ; 38,75 ; 40,1
+        self.assertEqual(serie(r)[:5], [36, 37, 26, 39, 40])
+        del e["volume_reference_km"]
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+
+    def test_ligne_apres_course_a(self):
+        self.assertEqual([ligne_reguliere(36, 48, j, 4, True) for j in (1, 2, 3, 4)],
+                         [36, 40, 44, 48])
+        self.assertEqual([ligne_reguliere(36, 48, j, 4, False) for j in (1, 2, 3, 4)],
+                         [39, 42, 45, 48])
+
+    def test_arrets(self):
+        # 03.8 : 2 semaines → 75 %, 3 → 50 %, 5 → 40 % de 40 km
+        for semaines, attendu in ((0, 40), (1, 30), (2, 30), (3, 20), (4, 20), (5, 16)):
+            acts = [a for a in passe([(1, 60), (6, 180)], semaines=10)
+                    if a["date"] < (LUNDI - timedelta(days=7 * semaines)).isoformat()]
+            r = commande(marathon(activites=acts))
+            self.assertAlmostEqual(r.donnees["depart"], attendu)
+            self.assertEqual(signal(r, "après un arrêt"), semaines > 0)
+
+    def test_debutant_a_zero(self):
+        # 3 × 30 = 90 min, 3 × 18 = 54 courues → 59
+        r = commande(debutant(activites=[]))
+        self.assertEqual((r.donnees["depart"], serie(r)[0], serie(r, "couru_min")[0]),
+                         (90, 95, 59))
+        with self.assertRaises(DonneeManquante):
+            commande(marathon(activites=[]))
+
+
+class Pic(unittest.TestCase):
+
+    def test_contrainte_du_jour(self):
+        # Trail : 270 + 60 + 60 + 45 + 60 = 495
+        r = commande(trail(duree_max_min={"jeudi": 45, "mardi": 90}))
+        self.assertEqual(r.donnees["pic"], 495)
+        with self.assertRaises(DonneeManquante):
+            commande(trail(duree_max_min={"dimanche": 45}))
+
+    def test_athlete_au_dessus(self):
+        # Q224 : 5 × 66 + 110 = 440 min = 88 km à 5:00 ; semi confirmé : 125 + 300 = 425 min = 85 km
+        e = marathon(niveau="confirme", allure_ef_s_km=300,
+                     objectif_a=objectif("route", 21.1, 12, 90),
+                     activites=passe([(0, 66), (1, 66), (2, 66), (3, 66), (4, 66), (6, 110)], 300),
+                     semaine_type={"lundi": "ef", "mardi": "principale", "mercredi": "ef",
+                                   "jeudi": "ef", "vendredi": "ef", "dimanche": "sortie_longue"})
+        r = commande(e)
+        self.assertAlmostEqual(r.donnees["pic_calcule"], 85)
+        charges = {s["volume"] for s in r.donnees["serie"] if s["type"] == "charge"}
+        self.assertEqual(charges, {88})
+        # Demande de l'athlète : 70 km dès la semaine 1
+        for limite in ({"km": 70}, {"min": 350}):
+            r = commande({**e, "volume_max": limite})
+            charges = {s["volume"] for s in r.donnees["serie"] if s["type"] == "charge"}
+            self.assertEqual(charges, {70})
+            self.assertTrue(signal(r, "à la demande de l'athlète"))
+            self.assertTrue(signal(r, "−20 %"))
+
+    def test_demande_sous_le_pic_calcule(self):
+        r = commande(marathon(volume_max={"km": 40}))
+        self.assertEqual((r.donnees["depart"] < 32, r.donnees["atteint"]), (True, 40))
+
+
+class Hausses(unittest.TestCase):
+
+    def test_dix_pour_cent_et_pic_non_atteint(self):
+        # Semi, 25 km, 10 semaines : pic 110 + 150 = 260 min = 43,3 km
+        # 28,1 → 27 (27,5) ; 31,1 → 29 ; 20 ; 34,2 → 31 ; 37,2 → 34 ; 24 ; 40,3 → 37 ; 43,3 → 40
+        r = commande(marathon(objectif_a=objectif("route", 21.1, 10, 110),
+                              activites=passe([(1, 30), (3, 30), (5, 30), (6, 60)])))
+        self.assertEqual(serie(r), [27, 29, 20, 31, 34, 24, 37, 40, 24, 16])
+        self.assertTrue(signal(r, "Pic de volume non atteint : visé 43 km, atteint 40 km"))
+
+    def test_garde_fou_30_prime(self):
+        # Médiane 40 km, mais 20 et 24 km les 2 dernières semaines : sem. 1 ≤ 1,30 × 20 = 26,
+        # sem. 2 ≤ 1,10 × 26 = 28,6
+        acts = []
+        for n, km in enumerate((24, 20, 56, 56, 56, 56), start=1):
+            acts.append({"date": (LUNDI + timedelta(days=6 - 7 * n)).isoformat(),
+                         "duree_min": 100, "distance_km": km})
+        r = commande(marathon(activites=acts))
+        self.assertEqual(r.donnees["depart"], 40)
+        self.assertEqual(serie(r)[:2], [26, 28])
+        self.assertTrue(signal(r, "sous 1,30 ×"))
+
+    def test_hausse_forte_en_semaine_1(self):
+        acts = passe([(1, 40), (3, 35), (5, 35), (6, 80)])
+        recente = (LUNDI - timedelta(days=7)).isoformat()
+        r = commande(marathon(activites=[a for a in acts if a["date"] < recente
+                                         or a["duree_min"] != 40]))
+        self.assertTrue(signal(r, "c'est la hausse forte de la semaine"))
+
+    def test_petits_volumes_jamais_bloques(self):
+        # 10 % de 9 km = 0,9 km : au demi-km, pas de surplace
+        u = Unite("km", 360)
+        self.assertEqual((u.plancher(9.9), u.plancher(10.9), u.arrondi(30.5)), (9.5, 10, 31))
+        self.assertEqual((Unite("min").plancher(44), Unite("min").plancher(109)), (44, 105))
+
+
+class Repartition(unittest.TestCase):
+
+    def test_ef_trop_courte(self):
+        # Q228 : 180 − 100 − 48 = 32 min → une EF de 30, l'autre retirée
+        self.assertEqual(repartir(32, [(3, 100), (5, 100)], 30), ([(3, 30)], [5], 0))
+
+    def test_parts_egales_et_contraintes(self):
+        self.assertEqual(repartir(100, [(1, 90), (3, 90), (5, 90)], 30)[0],
+                         [(1, 35), (3, 35), (5, 30)])
+        self.assertEqual(repartir(150, [(1, 40), (3, 90)], 30), ([(1, 40), (3, 90)], [], 20))
+
+    def test_semaine_avec_seance_dure(self):
+        # Sem. 4 : 36 km = 216 min − 100 − 43 = 73 → 35 + 35
+        r = commande(marathon(seances_dures={"4": {"principale": 43}}))
+        self.assertEqual(r.donnees["serie"][3]["ef"], [{"jour": "jeudi", "minutes": 35},
+                                                       {"jour": "samedi", "minutes": 35}])
+        with self.assertRaises(DonneeManquante):
+            commande(marathon(seances_dures={"4": {"a_la_carte": 43}}))
+
+    def test_reste_trop_court_pour_une_ef(self):
+        # Sem. 6 : 27 km = 162 min − 85 − 50 = 27 → 25 min, sous 30 : aucune EF
+        r = commande(marathon(seances_dures={"6": {"principale": 50}}))
+        self.assertEqual(r.donnees["serie"][5]["ef"], [])
+        self.assertTrue(signal(r, "25 min d'EF font moins qu'une EF de 30 min"))
+
+    def test_ce_qui_tient_dans_les_jours(self):
+        # 32 km sur 5 jours, puis 2 sorties : au plus 2 × la sortie longue
+        r = commande(marathon(semaine_type={"jeudi": "ef", "dimanche": "sortie_longue"}))
+        for s in r.donnees["serie"]:
+            if s["type"] == "charge":
+                self.assertLessEqual(s["volume"] * 6, 2 * s["sortie_longue_min"] + 1e-9)
+        self.assertTrue(signal(r, "ne tient pas dans"))
+
+
+class Options(unittest.TestCase):
+
+    def test_allegee_maintenue(self):
+        # Q226 : 80 % de 35 = 28
+        self.assertEqual(serie(commande(marathon(allegee="maintenue")))[2], 28)
+
+    def test_part_de_la_sortie_longue(self):
+        # Q231 : débutant, marathon, 3 sorties, départ 20 km à 7:00
+        e = marathon(niveau="debutant", allure_ef_s_km=420,
+                     objectif_a=objectif("route", 42.195, 20, 285),
+                     activites=passe([(1, 40), (3, 40), (6, 60)], 420),
+                     semaine_type={"mardi": "ef", "jeudi": "ef", "dimanche": "sortie_longue"})
+        r = commande(e)
+        self.assertEqual(serie(r)[:3], [22, 23, 16])
+        self.assertTrue(signal(r, "au-delà de 60 %"))
+
+    def test_refus(self):
+        e = marathon()
+        e["objectif_a"]["sport"] = "velo"
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+        e = trail()
+        e["objectif_a"]["distance_km"] = 35          # ticket #60
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+
+    def test_deux_passages_meme_texte(self):
+        self.assertEqual(commande(trail()).texte(), commande(trail()).texte())
+        for e in (marathon(), debutant(), debutant(activites=[]), trail()):
+            self.assertNotIn("None", commande(e).texte())
+
+
+if __name__ == "__main__":
+    unittest.main()

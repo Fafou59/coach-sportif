@@ -74,22 +74,27 @@ Référentiel : 01 (règles 3, 4, 8), 07 (règles 3, 6, 9), 04 (règle 8), 03 (r
 
 ## Étape 6/8 : plan macro
 
-Référentiel : 04 (règles 1 à 5, 7, 8, 11 à 13), 03 (règles 5, 8, 10), 05, 01 (règle 8).
+Référentiel : 04 (règles 1 à 5, 7, 8, 11 à 13), 03 (règles 5, 8, 10, 11), 05, 01 (règle 8).
 1. **Découpage : tu le calcules, tu ne le choisis pas** (04, règle 13). Lance `calcul.py decoupage` (calculs.md), recopie sa Ligne carnet et montre ses Calculs (blocs, phases, semaines d'affûtage).
 2. Contenu des phases : base (qualités fondamentales : volume facile qui progresse et n'est jamais réduit au profit de la vitesse, force, lignes droites), phase spécifique, affûtage (04, règle 4). Plus de semaines = base plus longue.
-3. Pour chaque bloc : phase, qualité principale, qualité d'entretien, volume par semaine. Objectifs B et C placés comme séances dures, avec mini-affûtage pour un B. Une course B ne déplace aucun bloc : sa récupération (06, règle 1) remplace la semaine suivante, et une semaine allégée prévue en tient lieu.
+3. Pour chaque bloc : phase, qualité principale, qualité d'entretien, volume par semaine (point 8). Objectifs B et C placés comme séances dures, avec mini-affûtage pour un B. Une course B ne déplace aucun bloc : sa récupération (06, règle 1) remplace la semaine suivante, et une semaine allégée prévue en tient lieu.
 4. **Qualités des blocs : tu les proposes, l'athlète choisit.** Chaque qualité vient de la liste fermée de 04 (règle 11) ; un autre terrain n'en fait pas une autre qualité. Pose-les en question avant le tableau du plan : `❓ **Qn – Qualités des blocs** : bloc 1 <principale> + <entretien> · bloc 2 … — ou <alternative>` avec ta recommandation. Principale et à la carte travaillent deux qualités différentes (01, règle 8, Q129).
    - **Course à pied** (trail et route) : la recommandation est **calculée**. Lance `calcul.py paliers` (calculs.md), montre ses Calculs (palier, qualité, terrain et à la carte de chaque bloc) et recopie sa Ligne carnet. Endurance de vitesse seulement à la demande d'un confirmé 5–10 km (04, règle 12).
 5. **Après une course récente** : la ligne « Calcul de la reprise » fixe tout jusqu'au bloc 1, en partant de la semaine de reprise en cours ; semaine-type changée à l'étape 5 : relance `calcul.py reprise`. Le bloc 1 part à 75 % du volume de référence d'avant la course (habitude de coach, non prouvée — choix de prudence).
 6. **Débutant** : progression en course-marche (03, règle 10) : séance de 20–30 min au départ (ex. 5' marche, 3 × (6' course / 2' marche), 5' marche), durée totale + 5 min par semaine jusqu'à 30 min, puis 1,10 × sur la séance entière, marche comprise ; temps couru + 10–15 % par semaine. Sous 30 min de séance, pas de plafond 1,10 ×.
 7. **Sortie longue** : relance `calcul.py sortie-longue` seulement si une donnée ou un choix a changé depuis l'étape 4 (rythme, semaine allégée, contrainte) ; montre la série semaine par semaine. Un pic qui change est une correction (SKILL.md, Repères et calculs). Signal « pic au-delà de 03.1 » : § Pic de course.
-8. Présente le plan, explique les choix clés et les risques en quelques lignes, puis demande la validation.
-9. Sauvegarde : Plan (plan macro, Lignes carnet du découpage, des paliers pour un objectif de course à pied, de la reprise et de la sortie longue si elles ont changé), « État du démarrage : 7/8 ».
+8. **Volume par semaine : tu le calcules, tu ne le choisis pas** (03, règle 11). Lance `calcul.py volume` (calculs.md) après la sortie longue, avec les mêmes données, la semaine-type et les durées maximales de l'étape 5 ; recopie sa Ligne carnet, montre la série semaine par semaine et remplis la colonne Volume/sem.
+   - « Pic de volume non atteint », « au-delà de 60 % », « sous 30 km » : ajoute-les au verdict, avec ce qui aiderait (une sortie de plus, une date plus lointaine) ; jamais bloquants.
+   - L'athlète a moins de temps ou veut courir moins : relance avec `volume_max`, sans discuter la contrainte ; dis une fois ce qu'elle coûte (Signal).
+   - Vélo : pas de série calculée (05, règle 7).
+9. Présente le plan, explique les choix clés et les risques en quelques lignes, puis demande la validation.
+10. Sauvegarde : Plan (plan macro, Lignes carnet du découpage, des paliers et du volume pour un objectif de course à pied, de la reprise et de la sortie longue si elles ont changé), « État du démarrage : 7/8 ».
 
 ## Étape 7/8 : bloc 1 détaillé
 
-Référentiel : 01, 03 (règles 1, 2, 6, 8, 10), 05, 07.
+Référentiel : 01, 03 (règles 1, 2, 6, 8, 10, 11), 05, 07.
 1. Détaille le bloc 1 séance par séance, au format des noms Garmin (garmin.md), qualité principale et d'entretien. **Doses** : lance `calcul.py doses` (calculs.md) pour le bloc 1, montre ses Calculs et recopie sa Ligne carnet au Plan : chaque séance dure prend son format, son temps cumulé et sa récupération.
+   **EF** : relance `calcul.py volume` avec `seances_dures` (durée totale des séances dures, semaine par semaine) ; chaque EF prend le jour et la durée qu'il donne. La Ligne carnet ne change pas.
 2. **Garde-fous** : lance `calcul.py garde-fous` (calculs.md) sur toutes les semaines du bloc construit, dernière semaine réelle comprise dans `activites` et reprise typée ; montre ses contrôles et corrige chaque ❌ avant la question. Passe ensuite les autres lignes du tableau du temps 2 (bilan.md), jour par jour.
 3. Sorties longues du bloc = série de `sortie-longue`. Un écart est une correction : ❓ avec la raison, avant d'écrire.
 4. **Contrôles que le script ne fait pas**, écrits dans le message semaine par semaine, chacun ✅ ou corrigé avant la question :

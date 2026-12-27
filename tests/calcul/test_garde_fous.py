@@ -35,11 +35,11 @@ def cas(controlee, passees, types=None, type_="pleine", **plus):
 class GardeFous(unittest.TestCase):
 
     def test_exemple_du_bilan(self):
-        # SL 1 h 20 ≤ 1,10 × 1 h 15 = 1 h 22 ; cumul 38 → 46 km = +21 %
+        # SL 1 h 20 ≤ 1,10 × 1 h 15 = 1 h 22 ; trail en durée (Q220) : 228 → 276 min = +21 %
         r = commande(cas(semaine(0, 98, 80), [semaine(-2, 76.5, 75), semaine(-1, 87, 75)],
                          terrain="trail"))
         texte = "\n".join(r.calculs)
-        self.assertIn("cumul sur 2 semaines : 38 km (sem. du 02/11/2026) → 46 km = +21 % ✅", texte)
+        self.assertIn("cumul sur 2 semaines : 3 h 48 (sem. du 02/11/2026) → 4 h 36 = +21 % ✅", texte)
         # la plus longue séance est celle de 1 h 38 : au-dessus de 1,10 × 1 h 27 = 1 h 35
         self.assertFalse(r.donnees["respectes"])
         r = commande(cas(semaine(0, 50, 80), [semaine(-2, 50, 75), semaine(-1, 50, 75)],

@@ -29,7 +29,8 @@ def cas(sport="route", km=21.1, jour=DIMANCHE, volume=40, longue=90, **plus):
         s = lu - timedelta(days=7 * n)
         v, sl = (volume, longue) if n >= 3 else (90, 300)
         sl_km = sl / 6
-        acts += [{"date": (s + timedelta(days=1)).isoformat(), "duree_min": 30,
+        acts += [{"date": (s + timedelta(days=1)).isoformat(),
+                  "duree_min": (v - sl_km) * 6 if sport == "trail" else 30,
                   "distance_km": v - sl_km},
                  {"date": (s + timedelta(days=5)).isoformat(), "duree_min": sl,
                   "distance_km": sl_km}]
@@ -46,7 +47,7 @@ def cas(sport="route", km=21.1, jour=DIMANCHE, volume=40, longue=90, **plus):
 
 
 def volumes(r):
-    return [s["volume_km"] for s in r.donnees["semaines"]]
+    return [s.get("volume_km", s.get("volume_min")) for s in r.donnees["semaines"]]
 
 
 def longues(r):
@@ -102,10 +103,12 @@ class CourseA(unittest.TestCase):
         self.assertEqual(r.donnees["semaines"][0]["ef"], [])
 
     def test_ultra(self):
-        # 60 km, SL 3 h 00 : ≤ 6, 15, 33, 36, 42, bloc 1 45
+        # En durée (Q220) : 60 km à 6:00 = 360 min : ≤ 36 → 35, 90, 198 → 200, 216 → 215,
+        # 252 → 250, bloc 1 270 ≤ 1,30 × 215
         # SL : 45, 99 → 60 (R3), ⚡ 108 → 66 → 65, R5 +17 % → 71,5 → 70
         r = commande(cas("trail", 70, volume=60, longue=180, duree_min=600, footings=False))
-        self.assertEqual(volumes(r), [6, 15, 33, 36, 42, 45])
+        self.assertEqual(volumes(r), [35, 90, 200, 215, 250, 270])
+        self.assertIn("pour un plan en km : référence 60 km, bloc 1 45 km", r.ligne)
         self.assertEqual(longues(r), [None, 45, 60, 65, 70, 70])
         self.assertEqual(r.donnees["ef_des"], "2026-12-04")
         self.assertEqual(r.donnees["debut_bloc1"], "2026-12-28")
@@ -113,9 +116,20 @@ class CourseA(unittest.TestCase):
     def test_ultra_haut(self):
         r = commande(cas("trail", 70, volume=60, longue=180, haut_fourchettes=True,
                          footings=False))
-        self.assertEqual(volumes(r), [6, 6, 30, 33, 37, 42, 45])
+        # ≤ 35, 36 → 35, 180, 198 → 195 (≤ 1,10 × 180 = 198), 223 → 225, 252 → 250, 270
+        self.assertEqual(volumes(r), [35, 35, 180, 195, 225, 250, 270])
         self.assertEqual(r.donnees["ef_des"], "2026-12-06")
         self.assertEqual(r.donnees["debut_bloc1"], "2027-01-04")
+
+    def test_trail_sans_distance(self):
+        # Q220 : la durée suffit ; ni allure EF, ni distance des séances
+        e = cas("trail", 24, d_plus_m=1000, volume=50, longue=120)
+        del e["allure_ef_s_km"]
+        for a in e["activites"]:
+            del a["distance_km"]
+        r = commande(e)
+        self.assertEqual(volumes(r)[-1], 225)            # 75 % de 300 min
+        self.assertNotIn("plan en km", r.ligne)
 
     def test_trail_en_km_effort(self):
         # 06.1 : 34 km-effort le 06/12/2026 → ligne marathon, bloc 1 le 04/01/2027
@@ -186,7 +200,9 @@ class CourseBouC(unittest.TestCase):
         # J+18 = jeudi 10/12 → mercredi 16/12 ; RPE 9 : R4 = lundi 14/12 → mercredi 16/12
         # principale le vendredi : 11/12 contre 18/12
         st = {"mercredi": "ef", "vendredi": "principale", "dimanche": "sortie_longue"}
-        e = dict(sport="trail", km=70, priorite="B", volumes_prevus_km=[60, 60], semaine_type=st)
+        e = dict(sport="trail", km=70, priorite="B", volumes_prevus_min=[360, 300], semaine_type=st)
+        self.assertEqual([x["volume_min"] for x in commande(cas(rpe=7, **e)).donnees["recuperation"]],
+                         [250, 210])                     # 252 → 250
         self.assertEqual(commande(cas(rpe=7, **e)).donnees["retour_intensite"], "2026-12-11")
         self.assertEqual(commande(cas(rpe=9, **e)).donnees["retour_intensite"], "2026-12-18")
 

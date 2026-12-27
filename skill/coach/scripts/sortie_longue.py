@@ -24,6 +24,10 @@ TABLEAU_05_3 = {
 }
 
 
+AFFUTAGE = {"A-3": 0.80, "A-2": 0.60}      # part de la dernière sortie longue de charge (Q227)
+DEPART_DEBUTANT = 30                       # min, débutant qui ne court pas encore (Q221)
+
+
 def ligne_05_3(o, duree_course):
     """Ligne du tableau 05.3 ; (ligne, signal ou None)."""
     if o["sport"] == "velo":
@@ -74,7 +78,11 @@ def serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef):
     mesure = (lambda du, km: km) if allure_ef else (lambda du, km: du)
     for s in semaines:
         if s["phase"] == "affûtage":
-            break
+            if s["type"] in AFFUTAGE:
+                lignes.append({"s": s, "val": arrondi5(derniere_charge * AFFUTAGE[s["type"]]),
+                               "hausse": None, "ref": None, "plafond": None, "ok": True,
+                               "prec": derniere_charge})
+            continue
         dimanche = s["lundi"] + timedelta(days=6)
         debut_30 = dimanche - timedelta(days=30)
         refs = [mesure(du, km) for (jj, du, km) in histo if debut_30 <= jj < s["lundi"]]
@@ -168,17 +176,19 @@ def commande(e):
         lundi_plan = lundi(date_plan)
         semaines_ok = sorted([lu for lu in longues if lu < lundi_plan
                               and lu not in semaines_course], reverse=True)[:4]
-        if not semaines_ok:
+        debute = niveau == "debutant" and not acts
+        if not semaines_ok and not debute:
             raise DonneeManquante("Aucune sortie hors course avant la date du plan : "
                                   "départ incalculable (05.12).")
         vals = [longues[lu] for lu in sorted(semaines_ok)]
-        depart = arrondi1(mediane(vals))
-        src_depart = (f"médiane des {len(vals)} dernières semaines courues sans course, "
+        depart = DEPART_DEBUTANT if debute else arrondi1(mediane(vals))
+        src_depart = "débutant qui ne court pas encore, course-marche" if debute else (f"médiane des {len(vals)} dernières semaines courues sans course, "
                       f"au {fmt_date(date_plan)} : " + " / ".join(fmt_duree(v) for v in vals))
-        sautees = [lu for lu in sorted(semaines_course) if min(semaines_ok) < lu < lundi_plan]
+        sautees = [lu for lu in sorted(semaines_course) if not debute
+                   and min(semaines_ok) < lu < lundi_plan]
         if sautees:
             src_depart += " ; semaine de course sautée : " + ", ".join(fmt_date(x) for x in sautees)
-        if len(vals) < 4:
+        if len(vals) < 4 and not debute:
             r.signaux.append(f"Départ sur {len(vals)} semaine(s) seulement : moins de 4 "
                              "semaines courues sans course dans les 6 semaines de données "
                              "(05, règle 12).")
@@ -198,7 +208,7 @@ def commande(e):
               f"milieu de {fmt_duree(bas)}–{fmt_duree(haut)}, {ligne}, {NOMS_NIVEAUX[niveau]}, "
               "arrondi à 5 min inférieur")
     bornes = [(plancher5((bas + haut) / 2), "plafond 05.3", detail)]
-    if duree_course < 300:
+    if duree_course < 300 and (o["sport"] != "route" or o["distance_km"] > 25):      # Q150, Q222
         bornes.append((plancher5(0.75 * duree_course), "75 % de la course",
                        f"0,75 × {fmt_duree(duree_course)}, arrondi à 5 min inférieur"))
     if contrainte is not None:
@@ -240,7 +250,8 @@ def commande(e):
 
     for ln in lignes:
         s = ln["s"]
-        tete = f"Sem. {s['num']} (lun. {fmt_date(s['lundi'])}, bloc {s['bloc']}, {s['type']}) : "
+        tete = (f"Sem. {s['num']} (lun. {fmt_date(s['lundi'])}, "
+                + (f"bloc {s['bloc']}, " if s["bloc"] else "affûtage ") + f"{s['type']}) : ")
         if s["type"] == "charge":
             h = ln["hausse"]
             pct = 100 * h / ln["prec"] if ln["prec"] else 0
@@ -251,6 +262,9 @@ def commande(e):
                 r.signaux.append(f"Sem. {s['num']} : hausse forte de sortie longue "
                                  f"(+{h} min, +{pct:.0f} %) : aucune autre hausse forte cette "
                                  "semaine-là (03, règle 6).")
+        elif s["type"] in AFFUTAGE:
+            corps = (f"{fmt_duree(ln['val'])} ({AFFUTAGE[s['type']]:.0%} de "
+                     f"{fmt_duree(ln['prec'])}, arrondi à 5 min) (05, règle 1)").replace("%", " %")
         else:
             corps = (f"{fmt_duree(ln['val'])} (allégée : "
                      + ("maintenue" if allegee == "maintenue" else
@@ -261,6 +275,8 @@ def commande(e):
         if s["num"] in plafonnees:
             corps += " (plafonnée à 1,10 ×)"
         r.calculs.append(tete + corps)
+
+    r.calculs.append("Semaine de la course (A-1) : aucune sortie longue (05, règle 1).")
 
     # Signaux
     if plafonnees:
@@ -290,6 +306,7 @@ def commande(e):
     r.ligne = (
         f"Calcul de la sortie longue : départ {fmt_duree(depart)} ("
         + ("dernière sortie longue de la reprise" if depart_reprise is not None
+           else "débutant qui ne court pas encore" if not vals
            else f"médiane des {len(vals)} semaines au {fmt_date(date_plan)}")
         + f") · pic visé {fmt_duree(pic)} (borne : {borne}) · {n_ch} semaines de charge, "
         f"{n_al} allégées · + {x} min par semaine en moyenne, chaque hausse ≤ 1,10 ×{fin}."
