@@ -252,7 +252,8 @@ def reprise_a(e, c, cat, ke, r):
                 volume, note = plancher(borne), ", arrondi vers le bas (03, règle 2)"
         volumes.append(volume)
         s = {"nom": nom, "lundi": lun.isoformat(), "volume_min" if trail else "volume_km": volume, "pct": pct,
-             "sortie_longue_min": None, "ef": [], "seance_dure": None}
+             "sortie_longue_min": None, "ef": [], "footings": [], "seance_dure": None,
+             "plafond": plafond}
         texte = (f"{nom} (lun. {fmt_date(lun)}) : {'≤ ' if plafond else ''}{montre(volume)} "
                  f"({pct} % de {montre(v_ref)}{note})")
         if est_bloc1:
@@ -274,6 +275,7 @@ def reprise_a(e, c, cat, ke, r):
             n_f = min(len(footings), int(reste / total_f + 1e-9))
             footings = footings[:n_f]
             reste -= n_f * total_f
+            s["footings"] = [{"date": d.isoformat(), "minutes": regle["footings"]} for d in footings]
             texte += (f" ; {n_f} footing(s) de {regle['footings']} min : "
                       + ", ".join(fmt_date(d) for d in footings))
         jours = pas if i > 1 else sorted(pas + [j_sl])

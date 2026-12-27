@@ -67,8 +67,8 @@ Référentiel : 04 (règles 6, 7), 03 (règles 1, 8, 10), 02 (règles 3 à 9), 0
 Référentiel : 01 (règles 3, 4, 8), 07 (règles 3, 6, 9), 04 (règle 8), 03 (règle 10).
 1. Grille co-construite : pour chaque jour, sport, qualité ou endurance, durée maximale, dans les contraintes. Débutant en course : 3 séances de course-marche par semaine par défaut ; 2 acceptées, avec une progression annoncée plus lente. Marathon ou trail : propose 4 sorties de course si les contraintes le permettent, 3 acceptées ; l'athlète qui en veut plus les a, en EF, budget de séances dures inchangé, volume ajouté soumis aux garde-fous (05, règle 11).
 2. Budget de séances dures selon le niveau (débutant : aucune pendant les 4–8 premières semaines), 48 h entre deux. Séance principale placée après un jour facile. Séance à la carte seulement si l'athlète y a droit (01, règle 8) ; sinon, dis « pas encore disponible » et à quelle condition elle le deviendra. Dès qu'elle peut s'ouvrir un jour (intermédiaire ou confirmé), réserve son créneau dans la grille et compte-le comme **jour dur** : les options Moyenne et Soutenue sont des séances dures.
-3. Renfo proposé : 2 séances par semaine en phase de base. Renfo jambes (lourd ou pliométrie) placé **le lendemain d'un jour dur, ou le même jour après lui** (07, règle 6) ; débutant en renfo : le lendemain. Jour dur = séance principale, créneau à la carte (même pas encore ouvert), course B ou C. Haut du corps et gainage : n'importe quel jour. Mobilité proposée, facultative.
-4. **Contrôle du renfo**, avant de présenter la grille : pour chaque renfo jambes, regarde la séance des 24 h suivantes. Jour dur le lendemain : déplace le renfo. Le message montre ce contrôle jour par jour (ex. « Renfo jambes mar → mer EF ✅ · Renfo jambes ven → sam EF ✅ »), jamais un « conforme » sans lui.
+3. Renfo proposé : 2 séances par semaine en phase de base. Renfo **lourd** des jambes et pliométrie : **le lendemain d'un jour dur, ou le même jour après lui** ; débutant en renfo : le lendemain. Autre renfo : n'importe quel jour (07, règle 6). Mobilité proposée, facultative.
+4. **Grille d'autocontrôle**, lignes G5 et G6 ([grille.md](grille.md)), avant de présenter la semaine-type ; montre le contrôle jour par jour.
 5. **Terrain et descente** (trail) : propose les valeurs par défaut de la catégorie, terrain de chaque qualité (04, règle 11) et rythme de la descente en EF (05, règle 10), puis montre la fourchette de 04, règle 8 ; un autre choix de l'athlète est noté comme préférence. Accidenté ou montagne : recommande au minimum la descente en EF.
 6. Sauvegarde : Plan (semaine-type, créneau à la carte compris), Athlète (préférences), « État du démarrage : 6/8 ».
 
@@ -96,13 +96,10 @@ Référentiel : 04 (règles 1 à 5, 7, 8, 11 à 13), 03 (règles 5, 8, 10, 11), 
 Référentiel : 01, 03 (règles 1, 2, 6, 8, 10, 11), 05, 07.
 1. Détaille le bloc 1 séance par séance, au format des noms Garmin (garmin.md), qualité principale et d'entretien. **Doses** : lance `calcul.py doses` (calculs.md) pour le bloc 1, montre ses Calculs et recopie sa Ligne carnet au Plan : chaque séance dure prend son format, son temps cumulé et sa récupération.
    **EF** : relance `calcul.py volume` avec `seances_dures` (durée totale des séances dures, semaine par semaine) ; chaque EF prend le jour et la durée qu'il donne. La Ligne carnet ne change pas.
-2. **Garde-fous** : lance `calcul.py garde-fous` (calculs.md) sur toutes les semaines du bloc construit, dernière semaine réelle comprise dans `activites` et reprise typée ; montre ses contrôles et corrige chaque ❌ avant la question. Passe ensuite les autres lignes du tableau du temps 2 (bilan.md), jour par jour.
-3. Sorties longues du bloc = série de `sortie-longue`. Un écart est une correction : ❓ avec la raison, avant d'écrire.
-4. **Contrôles que le script ne fait pas**, écrits dans le message semaine par semaine, chacun ✅ ou corrigé avant la question :
-   - **première descente en EF** : c'est une hausse forte, à compter avec celles du script (une au plus par semaine), et ≥ 48 h avant une séance dure (05, règle 10) ;
-   - **qualités** : chaque principale porte la qualité principale du bloc validée à l'étape 6, l'à la carte une autre qualité de la liste (01, règle 8), chacune sur le terrain de 04 (règle 11) ; une descente rapide n'est jamais proposée par défaut et compte comme séance dure.
-5. **Après une course récente**, les semaines de reprise se recopient de la ligne « Calcul de la reprise » : volume, sortie longue, EF, séance du retour de l'intensité.
-6. Validation de l'athlète. Sauvegarde : Plan (bloc en cours), « État du démarrage : 8/8 ».
+2. **Après une course récente**, les semaines de reprise se recopient de la ligne « Calcul de la reprise » : volume, sortie longue, EF, séance du retour de l'intensité.
+3. Qualités sur le terrain de 04 (règle 11) ; une descente rapide n'est jamais proposée par défaut.
+4. **Grille d'autocontrôle** ([grille.md](grille.md)) sur toutes les semaines du bloc, reprise comprise ; son message suit le tableau des séances.
+5. Validation de l'athlète. Sauvegarde : Plan (bloc en cours, ligne de la grille), « État du démarrage : 8/8 ».
 
 ## Étape 8/8 : « GO » et première semaine dans Garmin
 

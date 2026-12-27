@@ -83,6 +83,10 @@ _À éviter_ : cycle, mésocycle
 Grille co-construite qui fixe, par jour de la semaine, le type de séance (sport, qualité ou endurance, durée maximale).
 _À éviter_ : semaine modèle, routine
 
+**Grille d'autocontrôle** :
+Les douze contrôles que le coach passe avant de présenter un plan (bloc, reprise ou semaine) : charge, séances dures et renfo, conformité aux calculs, situation de l'athlète. Son résultat s'affiche dans le message ; un plan qui y échoue est corrigé avant d'être montré.
+_À éviter_ : grille (seul, ambigu avec la semaine-type et la grille de décision de récupération), checklist, garde-fous (une partie seulement de la grille)
+
 **Séance clé** :
 Séance qui appelle une analyse et un échange avec l'athlète : tout fractionné (y compris tempo et seuil), toute sortie longue, tout test (FTP, VMA), toute course.
 _À éviter_ : entraînement important, séance qualité
@@ -90,6 +94,10 @@ _À éviter_ : entraînement important, séance qualité
 **Séance dure** :
 Séance qui consomme le budget hebdomadaire d'intensité (course et vélo confondus) : fractionné (dont les répétitions en côte de plus de 15 s), tempo, seuil, test, course, descente rapide, et sortie longue contenant de l'allure spécifique ou de l'effort spécifique. La descente en EF n'en est pas une. Toute séance dure est une séance clé ; l'inverse est faux (une sortie longue en endurance est clé sans être dure).
 _À éviter_ : séance intense, séance de qualité
+
+**Renfo lourd** :
+Renforcement des jambes mené à 2 répétitions en réserve ou moins, avec barre, machine ou haltères à la maison. Le poids du corps loin de l'échec et la phase d'apprentissage n'en sont pas.
+_À éviter_ : renfo jambes (trop large)
 
 **Pic de sortie longue** :
 Sortie longue la plus longue que le plan vise pour un objectif, fixée d'après l'objectif et le niveau. Le plan y monte par des hausses régulières depuis le départ, chacune sous le plafond de 1,10 × ; s'il est impossible à atteindre sous ce plafond, c'est un signal du verdict.

@@ -22,6 +22,7 @@ import allures  # noqa: E402
 import decoupage  # noqa: E402
 import doses  # noqa: E402
 import garde_fous  # noqa: E402
+import grille  # noqa: E402
 import paliers  # noqa: E402
 import reprise  # noqa: E402
 import sortie_longue  # noqa: E402
@@ -33,6 +34,7 @@ COMMANDES = {
     "decoupage": decoupage.commande,
     "doses": doses.commande,
     "garde-fous": garde_fous.commande,
+    "grille": grille.commande,
     "paliers": paliers.commande,
     "reprise": reprise.commande,
     "sortie-longue": sortie_longue.commande,

@@ -1,4 +1,4 @@
-"""Test de bout en bout : les 9 sous-commandes en ligne de commande, sur un même athlète.
+"""Test de bout en bout : les 10 sous-commandes en ligne de commande, sur un même athlète.
 
 Semi couru en A le 22/11/2026, puis un marathon : la sortie de `reprise` nourrit la suite, comme
 le fait le coach.
@@ -11,13 +11,16 @@ import re
 import subprocess
 import sys
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
-from test_reprise import cas
 from pathlib import Path
+
+import test_grille
+from test_reprise import cas
 
 RACINE = Path(__file__).resolve().parents[2]
 SCRIPT = RACINE / "skill" / "coach" / "scripts" / "calcul.py"
-COMMANDES = {"allures", "decoupage", "doses", "garde-fous", "paliers", "reprise",
+COMMANDES = {"allures", "decoupage", "doses", "garde-fous", "grille", "paliers", "reprise",
              "sortie-longue", "volume", "zones"}
 
 
@@ -29,9 +32,10 @@ def lancer(commande, e, *options):
 class BoutEnBout(unittest.TestCase):
 
     def donnees(self, commande, e):
-        p = lancer(commande, e, "--json")
+        with ThreadPoolExecutor(2) as pool:         # les deux sorties en même temps
+            p, t = pool.map(lambda options: lancer(commande, e, *options), (("--json",), ()))
         self.assertEqual(p.returncode, 0, p.stderr.decode())
-        texte = lancer(commande, e).stdout.decode()
+        texte = t.stdout.decode()
         for titre in ("## Ligne carnet", "## Calculs", "## Signaux", "## Entrées"):
             self.assertIn(titre, texte)
         self.assertNotIn("None", texte)
@@ -90,12 +94,17 @@ class BoutEnBout(unittest.TestCase):
         self.donnees("zones", {"sport": "course", "source": "semi", "confiance": "elevee",
                                "lthr_bpm": 170})
 
+    def test_grille(self):
+        r = self.donnees("grille", test_grille.Reprise().reprise())
+        self.assertTrue(r["presentable"])
+        self.assertIn("Écris « grille » pour le détail.", r["message"])
+
     def test_erreurs(self):
         p = lancer("decoupage", {})
         self.assertEqual(p.returncode, 1)
         self.assertIn("ÉCHEC : Donnée manquante", p.stderr.decode())
 
-    def test_les_9_sous_commandes_sont_documentees(self):
+    def test_les_10_sous_commandes_sont_documentees(self):
         code = SCRIPT.read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r'^    "([a-z-]+)": ', code, re.M)), COMMANDES)
         doc = (RACINE / "skill" / "coach" / "references" / "calculs.md").read_text(encoding="utf-8")

@@ -98,6 +98,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Valeur par défaut** : une seule hausse **forte** par semaine (ex. ajouter une séance dure, monter le volume de plus de 10 %, monter la sortie longue de plus de 10 % ou de plus de 15 min). Les petites hausses (lignes droites, renfo d'apprentissage, + 5–10 % de volume, sortie longue + 10 % au plus **et** + 15 min au plus, Q148 du 28/11/2026) peuvent coexister avec elle.
   - **Dénivelé en trail** (QS48 du 26/12/2026) : une hausse de D+ hebdomadaire de plus de 15 % (haut du repère provisoire 10–15 %) est une hausse forte. Indice D, sans preuve.
   - **Référence des hausses** (QS29 du 26/12/2026) : la dernière semaine pleine, comme pour le garde-fou des 30 % (règle 2) : une semaine allégée, d'affûtage, de récupération ou de course A est remplacée par la dernière semaine pleine d'avant elle. Revenir à son volume après une semaine allégée n'est donc pas une hausse forte.
+  - **Débutant sous 30 min** (Q258 du 27/12/2026) : tant que la séance ne dépasse pas 30 min, l'allonger de 5 min au plus par semaine (règle 10) n'est pas une hausse forte de sortie longue. Le volume, en temps couru en course-marche, reste compté. Ex. 3 × 20 min → 3 × 25 min, temps couru +12 % : une seule hausse forte. Indice D, sans preuve.
   - **Dose des séances dures** (QD4 du 18/12/2026) : une hausse de dose de la règle 9 du fichier 01 (pas de 25 % au plus) est une petite hausse ; le premier bloc d'un nouveau palier, qui repart d'une dose de départ, n'est pas une hausse forte.
   - **Reprise après course** (Q157 du 28/11/2026) : avant le retour de l'intensité, les montées du tableau de reprise (fichier 06, règle 1) ne comptent pas comme hausses fortes ; la semaine du retour de l'intensité, l'intensité est la seule hausse forte, et la sortie longue, fixée par le tableau, ne se recompte pas ici (après un semi, la première, en R2, suit une semaine sans sortie longue ; QS32 du 26/12/2026) ; ensuite, la règle s'applique sans exception.
 - **Indice** : D — valeur de départ.
@@ -215,6 +216,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 | Hausse hebdomadaire par niveau | Indicateur, non bloquant : repères 10 / 15 / 20 % (17/11) |
 | Plafond sur 2 semaines | 30 % cumulés (garde-fou de prudence) |
 | Une hausse par semaine | Une seule hausse forte ; les petites coexistent (17/11) |
+| Débutant, séance de 30 min au plus | +5 min par semaine : pas une hausse forte de sortie longue ; temps couru compté (Q258, 27/12) |
 | Hausse de la charge RPE totale | Indicateur au bilan, alerte seulement avec un signal du fichier 08 (17/11) |
 | Affichage de l'ACWR | Masqué, ou affiché en descriptif seulement, sans alerte |
 | Recueil de la RPE de séance | Effort perçu saisi sur la montre, tous sports |
