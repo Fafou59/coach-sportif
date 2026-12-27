@@ -166,6 +166,7 @@ def commande(e):
         if a.get("course"):
             semaines_course.add(lu)
     types = lire_types(e)
+    debut = sl.donnees["debut"]                         # semaines à +5 min par séance (Q268)
 
     # 1. Départ (Q221)
     reference, arret = None, 0
@@ -200,12 +201,16 @@ def commande(e):
         arret, part_arret = lire_arret(reel, lundi_plan)
         if arret:
             avant = depart
-            depart *= part_arret
             if couru:
                 depart_couru *= part_arret
-            src = f"{pct(part_arret)} de la médiane, {arret} semaine(s) d'arrêt"
+            if not debut:
+                depart *= part_arret
+            src = (f"{pct(part_arret)} " + ("du temps couru" if debut else "de la médiane")
+                   + f", {arret} semaine(s) d'arrêt")
             texte += (f" ; {arret} semaine(s) sans course juste avant le plan → "
-                      f"{pct(part_arret)} de {u.fmt(avant)} (03, règle 8)")
+                      + (f"{pct(part_arret)} du temps couru ; sous 30 min, la durée des séances "
+                         "reste (03, règles 8 et 10)" if debut else
+                         f"{pct(part_arret)} de {u.fmt(avant)} (03, règle 8)"))
             if arret > 4:
                 r.signaux.append("Arrêt de plus de 4 semaines : sans intensité pendant 1–2 "
                                  "semaines (03, règle 8).")
@@ -270,15 +275,23 @@ def commande(e):
         return plan.get(lu, passe.get(lu))
 
     lignes, j, prec, prec_couru = [], 0, depart, depart_couru
+    base, j_base = depart, 0                            # la ligne repart de la fin du palier débutant
     au_plafond, cumules, tenues = [], [], []
     for s in st["semaines"]:
         num, longue = s["num"], serie_sl.get(s["num"])
         c = None
         if s["type"] == "charge":
             j += 1
-            v = max(u.arrondi(ligne_reguliere(depart, pic, j, n, apres_a)), u.plancher(prec))
-            note = "ligne régulière"
-            if not (apres_a and j == 1):
+            tient = u.depuis_min(longue + sum(min(longue, maxi.get(k, math.inf)) for k in autres))
+            if num in debut:
+                v = u.plancher(min(tient, pic, prec + sortie_longue.PAS_DEBUT * len(semaine_type)))
+                note = "+5 min au plus par séance jusqu'à 30 min"
+                base, j_base = v, j
+            else:
+                v = max(u.arrondi(ligne_reguliere(base, pic, j - j_base, n - j_base, apres_a)),
+                        u.plancher(prec))
+                note = "ligne régulière"
+            if num not in debut and not (apres_a and j == 1):
                 if v > HAUSSE * prec + 1e-9:
                     v, note = u.plancher(HAUSSE * prec), f"plafond 1,10 × {u.fmt(prec)}"
                     au_plafond.append(num)
@@ -287,7 +300,6 @@ def commande(e):
                     v, note = u.plancher(CUMUL * ref), f"garde-fou 1,30 × {u.fmt(ref)}"
                     cumules.append(num)
             # Tient dans les jours : aucune autre sortie au-delà de la sortie longue (Q228)
-            tient = u.depuis_min(longue + sum(min(longue, maxi.get(k, math.inf)) for k in autres))
             if v > tient + 1e-9:
                 v, note = u.plancher(tient), "ce qui tient dans les jours"
                 tenues.append(num)
@@ -339,7 +351,7 @@ def commande(e):
     pleines = [lu for lu in sorted(reel) if types.get(lu) not in SAUTEES]
     if not apres_a and not arret and pleines:
         ref, v1 = reel[pleines[-1]], charges[0]["v"]
-        if v1 > HAUSSE * ref + 1e-9:
+        if v1 > HAUSSE * ref + 1e-9 and charges[0]["s"]["num"] not in debut:
             r.signaux.append(f"Sem. 1 : {u.fmt(v1)}, +{100 * (v1 / ref - 1):.0f} % face à la dernière "
                              f"semaine courue ({u.fmt(ref)}) : c'est la hausse forte de la semaine "
                              "(03, règle 6).")

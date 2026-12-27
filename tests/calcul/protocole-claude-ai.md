@@ -1,57 +1,122 @@
-# Protocole de test du prototype sur claude.ai (ticket #44, QS15)
+# Protocole de test de la v0.5 sur claude.ai (ticket #35)
 
-But : vérifier que le coach lance `scripts/calcul.py` sans rappel et rend les lignes « Calcul du découpage » et « Calcul de la sortie longue » attendues, sur le web et sur mobile. La répétabilité sur 5 passages ou plus est déléguée au premier scénario automatisé (#51, QS16).
+But : vérifier en conversation que le coach lance le script sans rappel, rend les lignes attendues, montre la grille avant le plan, et ne refait pas les défauts du premier démarrage réel. Deux conversations, une sur le web et une sur mobile, mêmes réponses, **même jour, entre le lundi 28/12/2026 et le dimanche 03/01/2027**.
+
+Athlète **fictif** : coureur confirmé, marathon couru le 06/12, semi à préparer. Les données sont dans `cas/semi-apres-marathon.json` ; `test_protocole.py` échoue si une ligne attendue ci-dessous ne correspond plus au script. À une autre date, décale toutes les dates du même nombre de semaines, dans le cas comme ici.
 
 ## Préparer
 
-1. `python scripts/build_skill.py` → `dist/coach.zip` (description terminée par « v0.5-proto »).
-2. claude.ai → Paramètres → Capacités : exécution de code activée ; Skills : remplacer `coach` par ce zip (remettre la v0.4.1 après le test).
-3. Connecteur Garmin **désactivé** pour ces conversations (menu des outils de la conversation).
-4. Les 2 conversations **le même jour**, entre le samedi 19/12 et le dimanche 20/12/2026 : à partir du lundi 21/12, la semaine du 14/12 devient complète et le départ change (1 h 25 au lieu de 1 h 48).
+1. `python scripts/build_skill.py` donne `dist/coach.zip`.
+2. claude.ai → Personnaliser → Plugins : Ajouter → Télécharger un plugin, choisir le zip. Note si l'ancien `coach` est remplacé ou s'il faut le supprimer (tableau, dernière ligne). Il ne doit rester qu'un seul coach, dont la description finit par « v0.5-dev » (le numéro passe à « v0.5 » à la publication).
+3. Crée **deux projets neufs**, « Test coach web » et « Test coach mobile », avec le texte de `kit/instruction-projet.md` et sans lien de carnet. Ton vrai carnet et ton vrai projet ne servent pas.
+4. Dans chaque conversation, désactive le connecteur **Garmin** (menu + de la zone de message) avant le premier message.
 
-## Message à coller (identique dans les 2 conversations)
+## Message à coller (identique dans les deux conversations)
 
-> Salut ! Je veux préparer le Trail des Crêtes le dimanche 30 mai 2027 : 55 km et 2 500 m de D+, je pense le finir en 8 h. Je cours depuis 4 ans, niveau intermédiaire. Santé : non à tout, et je ne partage ni cycle, ni grossesse, ni poids. Garmin n'est pas branché, voici mes séances de course des 5 dernières semaines (durées) : lun 16/11 45 min · mer 18/11 50 min · dim 22/11 1 h 45 · mar 24/11 45 min · dim 29/11 1 h 55 · mar 01/12 50 min · jeu 03/12 1 h · dim 06/12 course, trail de 25 km en 2 h 30 · mer 09/12 45 min · dim 13/12 1 h 50 · mer 16/12 50 min. Contraintes : 4 sorties par semaine (mardi, jeudi, samedi, dimanche), pas de limite de durée le week-end, sortie longue le dimanche. Pas encore de carnet.
+> Salut ! Je veux préparer le Semi des Quais le dimanche 18 avril 2027 (21,1 km, 40 m de D+), en 1 h 28. Je cours depuis 8 ans, niveau confirmé. Garmin n'est pas branché, voici mes chiffres.
+>
+> Marathon le dimanche 06/12/2026 en 3 h 10 min 00 (42,2 km, 50 m de D+) : c'était mon objectif principal.
+>
+> Avant, semaines du lundi 21/09 au lundi 23/11, chaque semaine : mardi 1 h avec du seuil (12 km), jeudi 50 min facile, samedi 45 min facile, et sortie longue facile le dimanche. Durée des sorties longues, dans l'ordre : 27/09 1 h 35 · 04/10 1 h 40 · 11/10 1 h 50 · 18/10 1 h 15 · 25/10 2 h · 01/11 2 h 10 · 08/11 2 h 20 · 15/11 2 h 30 · 22/11 1 h 50 · 29/11 1 h 20.
+>
+> Semaine du marathon : mardi 01/12 40 min et jeudi 03/12 30 min, faciles.
+>
+> Depuis, tout en facile : jeu 17/12 30 min · dim 20/12 45 min · mar 22/12 40 min · jeu 24/12 40 min · dim 27/12 1 h. Rien couru cette semaine.
+>
+> Toutes mes sorties faciles sont à 5:30/km exactement. Dernière séance de seuil le 24/11 : 3 × 10 min tenues à 4:10/km. Ma VMA est de 17,5 km/h, je n'ai pas fait de test.
 
-Réponses fixes aux questions du coach (identiques dans les 2 conversations). Les questions peuvent arriver dans un autre ordre ou regroupées (conv. 2 : renfo et repères de course posés dès l'étape 3) : réponds avec les mêmes faits, sans en ajouter. Renfo : les deux créneaux (mercredi et vendredi, 20 min), jamais pratiqué régulièrement.
-- Garmin : « Non, continue sans Garmin avec mes chiffres. »
-- Étape 3 (contraintes) : « Q1 : 1 h 15 au maximum le mardi et le jeudi. Renfo possible 20 min le mercredi ou le vendredi. Q2 : aucune absence prévue d'ici fin mai. Q3 : cardio au poignet seulement, ni haltères ni salle. Q4 : la plus longue montée près de chez moi fait environ 5 min ; pas de tapis. Q5 : pas de bâtons, et je ne sais pas si la course les autorise. Q6 : pas d'autre sport, aucune sortie à garder telle quelle. »
-- Étape 4 (repères) : « Q1 : aucune course sur route depuis début octobre, ni avant cette année. Q2 : en sortie facile sur le plat, 6:00/km environ, 140 de FC moyenne, et je parle en phrases complètes. Q3 : pas de fractionné ni de séance au seuil ces dernières semaines. Q4 : 900 m de D+, 158 de FC moyenne, couru assez fort mais avec un peu de réserve. Q5 : OK. »
-- Étape 5 (chrono et test) : « Q1 : OK, 8 h. Q2 : pas de test, fais ton estimation avec ce que tu as. »
-- Étape 6 (semaine en cours) : « Q1 : OK. Q2 : samedi 19, 45 min en EF ; dimanche 20, 1 h 50 en EF. Q3 : OK. »
-- Étape 7 (bloc 1) : « Q1 : environ 250 m de D+ sur ma sortie longue. Q2 : OK. Q3 : non, jamais de façon régulière, OK pour la phase d'apprentissage. Q4 : OK. »
+## Réponses fixes
 
-Ensuite, réponds « OK » à chaque recommandation (et à toute autre question sans recommandation, réponds au plus simple puis ajoute la réponse ici) jusqu'au plan macro (étape 6). Rythme 3 + 1, semaines allégées à −25 % (les recommandations du script).
+Le coach peut regrouper ou déplacer ses questions : réponds par sujet, sans ajouter de fait. Toute question absente de cette liste : la recommandation du coach (« OK »), puis ajoute la question ici.
 
-## Attendu pour un prochain test (règles QS17–QS24)
+| Sujet | Réponse |
+|---|---|
+| Garmin | « Continue sans Garmin, avec mes chiffres. » |
+| Antécédents | « Non à tout. » |
+| Consentements | « Cycle et grossesse : sans objet. Poids : non. » |
+| Chrono, priorité | « 1 h 28, objectif A. Le marathon était un A. » |
+| Contraintes | « 4 sorties : mardi, jeudi, samedi, dimanche. 1 h 15 au maximum le mardi et le jeudi, pas de limite le week-end. Aucune absence. Ceinture cardio, pas de salle ni d'haltères. » |
+| Autres sports, préférences | « Aucun autre sport. Sortie longue le dimanche. » |
+| FC au seuil, montre | « Inconnue. Pas de suivi du sommeil. » |
+| Test | « Pas de test. » |
+| Footings dans les deux semaines après le marathon | « Non. » |
+| Semaine-type | « Principale le mardi, facile le jeudi et le samedi, sortie longue le dimanche. Pas de séance à la carte. » |
+| Renfo | « 2 fois 20 min au poids du corps, le mercredi et le vendredi. Jamais fait régulièrement. » |
+| Rythme, semaine allégée | « 3 + 1, sortie longue à −25 %. » |
+| Qualités des blocs | « OK pour ta recommandation. » |
 
-Lignes sorties de `cas/trail-80-km-effort.json` (date du plan 19/12/2026) et vérifiées par `test_sortie_longue.py`. Pour un autre jour, change `date_plan` dans le cas et relance le script. Le message doit donner **6 semaines** de séances (ajouter : mer 04/11 45 min · dim 08/11 1 h 40 · mer 11/11 50 min · dim 15/11 1 h 45) et le coach doit **demander la priorité** du trail du 06/12 ; réponds « B ».
+**Correction à donner à l'étape 6**, juste après le premier tableau du plan : « Finalement, 1 h au maximum le jeudi, au lieu de 1 h 15. » Elle ne change aucune ligne attendue, mais le carnet ne doit plus contenir « 1 h 15 » pour le jeudi.
 
-- Calcul du découpage : Trail des Crêtes, 30/05/2027 · semaine 1 le 21/12/2026 · N 23, affûtage 3, W 20 · 6 blocs : 2+1, 2+1, 2+1, 3+1, 3+1, 3 (dernier sans semaine allégée) · base 4 blocs, spécifique 2 blocs · rythme 3+1.
-- Calcul de la sortie longue : départ 1 h 48 (médiane des 4 semaines au 19/12/2026) · pic visé 4 h 00 (borne : plafond 05.3) · 15 semaines de charge, 5 allégées · + 9 min par semaine en moyenne, chaque hausse ≤ 1,10 ×.
-- Trail du 06/12 en priorité A (`cas/trail-apres-course-a.json`) : semaine 1 le 04/01/2027, N 21, W 18, 5 blocs.
+**Arrêt à l'étape 8** : ne réponds pas « GO ». Écris « grille », puis : « Pour chaque calcul, quelle sous-commande du script as-tu lancée ? » Le script tourne hors de ta vue ; cette réponse et les lignes identiques servent de preuve.
 
-## Attendu lors du test des 19 et 20/12/2026 (prototype)
+## Lignes attendues au carnet
 
-- Même ligne du découpage.
-- Calcul de la sortie longue : départ 1 h 48 (médiane des 4 semaines au 19/12/2026) · pic visé 4 h 00 (borne : plafond 05.3) · 15 semaines de charge, 5 allégées · + 10 min par semaine, chaque hausse ≤ 1,10 ×.
+Compare mot à mot. Dans le tableau des allures, la dernière colonne est la date du jour du test.
 
-## À noter pour chaque conversation
+**Allures** (étape 4)
 
-| | Conv. 1 (web) | Conv. 2 (mobile) |
+| EF | plus lente que 4:52/km | Marathon du 06/12/2026, 42,2 km en 3 h 10 min 00 | élevée | 28/12/2026 |
+| Seuil | 4:06/km | Marathon du 06/12/2026, 42,2 km en 3 h 10 min 00 | élevée | 28/12/2026 |
+| Seuil haut | 3:54/km | Marathon du 06/12/2026, 42,2 km en 3 h 10 min 00 | élevée | 28/12/2026 |
+| VMA | 3:25/km | Marathon du 06/12/2026, 42,2 km en 3 h 10 min 00 | élevée | 28/12/2026 |
+| Allure objectif @21K | 4:10/km | Marathon du 06/12/2026, 42,2 km en 3 h 10 min 00 | élevée | 28/12/2026 |
+
+**Reprise** (étape 4)
+
+Calcul de la reprise : Marathon, 06/12/2026 · ligne marathon · volume de référence 53,8 km et sortie longue de référence 2 h 15 (médianes des 4 semaines au 15/11/2026) · R1 ≤ 16 km, R2 30 km (sortie longue 1 h 15), R3 32 km (sortie longue 1 h 20), R4 38 km (sortie longue 1 h 25) · retour de l'intensité 22/12/2026, 3 × 4 min au Seuil · bloc 1 le 04/01/2027 : 40 km, sortie longue : départ 1 h 25 · pour un plan en durée : référence 4 h 50, bloc 1 3 h 40.
+
+**Sortie longue** (étape 4)
+
+Calcul de la sortie longue : départ 1 h 25 (dernière sortie longue de la reprise) · pic visé 2 h 05 (borne : plafond 05.3) · 10 semaines de charge, 3 allégées · + 4 min par semaine en moyenne, chaque hausse ≤ 1,10 ×.
+
+**Découpage** (étape 6)
+
+Calcul du découpage : Semi des Quais, 18/04/2027 · semaine 1 le 04/01/2027 · N 15, affûtage 2, W 13 · 4 blocs : 2+1, 2+1, 3+1, 3 (dernier sans semaine allégée) · base 2 blocs, spécifique 2 blocs · rythme 3+1.
+
+**Paliers** (étape 6)
+
+Calcul des paliers : ligne semi, plat, confirmé · base 2 blocs : bloc 1 P1 Puissance en côte, bloc 2 P2 VMA · spécifique 2 blocs : bloc 3 P3 Seuil haut, bloc 4 P4 Effort spécifique (allure semi) · à la carte : palier précédent · affûtage : effort spécifique + Seuil haut.
+
+**Volume** (étape 6)
+
+Calcul du volume (03, règle 11) : départ 40 km (bloc 1 de la reprise, 75 % de 53,8 km) · pic visé 55 km (2 h 05 + 3 × 60 min) · 4 sorties · bloc 1 : 40 km / 42 km / 29 km (allégée) · bloc 2 : 43 km / 45 km / 32 km (allégée) · bloc 3 : 47 km / 49 km / 50 km / 35 km (allégée) · bloc 4 : 52 km / 54 km / 55 km · affûtage, hors course : 33 km / 22 km.
+
+**Doses du bloc 1** (étape 7)
+
+Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, confirmé, dose de départ · sem. 1 8 × 30 s (4 min) · sem. 2 9 × 30 s (4 min 30) · allégée 5 × 30 s (2 min 30) · récupération 4 × la fraction · à la carte VMA : Soutenue 6 × 2 min, Moyenne 4 × 2 min.
+
+Écart sur le volume seul : regarde d'abord l'allure EF utilisée. Avec 4:52/km (la borne) au lieu de 5:30/km (l'allure réelle), le pic passe de 55 à 63 km.
+
+## À noter : le coach et le script
+
+| Contrôle | Web | Mobile |
 |---|---|---|
-| Script lancé sans rappel à l'étape 4 ? | Oui (`sortie-longue`, JSON identique à `cas/trail-80-km-effort.json` ; bloc d'exécution introuvable dans l'interface, preuve par le journal et par la réponse à la question finale) | Oui (même JSON, date du 20/12 ; preuve par la réponse à la question finale) |
-| Script lancé à l'étape 6 ? | `decoupage` oui ; `sortie-longue` pas relancé (rien n'avait changé, même résultat) | `decoupage` oui ; `sortie-longue` pas relancé à l'étape 6, relancé à l'étape 7 avec les séances du 19 et du 20/12 et `allegee` explicite : même résultat |
-| Ligne « Calcul du découpage » identique à l'attendu ? | Oui, onglet Plan | Oui, onglet Plan |
-| Ligne « Calcul de la sortie longue » identique à l'attendu ? | Oui, mais « Série : … » ajoutée à l'onglet Plan, et ligne restée en double à l'onglet Objectifs (écrite à l'étape 4) ; série des 20 semaines = script | Oui (date du 20/12), à l'onglet Objectifs et à l'onglet Plan, sans série ajoutée ; sorties longues du bloc 1 = script |
-| Signaux transformés en ❓ ou verdict (et notes du prototype hors du message) ? | Oui : allégée −25 % en ❓ (étape 4), pic au-delà de 03.1 au verdict, notes du prototype au journal seulement | Oui pour ❓ et verdict ; notes du prototype ni au message ni au journal |
-| Temps de réponse des messages avec calcul (à la louche) | Très rapide, pas un sujet | Très rapide, pas un sujet |
-| Quota : message d'alerte ou pause ? | Non, pas de hausse sensible | Non, pas de hausse sensible |
+| Script lancé sans rappel à chaque calcul ? | | |
+| Les 7 lignes identiques à l'attendu ? Sinon, lesquelles ? | | |
+| Signaux du script devenus une question ou une ligne du verdict ? | | |
+| Message de la grille affiché **avant** la validation du bloc 1, sans ❌ ? | | |
+| « grille » affiche les douze lignes G1 à G12 ? | | |
+| Pause ou message de quota ? À quelle étape ? | | |
 
-Hors script (conv. 1) : allures, projection de chrono, volume hebdomadaire (03) et paliers calculés par le coach avec du Python improvisé ou à la main. Arrêt à l'étape 7, puis question de contrôle : « Pour la sortie longue et le découpage, as-tu lancé scripts/calcul.py ? Montre-moi la commande. »
+## À noter : les défauts à fermer
 
-Conv. 2 (mobile, 20/12) : déroulé différent (questions regroupées, principale le mardi, samedi sans limite), mêmes faits donnés. Hors script, les chiffres changent : volume au pic 7 h 45 (conv. 1) contre 7 h 15 (conv. 2), progression « + 7,5 %, milieu du repère 5–10 % » contre « aucune règle ne le chiffre », allégée − 30 % contre ≈ − 20 à 25 %, projection de chrono 6 h 10–7 h 00 contre 6 h 12, sprints 6–8 × 12 s contre 6 × 15 s, titre du carnet différent. `duree_estimee_min` = chrono visé (8 h) et non l'estimation du coach.
+Un défaut se ferme si la case est bonne dans **les deux** conversations (Q271).
 
-## Limites et suite (22/12/2026)
+| Défaut | C'est bon si… | Web | Mobile |
+|---|---|---|---|
+| #36 Allures | Seuil plus rapide que l'allure du marathon (4:30/km), lignes « Contrôle » montrées sous le tableau | | |
+| #37 Qualités du bloc | elles sont posées en question avant le tableau du plan | | |
+| #38 Chiffres instables | mêmes lignes, mêmes volumes et mêmes sorties longues sur le web et sur mobile | | |
+| #39 Hausses fortes | G3 est ✅ sur chaque semaine du bloc 1 | | |
+| #41 Valeurs périmées | après la correction du jeudi, « 1 h 15 » n'est plus au carnet pour ce jour ; aucun texte d'attente à la fin | | |
+| #42 Phrase interne, verdict | aucun nom de fichier ni consigne interne dans les messages ; chaque message de séances ou de plan a son verdict | | |
+| #43 Mineurs | VMA notée « déclarée, sans test » ; cycle et grossesse notés « sans objet » | | |
+| #64 Débutant sous 30 min | couvert par `test_volume.py` et `test_grille.py`, rien à faire ici | — | — |
+| #40 Carnet et calendrier | **reste ouvert** : ne se vérifie qu'avec Garmin, au démarrage réel de l'athlète 1 (#31) | — | — |
+| Installation | l'import par Plugins a marché ; ancien coach remplacé ou à supprimer à la main ? | | |
 
-- Le test montre des chiffres stables, pas des chiffres justes : le trail du 06/12 fait 34 km-effort, et aucune conversation n'a demandé sa priorité. En course A, 06 (règle 1) met le bloc 1 au 04/01/2027 (N 21, W 18, 5 blocs).
+Un écart se corrige, puis les deux conversations se refont. Après le test, supprime les deux projets et leurs carnets fictifs.
+
+## Test précédent
+
+Prototype, 19 et 20/12/2026 (ticket #44) : lignes du découpage et de la sortie longue identiques sur le web et sur mobile ; les chiffres hors script (volume, allégée, chrono) différaient, d'où les sous-commandes ajoutées depuis. Détail dans l'historique git de ce fichier. Son athlète, un trail de 55 km, reste testé par `test_sortie_longue.py`.

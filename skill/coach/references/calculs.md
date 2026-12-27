@@ -132,6 +132,7 @@ Les champs de `decoupage`, plus :
 | `niveau` | `debutant`, `intermediaire` ou `confirme` | Athlète |
 | `objectif_a.duree_estimee_min` | durée de course, en min : chrono visé validé par l'athlète, sinon ton estimation | Objectifs |
 | `activites` | chaque séance de course des **6 semaines** avant `date_plan` : `date`, `duree_min`, `distance_km` (route), `facile` = `true` pour une sortie facile, et pour une course `course` = sa priorité (`A`, `B` ou `C`) | Garmin, `get_activities_by_date` |
+| `activites[].temps_couru_min` | débutant : temps couru de chaque séance, égal à la durée s'il court sans marcher ; sous 30 min, déclenche les + 5 min par semaine | Garmin, ou réponse de l'athlète |
 | `contrainte_weekend_min` | durée maximale du week-end, si l'athlète en a une | Athlète, contraintes |
 | `allegee` | `-25%` (par défaut) ou `maintenue` | choix de l'athlète |
 | `allure_ef_s_km` | route : allure EF, en secondes par km ; sans elle, le script prend la médiane des sorties `facile` ; l'une des deux est exigée de plus de 25 km au marathon | Repères |
@@ -161,7 +162,7 @@ Les champs de `sortie-longue`, plus :
 | `semaine_type` | rôle de chaque jour de course, comme pour `reprise` ; fixe le nombre de sorties | Plan, Semaine-type |
 | `duree_max_min` | durée maximale par jour de course, ex. `{"mardi": 60}` ; le jour de la sortie longue reste dans `contrainte_weekend_min` | Athlète, contraintes |
 | `volume_max` | seulement si l'athlète demande moins de volume : `{"min": 240}` ou, sur route, `{"km": 40}` | réponse de l'athlète |
-| `activites[].temps_couru_min` | course-marche : temps couru de chaque séance ; le plan passe alors en durée | Garmin |
+| `activites[].temps_couru_min` | débutant, comme pour `sortie-longue` ; le plan passe alors en durée | Garmin, ou réponse de l'athlète |
 | `tient_12_min` | course-marche : `true` si l'athlète court 12 min sans s'arrêter, sinon `false` ; exigé d'un débutant qui ne court pas encore | réponse à la ❓ (demarrage.md, étape 6) |
 | `types_semaines` | comme pour `garde-fous` | Plan |
 | `volume_reference_km` et `volume_bloc1_km` (ou `_min`) | exigés après une course A, dans l'unité du nouveau plan : km sur route, min en trail et en course-marche (avec `temps_couru_depart_min` : temps couru de la dernière semaine de reprise) | ligne « Calcul de la reprise » |

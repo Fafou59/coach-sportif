@@ -76,7 +76,7 @@ Demande « pourquoi ? » pour avoir l'étude derrière un conseil.
 | Perte de poids non voulue | |
 | Blessures osseuses répétées | |
 
-## Consentements (bloc 🔒 ; « OK » = accord pour toutes les données listées ; sans réponse, rien n'est lu)
+## Consentements (bloc 🔒 ; « OK » = accord pour toutes les données listées ; « sans objet » seulement si l'athlète l'a répondu ; sans réponse, rien n'est lu)
 | Donnée | Accord | Date | Retrait le |
 |---|---|---|---|
 | Cycle menstruel | oui / non / sans objet | | |

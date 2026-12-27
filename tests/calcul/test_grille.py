@@ -479,17 +479,20 @@ class PlansCalcules(unittest.TestCase):
         "ultra": ("confirme", {"sport": "trail", "distance_km": 80, "d_plus_m": 4000,
                                "duree_estimee_min": 780, "montees_min": [60, 50]}),
         "débutant": ("debutant", {"sport": "route", "distance_km": 10, "d_plus_m": 0,
-                                  "duree_estimee_min": 70})}
+                                  "duree_estimee_min": 70}),
+        "débutant sous 30 min": ("debutant", {"sport": "route", "distance_km": 5, "d_plus_m": 0,
+                                              "duree_estimee_min": 40})}
 
     def plan(self, niveau, objectif):
         deb = niveau == "debutant"
+        court = deb and objectif["distance_km"] == 5                    # 3 × 20 min (Q268)
         acts = []
         for n in range(6):
             lu = date(2026, 11, 9) + timedelta(days=7 * n)
-            for j, m in ((1, 30), (3, 30), (6, 30)) if deb else ((1, 60), (3, 60), (5, 60), (6, 100)):
+            for j, m in [(j, 20 if court else 30) for j in (1, 3, 6)] if deb else ((1, 60), (3, 60), (5, 60), (6, 100)):
                 acts.append({"date": (lu + timedelta(days=j)).isoformat(), "duree_min": m,
                              "distance_km": m / 6, "dure": False, "facile": True, "d_plus_m": 100,
-                             **({"temps_couru_min": 18} if deb else {})})
+                             **({"temps_couru_min": 8 if court else 18} if deb else {})})
         st = {"mardi": "principale", "jeudi": "ef", "dimanche": "sortie_longue"}
         if not deb:
             st["samedi"] = "ef"
@@ -545,7 +548,8 @@ class PlansCalcules(unittest.TestCase):
                               "terrain": objectif["sport"], "activites": plan["activites"],
                               "semaines": construites, "plan": p, "renfo": [],
                               "contraintes": {"jours": OUVERT, "absences": []}})
-                for k in ("G7", "G8", "G9"):
+                premier = ("G1", "G2", "G3") if nom.endswith("30 min") and bloc == 1 else ()
+                for k in premier + ("G7", "G8", "G9"):
                     self.assertEqual(statuts(r)[k], "✅", f"{nom}, bloc {bloc}, {texte(r, k)}")
 
 

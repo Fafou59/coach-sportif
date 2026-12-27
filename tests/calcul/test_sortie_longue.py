@@ -50,7 +50,7 @@ class Trail80KmEffort(unittest.TestCase):
                                    215, 220, 230, 240])
 
     def test_lignes_attendues(self):
-        # recopiées dans protocole-claude-ai.md
+        # attendues lors du test du prototype sur claude.ai (#44)
         self.assertEqual(decouper(cas("trail-80-km-effort"))[1].ligne, LIGNE_DECOUPAGE)
         self.assertEqual(self.r.ligne, LIGNE_SORTIE_LONGUE)
 

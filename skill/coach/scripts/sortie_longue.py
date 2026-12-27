@@ -31,6 +31,7 @@ MARATHON_KM = 42.2                         # au-delà, la route suit les lignes 
 AFFUTAGE = {"A-3": 0.80, "A-2": 0.60}      # part de la dernière sortie longue de charge (Q227)
 DEPART_DEBUTANT = 30                       # min, débutant qui ne court pas encore (Q221)
 DEPART_MINI = 30                           # min, après un arrêt (Q242)
+SEUIL_DEBUT, PAS_DEBUT = 30, 5             # min, débutant en course-marche (03, règle 10 ; Q268)
 
 
 def ligne_05_3(o, duree_course):
@@ -87,17 +88,18 @@ def en_km(minutes, allure_ef):
     return minutes * 60 / allure_ef
 
 
-def serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef):
+def serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef, course_marche=False):
     """Construit la série semaine par semaine ; renvoie (lignes, semaines plafonnées).
 
     Semaine de charge j : valeur de la ligne régulière du départ au pic, arrondie à 5 min
     (05, règle 1). Une valeur au-delà de 1,10 × est ramenée au plafond, qui prime.
     `histo` : (jour, durée, km). `allure_ef` (s/km) : plafond contrôlé en distance (05,
-    règle 2) ; None : en durée.
+    règle 2) ; None : en durée. `course_marche` : sous 30 min, +5 min par semaine de charge sans
+    plafond (03, règle 10 ; Q268), puis la ligne régulière repart de la séance atteinte.
     """
     lignes, echecs = [], []
     derniere_charge = depart
-    j = 0
+    j, base, j_base = 0, depart, 0
     planifiees = []  # (dimanche, durée)
     mesure = (lambda du, km: km) if allure_ef else (lambda du, km: du)
     for s in semaines:
@@ -113,9 +115,15 @@ def serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef):
         refs += [mesure(d, en_km(d, allure_ef) if allure_ef else None)
                  for (jj, d) in planifiees if jj >= debut_30]
         ref = max(refs) if refs else None
-        if s["type"] == "charge":
+        debut = course_marche and s["type"] == "charge" and derniere_charge < min(SEUIL_DEBUT, pic)
+        if debut:
             j += 1
-            val = pic if j >= i_pic or pic <= depart else arrondi5(depart + (pic - depart) * j / i_pic)
+            val = min(SEUIL_DEBUT, derniere_charge + PAS_DEBUT, pic)
+            base, j_base, ref = val, j, None
+        elif s["type"] == "charge":
+            j += 1
+            val = pic if j >= i_pic or pic <= depart else arrondi5(
+                base + (pic - base) * (j - j_base) / (i_pic - j_base))
             if pic > depart:
                 val = max(val, derniere_charge)
         else:
@@ -134,7 +142,8 @@ def serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef):
         if s["type"] == "charge":
             hausse = val - derniere_charge
         lignes.append({"s": s, "val": val, "hausse": hausse, "ref": ref,
-                       "plafond": plafond, "ok": ok, "prec": derniere_charge})
+                       "plafond": plafond, "ok": ok, "prec": derniere_charge,
+                       "debut": debut})
         planifiees.append((dimanche, val))
         if s["type"] == "charge":
             derniere_charge = val
@@ -223,10 +232,10 @@ def commande(e):
         n_arret, part = arret([lu for lu in longues if lu < lundi_plan], lundi_plan) if vals else (0, 1)
         if n_arret:
             habituelle = depart
-            depart = max(DEPART_MINI, arrondi5(part * mediane(vals)))
+            depart = min(habituelle, max(DEPART_MINI, arrondi5(part * mediane(vals))))
             src_depart += (f" ; {n_arret} semaine(s) sans course juste avant le plan → "
                            f"{part:.0%} de {fmt_duree(habituelle)}, arrondi à 5 min, 30 min au "
-                           "moins").replace("%", " %")
+                           "moins sans dépasser l'habituelle").replace("%", " %")
             debut_30 = s1 + timedelta(days=6 - 30)
             if not any(jj >= debut_30 for jj, _, _ in histo):
                 histo.append((s1 - timedelta(days=1), float(depart),
@@ -288,7 +297,20 @@ def commande(e):
     if au_pic == 2:
         r.calculs.append("Marathon : 2 sorties au pic, dans les 2 dernières semaines de charge "
                          "(05, règle 3).")
-    lignes, plafonnees = serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef)
+    course_marche = (niveau == "debutant" and depart_reprise is None and bool(acts)
+                     and all(a.get("temps_couru_min") is not None for a in acts))
+    lignes, plafonnees = serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef,
+                               course_marche)
+    debut = [ln["s"]["num"] for ln in lignes if ln.get("debut")]
+    if debut:
+        r.calculs.append("Débutant sous 30 min : +5 min par semaine de charge jusqu'à 30 min, sans "
+                         "plafond 1,10 × ; le temps ajouté est surtout de la marche (sem. "
+                         + ", ".join(map(str, debut)) + ") ; la ligne régulière repart de là "
+                         "(03, règle 10).")
+    elif niveau == "debutant" and acts and not course_marche and depart < SEUIL_DEBUT:
+        r.signaux.append("Débutant sous 30 min sans temps_couru_min sur chaque séance : +10 % au plus "
+                         "au lieu de +5 min par semaine. Donne-le, égal à la durée s'il court sans "
+                         "marcher (03, règle 10).")
     atteint = max(ln["val"] for ln in lignes)
     inatteignable = atteint < pic
     r.calculs.append(f"Plafond 1,10 × la plus longue séance des 30 derniers jours, contrôlé "
@@ -301,9 +323,9 @@ def commande(e):
         if s["type"] == "charge":
             h = ln["hausse"]
             pct = 100 * h / ln["prec"] if ln["prec"] else 0
-            forte = h > 15 or pct > 10 + 1e-9
+            forte = not ln["debut"] and (h > 15 or pct > 10 + 1e-9)
             corps = f"{fmt_duree(ln['val'])} ({h:+d} min, {pct:+.0f} %"
-            corps += ", hausse forte)" if forte else ")"
+            corps += ", hausse forte)" if forte else ", débutant sous 30 min)" if ln["debut"] else ")"
             if forte:
                 r.signaux.append(f"Sem. {s['num']} : hausse forte de sortie longue "
                                  f"(+{h} min, +{pct:.0f} %) : aucune autre hausse forte cette "
@@ -354,7 +376,8 @@ def commande(e):
            + f"médiane des {len(vals)} semaines au {fmt_date(date_plan)}"
            + (f", {n_arret} semaine(s) d'arrêt" if n_arret else ""))
         + f") · pic visé {fmt_duree(pic)} (borne : {borne}) · {n_ch} semaines de charge, "
-        f"{n_al} allégées · + {x} min par semaine en moyenne, chaque hausse ≤ 1,10 ×{fin}."
+        f"{n_al} allégées · + {x} min par semaine en moyenne, chaque hausse ≤ 1,10 ×"
+        + (" (+5 min jusqu'à 30 min)" if debut else "") + f"{fin}."
     )
     r.entrees.insert(0, "découpage refait : " + decoupage_ligne)
     r.entrees += [
@@ -365,7 +388,7 @@ def commande(e):
                                               if depart_reprise is not None else ""),
     ]
     r.donnees = {"depart": depart, "pic": pic, "borne": borne, "hausse": x,
-                 "atteint": atteint, "inatteignable": inatteignable,
+                 "atteint": atteint, "inatteignable": inatteignable, "debut": debut,
                  "serie": [{"semaine": ln["s"]["num"], "type": ln["s"]["type"],
                             "minutes": ln["val"]} for ln in lignes]}
     return r

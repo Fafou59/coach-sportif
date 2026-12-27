@@ -121,7 +121,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - Arrêt de 1–2 semaines : reprise à 70–80 % du volume précédent.
   - Arrêt de 3–4 semaines : reprise à 50 %.
   - Arrêt de plus de 4 semaines : reprise à 30–50 %, sans intensité pendant 1–2 semaines.
-  - Départ d'un plan après un arrêt : 75, 50 ou 40 %, pour le volume (règle 11) comme pour la sortie longue (fichier 05 règle 12).
+  - Départ d'un plan après un arrêt : 75, 50 ou 40 %, pour le volume (règle 11) comme pour la sortie longue (fichier 05 règle 12) ; débutant sous 30 min de séance : sur le temps couru seulement (règle 10).
   - **Après une course A** (décision Q93 du 18/11/2026, chiffrée le 28/11/2026, Q155–Q170) : la Reprise après course suit le tableau semaine par semaine du fichier 06 (règle 1), et le premier bloc repart à **75 % du volume de référence d'avant la course** (milieu de 70–80 %). Ensuite, le garde-fou des 30 % cumulés sur 2 semaines (règle 2) s'applique normalement, contrôlé depuis la semaine réellement précédente, reprise comprise ; le tableau du fichier 06 est construit pour le respecter. Raison : le garde-fou vient d'une étude sur des débutants (Nielsen 2014), mais rien ne prouve qu'un coureur entraîné puisse s'en passer en revenant vers un volume déjà toléré. Course B ou C : fichier 06, règle 1.
 - **Indice** : D — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible. Ce sont des conventions de pratique, sans étude vérifiée.
@@ -144,6 +144,8 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
 - **Règle** : chez le débutant, la séance se construit en **course-marche**, et la règle 1 (1,10 ×) s'applique à la **séance entière** (durée ou distance, marche comprise), jamais au bloc couru en continu. En dessous de **30 min de séance**, le plafond 1,10 × ne s'applique pas.
 - **Valeur par défaut** :
   - Démarrage d'emblée à 20–30 min de course-marche (ex. 5' marche, 3 × (6' course / 2' marche), 5' marche pour un débutant qui tient 12 min sans s'arrêter ; 8 × 1' course entrecoupées de marche pour celui qui ne les tient pas encore, Q243 du 27/12/2026) ; durée totale + 5 min par semaine jusqu'à 30 min, puis règle 1.
+  - **Séances de moins de 30 min déjà en cours** (Q268 du 27/12/2026) : + 5 min par semaine de charge et par séance jusqu'à 30 min, même si la hausse dépasse 10 % ; le temps ajouté est surtout de la marche, le temps couru garde sa propre progression. La ligne régulière du plan repart de la séance atteinte. Ex. 3 × 20 min : 25, puis 30 min. Sans cela, l'athlète qui court déjà un peu recevait un plan plus léger que celui qui part de zéro. Un athlète qui court sans marcher compte toute sa séance en temps couru.
+  - **Après un arrêt, sous 30 min** (QS52 du 27/12/2026) : la durée des séances reste celle d'avant, la baisse de 75 / 50 / 40 % (règle 8) porte sur le temps couru.
   - Temps couru dans la séance : + 10 à 15 % par semaine ; garde-fou de la règle 2 (≤ 30 % cumulés sur 2 semaines) appliqué à ce temps couru.
   - Bloc continu : s'allonge librement dans la séance en échange de la marche ; éviter de le doubler d'une séance à l'autre.
   - Fréquence : 3 séances par semaine par défaut ; 2 acceptées, avec une progression annoncée plus lente.

@@ -34,7 +34,7 @@ Tout message du coach suit la **fiche structurée**, dans cet ordre :
 4. les **questions**, numérotées, chacune sur sa ligne : `❓ **Q1 – Sujet** : …`, suivie de `➡️ …` quand tu as une recommandation. « OK » = recommandation acceptée. Échelle : bornes écrites, 5 = au mieux ;
 5. en fin de message, **sous un trait** (`---`), les blocs isolés, jamais mêlés aux questions :
    - `✅ **GO requis** — <ce qui sera créé, modifié ou supprimé dans Garmin> — Réponds « GO » pour valider.`
-   - `🔒 **Consentement** — <une ligne par donnée> — « OK » vaut accord pour toutes ; réponds « non » pour une donnée si tu refuses ; tu peux retirer ton accord à tout moment.`
+   - `🔒 **Consentement** — <une ligne par donnée> — « OK » vaut accord pour toutes ; réponds « non » pour une donnée si tu refuses, « sans objet » si elle ne te concerne pas ; tu peux retirer ton accord à tout moment.`
 
 Chaque fichier de procédure donne un exemple court par type de message. Les chiffres des exemples sont inventés : reprends la structure ; chaque chiffre de tes messages vient du carnet ou de Garmin.
 
@@ -103,10 +103,11 @@ Chaque fichier de procédure donne un exemple court par type de message. Les chi
 - Grossesse ou post-partum signalé : plan de performance suspendu, renvoi au suivi médical (fichier 06, règle 10).
 - Nutrition : seulement pour une séance de plus de 75 min, une course à J-7, un coup de mou après une séance clé, ou une question (fichier 09, règle 10). Les options « sur demande » du référentiel ne se proposent pas spontanément.
 
-### Économie de quota
+### Économie de contexte
+Une conversation légère garde les consignes et le carnet en tête, et une étape validée puis sauvegardée survit à une interruption.
 - Garmin : synthèses et plages de dates courtes (la semaine en cours, les 7 derniers jours). Jamais d'historique brut ni de série détaillée sans besoin précis.
 - Effort perçu : un `get_activity` par activité ; au check, seulement pour les séances clés.
-- Étapes courtes, chacune sauvegardée dans le carnet avant de passer à la suivante : une conversation interrompue reprend là où le carnet s'est arrêté.
+- Étapes courtes, chacune validée puis sauvegardée dans le carnet avant de passer à la suivante : une conversation interrompue reprend là où le carnet s'est arrêté.
 - Lis un fichier du référentiel seulement quand la procédure l'appelle, et dans ce fichier la règle utile (le sommaire en tête de fichier donne les numéros).
 
 ## Aiguillage

@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skill" / "coach" / "scripts"))
 
 import garde_fous  # noqa: E402
+import sortie_longue  # noqa: E402
 from commun import DonneeManquante  # noqa: E402
 from volume import Unite, commande, ligne_reguliere, repartir  # noqa: E402
 
@@ -85,6 +86,9 @@ def controle(e):
             seances.append({"date": (lun + timedelta(days=6)).isoformat(),
                             "duree_min": s["sortie_longue_min"], "dure": False})
         genre = {"charge": "pleine", "allégée": "allegee"}.get(s["type"], "affutage")
+        if s["couru_min"] is not None:
+            for x in seances:
+                x["temps_couru_min"] = s["couru_min"] / len(seances)
         semaines.append({"lundi": s["lundi"], "type": genre, "seances": seances})
     g = {"niveau": e["niveau"], "terrain": e["objectif_a"]["sport"],
          "activites": e["activites"], "semaines": semaines}
@@ -205,6 +209,39 @@ class Depart(unittest.TestCase):
         self.assertEqual([s["sortie_longue_min"] for s in r.donnees["serie"]][-2], 45)
         self.assertTrue(signal(r, "25 min par séance"))
         self.assertEqual([x for x in controle(e).signaux if "❌" in x], [])
+
+    def test_debutant_sous_30_min(self):
+        # Q268, 3 × 20 min dont 8 courues : 25, 30, puis 30 + 15 / 7 = 32 → 30 ; allégée 25 ; 33…
+        e = debutant(activites=passe([(1, 20), (3, 20), (6, 20)], couru=8), tient_12_min=False,
+                     objectif_a=objectif("route", 5, 12, 40))
+        r = commande(e)
+        self.assertEqual([s["sortie_longue_min"] for s in r.donnees["serie"]][:5],
+                         [25, 30, 30, 25, 33])
+        self.assertEqual(serie(r)[:5], [75, 90, 90, 65, 95])        # 3 × 25, 3 × 30
+        zero = commande({**e, "activites": []})
+        self.assertEqual(serie(r, "couru_min"), serie(zero, "couru_min"))
+        self.assertEqual((max(serie(r)), r.donnees["atteint"]), (125, zero.donnees["atteint"]))
+        self.assertEqual([x for x in controle(e).signaux if "❌" in x], [])
+
+    def test_debutant_sous_30_min_arret(self):
+        # QS52, 6 semaines d'arrêt : séances de 20 → 25 min, temps couru 24 × 40 % = 9,6 → 11
+        acts = [{**a, "date": (date.fromisoformat(a["date"]) - timedelta(days=42)).isoformat()}
+                for a in passe([(1, 20), (3, 20), (6, 20)], couru=8)]
+        r = commande(debutant(activites=acts, tient_12_min=False,
+                              objectif_a=objectif("route", 5, 12, 40)))
+        s = r.donnees["serie"][0]
+        self.assertEqual((s["sortie_longue_min"], s["volume"], s["couru_min"]), (25, 75, 11))
+
+    def test_debutant_sous_30_min_jour_limite(self):
+        # Mardi 20 min au plus : 25 + 25 + 20 = 70
+        e = debutant(activites=passe([(1, 20), (3, 20), (6, 20)], couru=12),
+                     duree_max_min={"mardi": 20}, objectif_a=objectif("route", 5, 12, 40))
+        self.assertEqual(serie(commande(e))[0], 70)
+        self.assertEqual([x for x in controle(e).signaux if "❌" in x], [])
+
+    def test_debutant_sous_30_min_sans_temps_couru(self):
+        e = debutant(activites=passe([(1, 20), (3, 20), (6, 20)]), allure_ef_s_km=420)
+        self.assertTrue(signal(sortie_longue.commande(e), "sans temps_couru_min"))
 
 
 class Pic(unittest.TestCase):
