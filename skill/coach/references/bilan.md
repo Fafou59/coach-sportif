@@ -35,7 +35,7 @@ Seulement sur signal (durée de sommeil hors plage, ou forme ≤ 2) : sommeil re
 2. Dis clairement si une adaptation est nécessaire ou non, et pourquoi.
 3. **Séance à la carte** : si l'athlète y a droit (référentiel 01, règle 8 : intermédiaire ou confirmé, ≈ 3 h 30/semaine et au moins 4 séances, après 4 semaines avec une séance dure bien tolérée), **recommande une option d'après les réponses du temps 1**. Dérive en cours : Aucune ou Légère seulement. Intermédiaire dont la sortie longue contient de l'allure spécifique : Aucune ou Légère. Jamais d'endurance de vitesse en à la carte. L'athlète choisit avant le GO ; seule l'option retenue est créée. S'il n'y a pas droit : « pas encore disponible », sans recommander d'option.
    **Ouverture de l'à la carte** (premier bilan où l'athlète y a droit), et chaque fois que Moyenne ou Soutenue est retenue : c'est un jour dur. Relis la semaine-type (onglet Plan) : un renfo jambes la veille de ce jour se déplace au lendemain d'un jour dur ou au même jour après lui (07, règle 6), ou l'option se limite à Aucune ou Légère. Semaine-type changée : écris-la au carnet et annonce-le.
-4. Construis la semaine à partir du bloc détaillé et de la ligne « Calcul des doses » (onglet Plan) — pendant une reprise après course, à partir de la ligne « Calcul de la reprise » — et des contraintes annoncées. Lance `calcul.py garde-fous` (calculs.md) sur la semaine **construite** : il contrôle les lignes marquées « script » du tableau ; vérifie les autres jour par jour. Le message liste chaque contrôle avec ce qui a été comparé (ex. « Renfo jambes mar → mer EF ✅ », « SL 1 h 20 ≤ 1,10 × 1 h 15 (sortie du 09/11) = 1 h 22 ✅ »). Un garde-fou que tu n'as pas comparé ne s'affiche pas comme respecté.
+4. Construis la semaine à partir du bloc détaillé et des lignes « Calcul du volume » et « Calcul des doses » (onglet Plan) — pendant une reprise après course, à partir de la ligne « Calcul de la reprise » — et des contraintes annoncées. Lance `calcul.py garde-fous` (calculs.md) sur la semaine **construite** : il contrôle les lignes marquées « script » du tableau ; vérifie les autres jour par jour. Le message liste chaque contrôle avec ce qui a été comparé (ex. « Renfo jambes mar → mer EF ✅ », « SL 1 h 20 ≤ 1,10 × 1 h 15 (sortie du 09/11) = 1 h 22 ✅ »). Un garde-fou que tu n'as pas comparé ne s'affiche pas comme respecté.
 
    | Garde-fou | Référentiel |
    |---|---|
@@ -65,7 +65,8 @@ Au bilan qui clôt la semaine d'allègement, en plus du temps 2 :
    - Longueur et phase recopiées de la ligne « Calcul du découpage » du Plan. **Nouveau découpage** (`calcul.py decoupage` puis `paliers`, avec `blocs_faits`) seulement si la date ou la distance de l'objectif A a changé, pour passer en 2 + 1 sur critère observé (récupération lente, imprévu ; l'âge seul n'est pas un critère) ou revenir en 3 + 1 (04, règle 13) ; montre l'ancienne et la nouvelle ligne.
    - Une qualité principale et une d'entretien, proposées en ❓ (demarrage.md, étape 6, point 4 ; course à pied : palier suivant de la ligne « Calcul des paliers », recopiée).
    - **Doses** : `calcul.py doses` pour ce bloc, avec les semaines non tenues ; même qualité que le bloc fini et semaine 2 différente de la ligne : `depart` = la séance réellement tenue. Bloc avant l'affûtage : la ligne contient aussi les doses d'affûtage.
-   - Sorties longues : série de `sortie-longue` écrite au Plan ; tout écart est une correction.
+   - Volume : série de la ligne « Calcul du volume », recopiée ; tout écart est une correction.
+   - Sorties longues et EF : relance `calcul.py volume` avec les données du démarrage (`date_plan` et activités d'avant cette date) et les `seances_dures` du bloc. La Ligne carnet obtenue est celle du Plan ; sinon une donnée d'entrée diffère : retrouve-la avant de continuer. Nouveau découpage, contrainte ou temps disponible changé : nouvelle ligne, montrée avec l'ancienne et validée.
    - Contrôles de l'étape 7 du démarrage (points 2 à 4), dont `calcul.py garde-fous` sur toutes les semaines du bloc, écrits dans le message.
    - Bloc détaillé séance par séance et **validé** par l'athlète (04, règle 3). Revois la préférence de terrain et de descente (04, règles 8 et 11).
 5. **Archive** : déplace le détail du bloc terminé et son journal de Plan vers Archives ; les imprévus encore ouverts restent dans Plan.
@@ -89,7 +90,7 @@ Après une course objectif :
 3. **Reprise après course** (06, règle 1) : lance `calcul.py reprise` (calculs.md), montre ses Calculs et recopie sa Ligne carnet au Plan. Rien ne se choisit, sauf les footings.
    - **Course A** : `haut_fourchettes` seulement sur critère observé (le débutant y est déjà).
    - **Footings de la première semaine** (marathon, ultra) : propose-les en ❓, sans douleur seulement, puis relance avec la réponse.
-   - **Course B** : effort perçu et volumes prévus au plan exigés. **Course C** : aucune reprise.
+   - **Course B** : effort perçu et volumes prévus (ligne « Calcul du volume ») exigés. **Course C** : aucune reprise.
    - Séances de reprise créées après GO.
 4. Le résultat devient la meilleure donnée de recalage (`calcul.py allures`), appliquée au retour de l'intensité, pas avant (02, règle 10).
 5. Carnet : résultat dans Objectifs, bloc terminé vers Archives, « Dernière séance analysée » = date de la course (le check suivant ne la réanalyse pas).

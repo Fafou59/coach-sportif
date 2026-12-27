@@ -178,6 +178,8 @@ Calcul des paliers : <Ligne carnet de `calcul.py paliers` ; vélo : supprimer la
 
 Calcul de la sortie longue : <Ligne carnet de `calcul.py sortie-longue`>. Un changement passe par une correction validée.
 
+Calcul du volume : <Ligne carnet de `calcul.py volume` ; vélo : supprimer la ligne>. La colonne Volume/sem. en reprend la série ; un changement passe par une correction validée.
+
 Calcul de la reprise : <Ligne carnet de `calcul.py reprise` après une course A ou B, sinon supprimer la ligne>
 
 ## Semaine-type
