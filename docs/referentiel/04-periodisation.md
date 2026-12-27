@@ -100,11 +100,12 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 | 10 km | 8–12 sem. (depuis 0 : 12–16) | 6–8 sem. | 6 sem. |
 | Semi-marathon | 12–16 sem. | 10–12 sem. | 8–10 sem. |
 | Marathon | 20–24 sem., après ≥ 6 mois de course | 16–18 sem. | 12–16 sem. |
-| Trail court (< 30 km) | 12 sem. | 8–10 sem. | 8 sem. |
-| Trail 40–80 km | déconseillé la 1re année | 16–20 sem. | 12–16 sem. |
-| Ultra > 80 km | déconseillé | 24 sem. + 1 trail ≥ 40 km réalisé | 16–24 sem. |
+| Trail court (< 30 km-effort) | 12 sem. | 8–10 sem. | 8 sem. |
+| Trail 30–115 km-effort | déconseillé la 1re année | 16–20 sem. | 12–16 sem. |
+| Ultra > 115 km-effort | déconseillé | 24 sem. + 1 trail ≥ 40 km réalisé | 16–24 sem. |
 | Cyclosportive | 12–16 sem. | 8–12 sem. | 8 sem. |
 
+  - Trail en km-effort (Q244 du 27/12/2026), mêmes bornes que le fichier 05 règle 3 ; durées inchangées.
   - Plan macro par défaut : 12–24 semaines. Au-delà de 24 semaines, allonger la phase de base (horizon maximal : 1 an ; la règle 13 donne les semaines en plus à la base), ou insérer un objectif B.
   - Contrôle de faisabilité (prime sur le tableau) : le nombre de semaines doit permettre d'atteindre la sortie longue cible en respectant 1,10 × (fichier 03 règle 1) et les semaines allégées.
 - **Indice** : D (durées du tableau) — valeur de départ, repère au Verdict ; C (trail long et ultra déconseillés au novice, Hoffman & Krishnan) — garde-fou de prudence, non prouvé.
