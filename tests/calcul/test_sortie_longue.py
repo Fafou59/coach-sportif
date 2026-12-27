@@ -155,6 +155,41 @@ class Semi(unittest.TestCase):
             commande(e)
 
 
+class Affutage(unittest.TestCase):
+
+    def test_80_puis_60_puis_aucune(self):
+        # Q227, trail, T = 3 : 240 → 192 → 190 ; 144 → 145 ; rien en A-1
+        serie = commande(cas("trail-80-km-effort")).donnees["serie"]
+        self.assertEqual([(s["semaine"], s["type"], s["minutes"]) for s in serie[-2:]],
+                         [(21, "A-3", 190), (22, "A-2", 145)])
+
+    def test_semi_deux_semaines(self):
+        # T = 2 : A-2 seule, 60 % de la dernière sortie longue de charge
+        serie = commande(Semi().entrees()).donnees["serie"]
+        charge = [s["minutes"] for s in serie if s["type"] == "charge"][-1]
+        self.assertEqual(charge, 110)
+        self.assertEqual((serie[-1]["type"], serie[-1]["minutes"]), ("A-2", 65))    # 66 → 65
+
+
+class DebutantAZero(unittest.TestCase):
+
+    def entrees(self, niveau="debutant"):
+        return {"date_plan": "2026-12-28", "niveau": niveau, "activites": [],
+                "objectif_a": {"nom": "10 km", "date": "2027-03-21", "sport": "route",
+                               "distance_km": 10, "duree_estimee_min": 80}}
+
+    def test_depart_30_min(self):
+        # Q221 : 30 → 65 (milieu de 60–75 = 67,5) en 9 semaines de charge ; 30 + 35 / 9 = 33,9 → 35
+        r = commande(self.entrees())
+        self.assertEqual((r.donnees["depart"], r.donnees["pic"]), (30, 65))
+        self.assertEqual(r.donnees["serie"][0]["minutes"], 35)
+        self.assertNotIn("None", r.texte())
+
+    def test_autres_niveaux_refuses(self):
+        with self.assertRaises(DonneeManquante):
+            commande(self.entrees("intermediaire"))
+
+
 class TrouDuTableau(unittest.TestCase):
 
     def test_trail_35_km_refuse(self):
