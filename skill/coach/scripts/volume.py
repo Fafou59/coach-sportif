@@ -423,6 +423,8 @@ def repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi, niveau):
                                  f"volume de {fmt_duree(depasse)} ; elles passent avant l'EF, à "
                                  "contrôler par `garde-fous` (03, règle 11).")
             elif perdu:
-                r.signaux.append(f"Sem. {s['num']} : {fmt_duree(perdu)} d'EF ne tiennent pas dans les "
-                                 "jours disponibles ; volume réduit d'autant (03, règle 11).")
+                raison = ("ne tiennent pas dans les jours disponibles" if ef or not retires
+                          else f"font moins qu'une EF de {mini} min")
+                r.signaux.append(f"Sem. {s['num']} : {fmt_duree(perdu)} d'EF {raison} ; volume "
+                                 "réduit d'autant (03, règle 11).")
         r.calculs.append(texte + " (03, règle 11).")
