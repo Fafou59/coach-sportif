@@ -168,7 +168,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
     - Après une course A : la semaine 1 vaut exactement 75 % du volume de référence (fichier 06 règle 1), puis la ligne monte.
     - Après un arrêt : 75 % de la médiane (1–2 semaines sans course), 50 % (3–4), 40 % (plus de 4), milieu des fourchettes de la règle 8.
     - Débutant qui ne court pas encore : 30 min de course-marche par sortie (3 sorties par défaut), dont 18 min courues (3 × 6 min, règle 10).
-  - **Pic** (Q223), atteint la dernière semaine de charge : pic de sortie longue (fichier 05 règle 3) + (sorties − 1) × **40 / 50 / 60 min** (débutant / intermédiaire / confirmé), chaque durée limitée par le temps disponible ce jour-là. Ex. marathon, intermédiaire, 4 sorties : 2 h 45 + 3 × 50 min = 5 h 15, soit 53 km à 6:00/km.
+  - **Pic** (Q223), atteint la dernière semaine de charge : pic de sortie longue (fichier 05 règle 3) + (sorties − 1) × **40 / 50 / 60 min** (débutant / intermédiaire / confirmé), chaque durée limitée par le temps disponible ce jour-là. Ex. marathon, intermédiaire, 4 sorties : 2 h 50 + 3 × 50 min = 5 h 20, soit 53 km à 6:00/km.
   - **Athlète déjà au-dessus du pic** (Q224) : il garde son volume, sans baisse ; après une course A, le pic ne descend pas sous le volume de référence.
   - **Demande de l'athlète** (Q224), par exemple moins de temps : elle plafonne le pic, et le départ s'il est au-dessus. Une contrainte se respecte sans discuter ; le coach dit une fois le coût (volume associé au chrono, fichier 05 règle 3) et que la forme se maintient avec un tiers à deux tiers de volume en moins si l'intensité est gardée (règle 9).
   - **Hausse** (Q225) : ligne droite du départ au pic sur les semaines de charge. Ordre de priorité : garde-fou des 30 % sur 2 semaines (règle 2), puis **+10 % au plus** face à la dernière semaine de charge, puis la ligne. Le volume reste ainsi une petite hausse, et la sortie longue peut monter la même semaine (règle 6). Pic non atteint : signal du Verdict, non bloquant.
@@ -178,7 +178,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - **Course B ou C** (Q229) : comprise dans le volume de sa semaine, inchangé ; la récupération suit le fichier 06 règle 1 (−30 % du volume prévu), puis la ligne reprend.
 - **Indice** : D (pic, 70 / 80 %, répartition, départ) — valeur de départ ; A (principe de l'affûtage, fichier 04 règle 4) — règle ; C (+10 % : respecte la règle 6, ne protège pas en soi, Buist 2008) — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible. Aucune étude ne fixe un volume par niveau et par objectif.
-  - Pic recoupé avec 92 plans marathon : 58,6 km par semaine au pic, 4,1 sorties, sortie longue ≈ 51 % à faible volume (Knopp 2024) ; la formule donne 53 km et 52 %.
+  - Pic recoupé avec 92 plans marathon : 58,6 km par semaine au pic, 4,1 sorties, sortie longue ≈ 51 % à faible volume (Knopp 2024) ; la formule donne 53 km et 53 %.
   - Volume et chrono : marathon plus lent sous 40 km par semaine, plus rapide au-dessus de 65 ; semi plus rapide au-dessus de 32 ; pas de lien trouvé avec les blessures (Fokkema 2020, observationnel, résumé lu).
   - La hausse de 10 % n'a pas réduit les blessures dans le seul essai (Buist 2008, règle 2).
 - **Sources** :

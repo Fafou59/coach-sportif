@@ -1,7 +1,7 @@
 """Série des sorties longues du plan (05, règles 1, 2, 3 et 12 ; 03, règles 1 et 6).
 
-Sous-commande `sortie-longue`. Refait le découpage (QS10). Un cas que le référentiel ne
-couvre pas est refusé, ou signalé « Question sur le référentiel » (tableau 05.3, ticket #60).
+Sous-commande `sortie-longue`. Refait le découpage (QS10). Chaque course à pied et chaque
+niveau ont une seule valeur dans le tableau 05.3 (Q232–Q241).
 """
 
 import math
@@ -12,16 +12,20 @@ from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, allure_ef as lire_al
                     mediane, plancher5)
 from decoupage import decouper
 
-# Tableau 05.3, en minutes : (bas, haut) par niveau ; None = « — ».
+# Tableau 05.3, en minutes : débutant, intermédiaire, confirmé (Q240).
 TABLEAU_05_3 = {
-    "10 km": [(60, 75), (75, 90), (90, 105)],
-    "semi": [(90, 105), (105, 120), (120, 135)],
-    "marathon": [(165, 180), (165, 180), (150, 180)],
-    "marathon visé en plus de 4 h 30": [(210, 210), (210, 210), None],
-    "trail < 30 km": [(120, 120), (150, 150), (180, 180)],
-    "trail 40–80 km": [None, (240, 240), (240, 300)],
-    "ultra > 80 km": [None, (300, 300), (300, 360)],
+    "route < 8 km": (45, 65, 85),
+    "route 8–15 km": (65, 80, 95),
+    "semi": (95, 110, 125),
+    "marathon": (170, 170, 165),
+    "marathon visé en plus de 4 h 30": (210, 210, 210),
+    "trail < 15 km-effort": (65, 80, 95),
+    "trail 15–30 km-effort": (120, 135, 150),
+    "trail 30–60 km-effort": (180, 210, 240),
+    "trail 60–115 km-effort ou > 8 h": (210, 240, 270),
+    "trail > 115 km-effort": (240, 300, 330),
 }
+MARATHON_KM = 42.2                         # au-delà, la route suit les lignes trail (Q237)
 
 
 AFFUTAGE = {"A-3": 0.80, "A-2": 0.60}      # part de la dernière sortie longue de charge (Q227)
@@ -29,30 +33,49 @@ DEPART_DEBUTANT = 30                       # min, débutant qui ne court pas enc
 
 
 def ligne_05_3(o, duree_course):
-    """Ligne du tableau 05.3 ; (ligne, signal ou None)."""
-    if o["sport"] == "velo":
-        raise DonneeManquante("Sortie longue vélo : pas de série calculée, le coach applique 05, règle 7.")
+    """Ligne du tableau 05.3 et km-effort (None sur route jusqu'au marathon)."""
     d = o["distance_km"]
-    if o["sport"] == "route":
+    if o["sport"] == "route" and d <= MARATHON_KM:
+        if d < 8:
+            return "route < 8 km", None
         if d < 15:
-            sig = None if 8 <= d <= 12 else (
-                f"Question sur le référentiel : 05.3 n'a pas de ligne pour {d:g} km ; "
-                "ligne 10 km appliquée.")
-            return "10 km", sig
+            return "route 8–15 km", None
         if d <= 25:
             return "semi", None
-        if duree_course > 270:
-            return "marathon visé en plus de 4 h 30", None
-        return "marathon", None
-    if d < 30:
-        return "trail < 30 km", None
-    if d < 40:
-        raise DonneeManquante(
-            f"Question sur le référentiel : 05.3 n'a pas de ligne pour un trail de {d:g} km "
-            "(trou entre 30 et 40 km). Le coach pose la question avant tout calcul.")
-    if d <= 80:
-        return "trail 40–80 km", None
-    return "ultra > 80 km", None
+        return ("marathon visé en plus de 4 h 30" if duree_course > 270 else "marathon"), None
+    ke = d + o["d_plus_m"] / 100
+    if ke > 115:
+        return "trail > 115 km-effort", ke
+    if ke > 60 or duree_course > 480:
+        return "trail 60–115 km-effort ou > 8 h", ke
+    if ke >= 30:
+        return "trail 30–60 km-effort", ke
+    return ("trail < 15 km-effort" if ke < 15 else "trail 15–30 km-effort"), ke
+
+
+def borne_75(ligne, ke, o, duree_course, rang, ef):
+    """Borne des 75 % (nom, minutes, détail), ou None si la ligne n'en a pas (Q234, Q235).
+
+    Marathon : 75 % de la distance, à l'allure EF. À partir de 30 km-effort et sous 5 h :
+    75 % de la durée. Jamais sous la dernière ligne qui s'applique seule.
+    """
+    if ligne == "marathon":
+        nom, plancher = "75 % de la distance", "semi"
+        km = 0.75 * o["distance_km"]
+        val = plancher5(km * ef / 60)
+        detail = f"{km:.1f} km à l'allure EF".replace(".", ",")
+    elif ke is not None and ke >= 30 and duree_course < 300:
+        nom, plancher = "75 % de la course", "trail 15–30 km-effort"
+        val = plancher5(0.75 * duree_course)
+        detail = f"0,75 × {fmt_duree(duree_course)}"
+    else:
+        return None
+    detail += ", arrondi à 5 min inférieur"
+    mini = TABLEAU_05_3[plancher][rang]
+    if val < mini:
+        detail += f" = {fmt_duree(val)}, relevé à la ligne « {plancher} »"
+        val = mini
+    return val, nom, detail
 
 
 def semaine_de(j, s1):
@@ -140,6 +163,18 @@ def commande(e):
             "Donnée manquante : depart_reprise_min (dernière sortie longue de la reprise après "
             f"la course A du {fmt_date(st['courses_a'][-1]['date'])}, en min) (05, règle 12).")
     allure_ef, source_ef = lire_allure_ef(e, date_plan)
+    if o["sport"] == "velo":
+        raise DonneeManquante("Sortie longue vélo : pas de série calculée, le coach applique 05, règle 7.")
+    if o["sport"] == "route" and o["distance_km"] > MARATHON_KM:
+        o["d_plus_m"] = float(lire(e, "objectif_a.d_plus_m", "D+ du Profil de course, en m ; "
+                                   "0 si plat", (int, float)))
+    ligne, ke = ligne_05_3(o, duree_course)
+    if ligne == "marathon" and allure_ef is None:
+        raise DonneeManquante("Donnée manquante : allure_ef_s_km (allure EF du carnet), ou "
+                              "`facile` sur les sorties faciles d'`activites` : le pic marathon "
+                              "est limité à 75 % de la distance (05, règle 3).")
+    rang = NIVEAUX.index(niveau)
+    borne_course = borne_75(ligne, ke, o, duree_course, rang, allure_ef)
     acts = lire(e, "activites", "séances de course Garmin : date, duree_min, distance_km, "
                 "course", list)
     histo, longues, semaines_course = [], {}, set()
@@ -195,22 +230,17 @@ def commande(e):
     r.calculs.append(f"Départ : {fmt_duree(depart)} ({src_depart}) (05, règle 12).")
 
     # 2. Pic visé (05.3)
-    ligne, sig = ligne_05_3(o, duree_course)
-    if sig:
-        r.signaux.append(sig)
-    fourchette = TABLEAU_05_3[ligne][NIVEAUX.index(niveau)]
-    if fourchette is None:
-        raise DonneeManquante(
-            f"Question sur le référentiel : 05.3 n'a pas de valeur pour « {ligne} », "
-            f"niveau {niveau}.")
-    bas, haut = fourchette
-    detail = (f"{ligne}, {NOMS_NIVEAUX[niveau]}" if bas == haut else
-              f"milieu de {fmt_duree(bas)}–{fmt_duree(haut)}, {ligne}, {NOMS_NIVEAUX[niveau]}, "
-              "arrondi à 5 min inférieur")
-    bornes = [(plancher5((bas + haut) / 2), "plafond 05.3", detail)]
-    if duree_course < 300 and (o["sport"] != "route" or o["distance_km"] > 25):      # Q150, Q222
-        bornes.append((plancher5(0.75 * duree_course), "75 % de la course",
-                       f"0,75 × {fmt_duree(duree_course)}, arrondi à 5 min inférieur"))
+    detail = ligne + (f" ({ke:g} km-effort)".replace(".", ",") if ke is not None else "")
+    bornes = [(TABLEAU_05_3[ligne][rang], "plafond 05.3", f"{detail}, {NOMS_NIVEAUX[niveau]}")]
+    if borne_course:
+        bornes.append(borne_course)
+    if ke is not None and ke >= 30 and niveau == "debutant":
+        r.signaux.append("Débutant sur une course de 30 km-effort ou plus : déconseillé, à dire au "
+                         "verdict ; l'athlète décide (04, règle 7 ; 05, règle 3).")
+    if o["sport"] == "route" and ke is not None:
+        r.signaux.append("Route au-delà du marathon : la course sort du référentiel, à dire au "
+                         "verdict ; sortie longue calculée sur les lignes trail (04, règle 12 ; "
+                         "05, règle 3).")
     if contrainte is not None:
         bornes.append((int(contrainte), "contrainte", "durée maximale du week-end"))
     pic, borne, _ = min(bornes, key=lambda b: b[0])
@@ -223,8 +253,7 @@ def commande(e):
     charges = [s for s in semaines if s["type"] == "charge"]
     if not charges:
         raise DonneeManquante("Aucune semaine de charge : pas de série de sorties longues.")
-    marathon = o["sport"] == "route" and o["distance_km"] > 25
-    au_pic = 2 if marathon else 1
+    au_pic = 2 if ligne.startswith("marathon") else 1      # Q241
     au_pic = min(au_pic, len(charges))
     i_pic = len(charges) - au_pic + 1          # rang de la semaine de charge du pic
     ecart = pic - depart
@@ -242,6 +271,9 @@ def commande(e):
             r.signaux.append(f"Départ {fmt_duree(depart)} au-dessus du pic visé {fmt_duree(pic)} : "
                              "les sorties longues redescendent au pic visé, à dire au verdict "
                              "(05, règle 3).")
+    if au_pic == 2:
+        r.calculs.append("Marathon : 2 sorties au pic, dans les 2 dernières semaines de charge "
+                         "(05, règle 3).")
     lignes, plafonnees = serie(semaines, depart, pic, i_pic, allegee, histo, s1, allure_ef)
     atteint = max(ln["val"] for ln in lignes)
     inatteignable = atteint < pic
@@ -285,9 +317,6 @@ def commande(e):
             + ", ".join(map(str, plafonnees)) + ") : la ligne régulière monte plus vite que le "
             "plafond, qui prime ; à dire au verdict, des hausses de 10 % enchaînées peuvent "
             "devenir excessives (05, règle 1).")
-    if marathon:
-        r.signaux.append(f"Question sur le référentiel : 05.3 dit 2–3 sorties au pic ; {au_pic} "
-                         "retenue(s), la dernière en dernière semaine de charge (J-21).")
     if allegee == "-25%":
         r.signaux.append("Choix de l'athlète : sortie longue des semaines allégées à −25 % "
                          "(milieu de −20 à −30 %) ou maintenue (05, règle 1).")

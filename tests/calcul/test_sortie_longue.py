@@ -94,6 +94,7 @@ class Semi(unittest.TestCase):
         e = {"date_plan": "2027-01-03", "niveau": "intermediaire",
              "objectif_a": {"nom": "semi", "date": "2027-03-28", "sport": "route",
                             "distance_km": 21.1, "duree_estimee_min": 125},
+             "allure_ef_s_km": 360,
              "activites": [{"date": "2026-12-13", "duree_min": 70},
                            {"date": "2026-12-20", "duree_min": 75},
                            {"date": "2026-12-27", "duree_min": 70},
@@ -102,20 +103,42 @@ class Semi(unittest.TestCase):
         return e
 
     def test_semi_et_10_km_tableau_seul(self):
-        # 05.3, Q222 : semi, milieu de 1 h 45–2 h = 112,5 → 110, sans les 75 % (93 min)
+        # 05.3, Q222 : semi, 110, sans les 75 % (93 min)
         r = commande(self.entrees())
         self.assertEqual((r.donnees["pic"], r.donnees["borne"]), (110, "plafond 05.3"))
-        # 10 km en 45 min, confirmé : milieu de 90–105 = 97,5 → 95, pas 30
+        # 10 km en 45 min, confirmé : 95, pas 30
         e = self.entrees(niveau="confirme")
         e["objectif_a"].update(distance_km=10, duree_estimee_min=45)
         self.assertEqual(commande(e).donnees["pic"], 95)
 
     def test_borne_75_pourcent(self):
-        # Marathon en 3 h 20 : milieu de 165–180 = 172,5 → 170 ; 75 % × 200 = 150 l'emporte
+        # Q235, marathon : 31,65 km. Confirmé : à 4:45, 150,3 → 150 ; à 5:35, 176 → tableau 165 ;
+        # à 3:50, 121 → 120, relevé au semi 125
+        for ef, attendu in ((285, (150, "75 % de la distance")), (335, (165, "plafond 05.3")),
+                            (230, (125, "75 % de la distance"))):
+            e = self.entrees(niveau="confirme", allure_ef_s_km=ef)
+            e["objectif_a"].update(distance_km=42.195, duree_estimee_min=165)
+            r = commande(e)
+            self.assertEqual((r.donnees["pic"], r.donnees["borne"]), attendu)
+        # Route de 30 km : 22,5 km à 6:00 = 135
         e = self.entrees()
-        e["objectif_a"].update(distance_km=42.195, duree_estimee_min=200)
-        r = commande(e)
-        self.assertEqual((r.donnees["pic"], r.donnees["borne"]), (150, "75 % de la course"))
+        e["objectif_a"].update(distance_km=30, duree_estimee_min=155)
+        self.assertEqual(commande(e).donnees["pic"], 135)
+
+    def test_marathon_sans_allure_ef_refuse(self):
+        e = self.entrees()
+        e["objectif_a"].update(distance_km=42.195, duree_estimee_min=225)
+        del e["allure_ef_s_km"]
+        with self.assertRaises(DonneeManquante):
+            commande(e)
+
+    def test_marathon_deux_sorties_au_pic(self):
+        # Q241 : 170 les 2 dernières semaines de charge, pas 3
+        e = self.entrees()
+        e["objectif_a"].update(date="2027-05-23", distance_km=42.195, duree_estimee_min=225)
+        charges = [s["minutes"] for s in commande(e).donnees["serie"] if s["type"] == "charge"]
+        self.assertEqual(charges[-2:], [170, 170])
+        self.assertLess(charges[-3], 170)
 
     def test_contrainte(self):
         r = commande(self.entrees(contrainte_weekend_min=85))
@@ -138,6 +161,7 @@ class Semi(unittest.TestCase):
     def test_allure_ef_mediane_des_sorties_faciles(self):
         # 02.9, QS28 : 5:50, 6:00 et 6:10/km → 6:00/km
         e = self.entrees()
+        del e["allure_ef_s_km"]
         for a, km in zip(e["activites"], (12, 12.5, 11.35, 13)):
             a["distance_km"] = km
         for a in e["activites"][:3]:
@@ -179,7 +203,7 @@ class DebutantAZero(unittest.TestCase):
                                "distance_km": 10, "duree_estimee_min": 80}}
 
     def test_depart_30_min(self):
-        # Q221 : 30 → 65 (milieu de 60–75 = 67,5) en 9 semaines de charge ; 30 + 35 / 9 = 33,9 → 35
+        # Q221 : 30 → 65 en 9 semaines de charge ; 30 + 35 / 9 = 33,9 → 35
         r = commande(self.entrees())
         self.assertEqual((r.donnees["depart"], r.donnees["pic"]), (30, 65))
         self.assertEqual(r.donnees["serie"][0]["minutes"], 35)
@@ -190,13 +214,61 @@ class DebutantAZero(unittest.TestCase):
             commande(self.entrees("intermediaire"))
 
 
-class TrouDuTableau(unittest.TestCase):
+class Tableau053(unittest.TestCase):
+    """05, règle 3 (Q232–Q240) : une valeur par course et par niveau."""
 
-    def test_trail_35_km_refuse(self):
+    def pics(self, sport, km, duree, d_plus=0):
+        valeurs = []
+        for niveau in ("debutant", "intermediaire", "confirme"):
+            r = commande({"date_plan": "2026-12-28", "niveau": niveau, "allure_ef_s_km": 420,
+                          "objectif_a": {"nom": "X", "date": "2027-06-27", "sport": sport,
+                                         "distance_km": km, "d_plus_m": d_plus,
+                                         "duree_estimee_min": duree},
+                          "activites": [{"date": "2026-12-20", "duree_min": 40}]})
+            self.assertFalse(any("Question sur le référentiel" in s for s in r.signaux))
+            self.assertEqual(any("déconseillé" in s for s in r.signaux),
+                             niveau == "debutant" and (sport == "trail" or km > 42.2)
+                             and km + d_plus / 100 >= 30)
+            valeurs.append(r.donnees["pic"])
+        return tuple(valeurs)
+
+    def test_route(self):
+        for km, duree, attendu in (
+                (5, 30, (45, 65, 85)), (7.9, 50, (45, 65, 85)), (8, 50, (65, 80, 95)),
+                (14.9, 90, (65, 80, 95)), (15, 90, (95, 110, 125)), (25, 150, (95, 110, 125)),
+                (42.195, 270, (170, 170, 165)), (42.195, 271, (210, 210, 210))):
+            self.assertEqual(self.pics("route", km, duree), attendu, km)
+
+    def test_au_dela_du_marathon(self):
+        # Q237 : lignes trail, km-effort = km + D+ / 100
+        self.assertEqual(self.pics("route", 50, 330), (180, 210, 240))
+        self.assertEqual(self.pics("route", 100, 700), (210, 240, 270))
         e = cas("trail-80-km-effort")
-        e["objectif_a"]["distance_km"] = 35
+        e["objectif_a"].update(sport="route", distance_km=50)
+        self.assertTrue(any("sort du référentiel" in s for s in commande(e).signaux))
+        del e["objectif_a"]["d_plus_m"]
         with self.assertRaises(DonneeManquante):
             commande(e)
+
+    def test_trail_bornes_en_km_effort(self):
+        for km, d_plus, duree, attendu in (
+                (12, 200, 80, (65, 80, 95)),            # 14 : sans les 75 % (60 min)
+                (12, 300, 80, (120, 135, 150)),         # 15
+                (24, 590, 200, (120, 135, 150)),        # 29,9
+                (20, 1000, 300, (180, 210, 240)),       # 30, 5 h : tableau seul
+                (35, 1500, 330, (180, 210, 240)),       # 50 : le trou des 30–40 km
+                (40, 2000, 330, (180, 210, 240)),       # 60
+                (40, 2010, 330, (210, 240, 270)),       # 60,1
+                (35, 1500, 481, (210, 240, 270)),       # plus de 8 h
+                (80, 3500, 900, (210, 240, 270)),       # 115
+                (80, 3510, 900, (240, 300, 330))):      # 115,1
+            self.assertEqual(self.pics("trail", km, duree, d_plus), attendu, (km, d_plus))
+
+    def test_trail_75_pourcent(self):
+        # Q234 : 48 km-effort en 4 h 15 → 191 → 190 ; 31 km-effort en 2 h 50 → 125, relevé à la
+        # ligne 15–30 (120 / 135 / 150)
+        self.assertEqual(self.pics("trail", 28, 255, 2000), (180, 190, 190))
+        self.assertEqual(self.pics("trail", 25, 170, 600), (125, 135, 150))
 
 
 if __name__ == "__main__":

@@ -75,11 +75,11 @@ class TroisAthletes(unittest.TestCase):
     """Les trois plans validés avec les questions Q220–Q230."""
 
     def test_marathon(self):
-        # Pic : 165 + 3 × 50 = 315 min = 52,5 km ; 31,67 + 20,83 × j / 13 ;
+        # Pic : 170 + 3 × 50 = 320 min = 53,3 km ; 31,67 + 21,67 × j / 13 ;
         # allégée 70 % de 35 = 24,5 → 25 ; affûtage de 53 : 42,4, 31,8, 21,2
         r = commande(marathon())
-        self.assertEqual(serie(r), [33, 35, 25, 36, 38, 27, 40, 41, 43, 30, 44, 46, 48, 34,
-                                    49, 51, 53, 42, 32, 21])
+        self.assertEqual(serie(r), [33, 35, 25, 37, 38, 27, 40, 42, 43, 30, 45, 47, 48, 34,
+                                    50, 52, 53, 42, 32, 21])
         self.assertEqual(r.signaux, [])
 
     def test_debutant_course_marche(self):
@@ -258,9 +258,9 @@ class Repartition(unittest.TestCase):
         self.assertEqual(repartir(150, [(1, 40), (3, 90)], 30), ([(1, 40), (3, 90)], [], 20))
 
     def test_semaine_avec_seance_dure(self):
-        # Sem. 4 : 36 km = 216 min − 100 − 43 = 73 → 35 + 35
+        # Sem. 4 : 37 km = 222 min − 104 (1,10 × 95) − 43 = 75 → 40 + 35
         r = commande(marathon(seances_dures={"4": {"principale": 43}}))
-        self.assertEqual(r.donnees["serie"][3]["ef"], [{"jour": "jeudi", "minutes": 35},
+        self.assertEqual(r.donnees["serie"][3]["ef"], [{"jour": "jeudi", "minutes": 40},
                                                        {"jour": "samedi", "minutes": 35}])
         with self.assertRaises(DonneeManquante):
             commande(marathon(seances_dures={"4": {"a_la_carte": 43}}))
@@ -299,10 +299,6 @@ class Options(unittest.TestCase):
     def test_refus(self):
         e = marathon()
         e["objectif_a"]["sport"] = "velo"
-        with self.assertRaises(DonneeManquante):
-            commande(e)
-        e = trail()
-        e["objectif_a"]["distance_km"] = 35          # ticket #60
         with self.assertRaises(DonneeManquante):
             commande(e)
 

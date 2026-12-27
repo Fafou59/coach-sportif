@@ -244,7 +244,7 @@ Ce fichier fixe comment le coach organise la saison : modèle de périodisation,
 **12. Qualités par phase pour la route : escalier de paliers** (décisions Q194–Q207 du 29/11/2026, voir `recherches/qualites-par-phase-route.md`)
 - **Règle** : pour un objectif A sur route, la mécanique de la règle 11 s'applique telle quelle : tableau par défaut calculé et proposé en question à l'étape 6 du Démarrage (un autre choix = préférence notée au Carnet) ; liste fermée de qualités ; 4 paliers, 2 en base et 2 en spécifique, répartis dans chaque phase comme en règle 11 (⌊n/2⌋ puis ⌈n/2⌉) ; un bloc sans séance dure n'est pas un palier ; début de l'escalier selon le niveau ; à la carte = palier précédent de la ligne ; terrain selon la catégorie du Profil de course (tableau des terrains de la règle 11).
 - **Valeur par défaut** :
-  - **Ligne** selon la distance officielle de la course : moins de 15 km → 5–10 km ; 15 à 25 km → semi ; plus de 25 km → marathon. Ligne 5–10 km : allure 5 km jusqu'à 7,5 km de course, allure 10 km au-delà (QS39 du 26/12/2026). Au-delà de 42 km : ligne marathon, et le coach dit que la course sort du référentiel. La distance ne bouge pas au recalage, contrairement à une durée de course estimée.
+  - **Ligne** selon la distance officielle de la course : moins de 15 km → 5–10 km ; 15 à 25 km → semi ; plus de 25 km → marathon. Ligne 5–10 km : allure 5 km jusqu'à 7,5 km de course, allure 10 km au-delà (QS39 du 26/12/2026). Au-delà de 42 km : ligne marathon, et le coach dit que la course sort du référentiel (sortie longue : lignes trail, fichier 05 règle 3). La distance ne bouge pas au recalage, contrairement à une durée de course estimée.
 
     | Ligne | Palier 1 | Palier 2 | Palier 3 | Palier 4 |
     |---|---|---|---|---|
