@@ -224,13 +224,25 @@ class Depart(unittest.TestCase):
         self.assertEqual([x for x in controle(e).signaux if "❌" in x], [])
 
     def test_debutant_sous_30_min_arret(self):
-        # QS52, 6 semaines d'arrêt : séances de 20 → 25 min, temps couru 24 × 40 % = 9,6 → 11
-        acts = [{**a, "date": (date.fromisoformat(a["date"]) - timedelta(days=42)).isoformat()}
-                for a in passe([(1, 20), (3, 20), (6, 20)], couru=8)]
-        r = commande(debutant(activites=acts, tient_12_min=False,
-                              objectif_a=objectif("route", 5, 12, 40)))
-        s = r.donnees["serie"][0]
-        self.assertEqual((s["sortie_longue_min"], s["volume"], s["couru_min"]), (25, 75, 11))
+        # QS52, 6 semaines d'arrêt : séances de 20 → 25 min. Q272, temps couru de départ :
+        def semaine_1(couru, **kw):
+            acts = [{**a, "date": (date.fromisoformat(a["date"]) - timedelta(days=42)).isoformat()}
+                    for a in passe([(1, 20), (3, 20), (6, 20)], couru=couru)]
+            r = commande(debutant(activites=acts, objectif_a=objectif("route", 5, 12, 40), **kw))
+            self.assertIn("6 semaine(s) d'arrêt)", r.ligne)
+            self.assertEqual("temps couru tenu à" in r.ligne, bool(kw))
+            self.assertEqual(bool(signal(r, "s'il tient 12 min")), not kw)
+            s = r.donnees["serie"][0]
+            self.assertEqual((s["sortie_longue_min"], s["volume"]), (25, 75))
+            return s["couru_min"]
+        # 24 × 40 % = 9,6, tenu à 3 × 8 = 24 ; +15 % → 27, comme celui qui part de zéro
+        self.assertEqual(semaine_1(8, tient_12_min=False), 27)
+        # Habituel 3 × 5 = 15, sous 24 : pas dépassé ; +15 % → 17
+        self.assertEqual(semaine_1(5, tient_12_min=False), 17)
+        # 60 × 40 % = 24 : tenu à 3 × 18 = 54 s'il tient 12 min ; +10 % → 59
+        self.assertEqual(semaine_1(20, tient_12_min=True), 59)
+        # Réponse inconnue : minimum 3 × 8 = 24, soit 60 × 40 % ; +10 % → 26
+        self.assertEqual(semaine_1(20), 26)
 
     def test_debutant_sous_30_min_jour_limite(self):
         # Mardi 20 min au plus : 25 + 25 + 20 = 70

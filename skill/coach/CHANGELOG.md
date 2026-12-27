@@ -2,7 +2,7 @@
 
 ## Non publié (en préparation de la v0.5)
 
-- #64 Débutant sous 30 min (Q268, QS52) : séances + 5 min par semaine jusqu'à 30 min dans `sortie-longue` et `volume`, comme dans la règle 10 de 03, au lieu de +10 % ; 3 × 20 min donne 25, 30 min puis la ligne régulière, et le plan atteint son pic. Temps couru inchangé (+10 ou +15 %). Après un arrêt, la durée des séances reste et le temps couru baisse ; la sortie longue de départ ne dépasse plus l'habituelle.
+- #64 Débutant sous 30 min (Q268, Q272, QS52) : séances + 5 min par semaine jusqu'à 30 min dans `sortie-longue` et `volume`, comme dans la règle 10 de 03, au lieu de +10 % ; 3 × 20 min donne 25, 30 min puis la ligne régulière, et le plan atteint son pic. Temps couru inchangé (+10 ou +15 %). Après un arrêt, la durée des séances reste et le temps couru baisse, sans passer sous le départ de celui qui part de zéro (Q272) ; la sortie longue de départ ne dépasse plus l'habituelle.
 - #43 Consentements : « sans objet » proposé dans le message et noté au carnet (Q269).
 - #35 « Économie de quota » devient « Économie de contexte », mêmes consignes, raison mise à jour (ADR 0005).
 - #52 Forfait payant (Q259–Q267) : branchement Garmin mis à jour d'après l'aide Claude en français du 27/12/2026 (lien direct d'abord, OAuth avec enregistrement automatique, « Déconnecter » puis « Connecter » quand la session a expiré, ajout sur mobile en bêta) ; forfait payant conseillé, gratuit possible avec des pauses de quota. Hors du skill : guide d'installation revu (forfait Pro, liens directs, message à coller pour se faire guider par Claude, bilan du dimanche planifié en option).

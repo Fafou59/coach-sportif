@@ -163,7 +163,7 @@ Les champs de `sortie-longue`, plus :
 | `duree_max_min` | durée maximale par jour de course, ex. `{"mardi": 60}` ; le jour de la sortie longue reste dans `contrainte_weekend_min` | Athlète, contraintes |
 | `volume_max` | seulement si l'athlète demande moins de volume : `{"min": 240}` ou, sur route, `{"km": 40}` | réponse de l'athlète |
 | `activites[].temps_couru_min` | débutant, comme pour `sortie-longue` ; le plan passe alors en durée | Garmin, ou réponse de l'athlète |
-| `tient_12_min` | course-marche : `true` si l'athlète court 12 min sans s'arrêter, sinon `false` ; exigé d'un débutant qui ne court pas encore | réponse à la ❓ (demarrage.md, étape 6) |
+| `tient_12_min` | course-marche : `true` si l'athlète court 12 min sans s'arrêter, sinon `false` ; exigé d'un débutant qui ne court pas encore, à demander aussi après un arrêt | réponse à la ❓ (demarrage.md, étape 6) |
 | `types_semaines` | comme pour `garde-fous` | Plan |
 | `volume_reference_km` et `volume_bloc1_km` (ou `_min`) | exigés après une course A, dans l'unité du nouveau plan : km sur route, min en trail et en course-marche (avec `temps_couru_depart_min` : temps couru de la dernière semaine de reprise) | ligne « Calcul de la reprise » |
 | `seances_dures` | pour détailler les EF d'un bloc : durée **totale** des séances dures par numéro de semaine, ex. `{"4": {"principale": 55}}`, `{}` pour une semaine sans séance dure | `doses`, plus échauffement, récupérations et retour au calme |

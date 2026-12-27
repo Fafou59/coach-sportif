@@ -201,16 +201,34 @@ def commande(e):
         arret, part_arret = lire_arret(reel, lundi_plan)
         if arret:
             avant = depart
+            plancher_couru = None
             if couru:
-                depart_couru *= part_arret
+                # Q272 : au moins le départ de celui qui part de zéro, au plus l'habituel ;
+                # réponse aux 12 min inconnue : le départ le plus bas
+                zero = len(semaine_type) * COURU_DEPART[bool(e.get("tient_12_min"))]
+                plancher_couru = min(depart_couru, zero)
+                reduit = depart_couru * part_arret
+                if reduit >= plancher_couru:
+                    plancher_couru = None
+                depart_couru = max(reduit, plancher_couru or 0)
             if not debut:
                 depart *= part_arret
-            src = (f"{pct(part_arret)} " + ("du temps couru" if debut else "de la médiane")
-                   + f", {arret} semaine(s) d'arrêt")
+            morceaux = [] if debut else [f"{pct(part_arret)} de la médiane"]
+            if plancher_couru is not None:
+                morceaux.append(f"temps couru tenu à {fmt_duree(plancher_couru)}")
+            elif debut:
+                morceaux.append(f"{pct(part_arret)} du temps couru")
+            src = ", ".join(morceaux + [f"{arret} semaine(s) d'arrêt"])
             texte += (f" ; {arret} semaine(s) sans course juste avant le plan → "
                       + (f"{pct(part_arret)} du temps couru ; sous 30 min, la durée des séances "
                          "reste (03, règles 8 et 10)" if debut else
                          f"{pct(part_arret)} de {u.fmt(avant)} (03, règle 8)"))
+            if couru and "tient_12_min" not in e:
+                r.signaux.append("Débutant après un arrêt : demande-lui s'il tient 12 min sans "
+                                 "s'arrêter (tient_12_min) et relance (03, règle 10).")
+            if plancher_couru is not None:
+                texte += (f" ; temps couru tenu à {fmt_duree(plancher_couru)}, au moins le départ de "
+                          "qui part de zéro, sans dépasser l'habituel (03, règle 10)")
             if arret > 4:
                 r.signaux.append("Arrêt de plus de 4 semaines : sans intensité pendant 1–2 "
                                  "semaines (03, règle 8).")
