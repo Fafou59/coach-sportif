@@ -124,6 +124,15 @@ def lundi(j):
     return j - timedelta(days=j.weekday())
 
 
+ARRETS = ((2, 0.75), (4, 0.50), (math.inf, 0.40))    # semaines sans course → part (03, règle 8)
+
+
+def arret(lundis_courus, lundi_plan):
+    """Semaines entières sans course juste avant le plan, et part à garder au départ."""
+    n = (lundi_plan - max(lundis_courus)).days // 7 - 1
+    return n, next(p for borne, p in ARRETS if n <= borne) if n else 1
+
+
 def fmt_date(j):
     return j.strftime("%d/%m/%Y")
 

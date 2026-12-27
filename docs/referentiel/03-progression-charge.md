@@ -120,7 +120,7 @@ Ce fichier fixe comment le coach fait monter la charge d'entraînement (volume, 
   - Arrêt de 1–2 semaines : reprise à 70–80 % du volume précédent.
   - Arrêt de 3–4 semaines : reprise à 50 %.
   - Arrêt de plus de 4 semaines : reprise à 30–50 %, sans intensité pendant 1–2 semaines.
-  - Départ d'un plan après un arrêt : 75, 50 ou 40 % (règle 11).
+  - Départ d'un plan après un arrêt : 75, 50 ou 40 %, pour le volume (règle 11) comme pour la sortie longue (fichier 05 règle 12).
   - **Après une course A** (décision Q93 du 18/11/2026, chiffrée le 28/11/2026, Q155–Q170) : la Reprise après course suit le tableau semaine par semaine du fichier 06 (règle 1), et le premier bloc repart à **75 % du volume de référence d'avant la course** (milieu de 70–80 %). Ensuite, le garde-fou des 30 % cumulés sur 2 semaines (règle 2) s'applique normalement, contrôlé depuis la semaine réellement précédente, reprise comprise ; le tableau du fichier 06 est construit pour le respecter. Raison : le garde-fou vient d'une étude sur des débutants (Nielsen 2014), mais rien ne prouve qu'un coureur entraîné puisse s'en passer en revenant vers un volume déjà toléré. Course B ou C : fichier 06, règle 1.
 - **Indice** : D — garde-fou de prudence, non prouvé.
 - **Niveau de preuve** : Faible. Ce sont des conventions de pratique, sans étude vérifiée.

@@ -8,8 +8,9 @@ import math
 from datetime import timedelta
 
 import sortie_longue
-from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, Resultat, allure_ef, arrondi1,
-                    fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi, mediane)
+from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, Resultat, allure_ef,
+                    arret as lire_arret, arrondi1, fmt_date, fmt_duree, lire, lire_choix,
+                    lire_date, lundi, mediane)
 from decoupage import decouper
 from garde_fous import SAUTEES, TYPES
 from reprise import JOURS, lire_semaine_type
@@ -18,7 +19,6 @@ DUREE_REPERE = {"debutant": 40, "intermediaire": 50, "confirme": 60}   # min, ho
 HAUSSE, CUMUL = 1.10, 1.30
 ALLEGEE = {"-25%": 0.70, "maintenue": 0.80}          # selon la sortie longue allégée
 AFFUTAGE = {"A-3": 0.80, "A-2": 0.60, "A-1": 0.40}
-ARRETS = ((2, 0.75), (4, 0.50), (math.inf, 0.40))    # semaines sans course → part (03, règle 8)
 COURU_DEPART = 18                                    # min par séance, exemple de 03, règle 10
 PART_SIGNAL = 0.60
 
@@ -158,7 +158,7 @@ def commande(e):
     types = lire_types(e)
 
     # 1. Départ (Q221)
-    reference, arret, part_arret = None, 0, 1
+    reference, arret = None, 0
     if apres_a:
         cle = u.nom
         aide = f"ligne « Calcul de la reprise », en {cle}"
@@ -187,9 +187,8 @@ def commande(e):
         depart_couru = mediane([reel_couru[lu] for lu in ok]) if couru else None
         src = f"médiane des {len(ok)} semaines au {fmt_date(date_plan)}"
         texte = f"{src} : " + " / ".join(u.fmt(reel[lu]) for lu in ok)
-        arret = (lundi_plan - max(reel)).days // 7 - 1
+        arret, part_arret = lire_arret(reel, lundi_plan)
         if arret:
-            part_arret = next(p for borne, p in ARRETS if arret <= borne)
             avant = depart
             depart *= part_arret
             if couru:
@@ -197,9 +196,6 @@ def commande(e):
             src = f"{pct(part_arret)} de la médiane, {arret} semaine(s) d'arrêt"
             texte += (f" ; {arret} semaine(s) sans course juste avant le plan → "
                       f"{pct(part_arret)} de {u.fmt(avant)} (03, règle 8)")
-            r.signaux.append("Question sur le référentiel : après un arrêt, 03.8 réduit le volume "
-                             "mais ne dit pas de combien réduire la sortie longue de départ ; elle "
-                             "reste à la médiane, sous 1,10 × (05, règle 12).")
             if arret > 4:
                 r.signaux.append("Arrêt de plus de 4 semaines : sans intensité pendant 1–2 "
                                  "semaines (03, règle 8).")

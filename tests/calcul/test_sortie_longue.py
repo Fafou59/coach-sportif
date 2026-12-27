@@ -6,6 +6,7 @@ Lancer : python -m unittest discover tests/calcul
 import json
 import sys
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -193,6 +194,37 @@ class Affutage(unittest.TestCase):
         charge = [s["minutes"] for s in serie if s["type"] == "charge"][-1]
         self.assertEqual(charge, 110)
         self.assertEqual((serie[-1]["type"], serie[-1]["minutes"]), ("A-2", 65))    # 66 → 65
+
+
+class ApresUnArret(unittest.TestCase):
+    """05, règle 12 (Q242) : même baisse que le volume."""
+
+    def calcul(self, semaines, minutes=100):
+        # une sortie longue par dimanche, puis `semaines` semaines sans course
+        acts = [{"date": str(date(2026, 12, 27) - timedelta(days=7 * n)), "duree_min": minutes}
+                for n in range(semaines, semaines + 4)]
+        return commande({"date_plan": "2026-12-28", "niveau": "intermediaire",
+                         "objectif_a": {"nom": "X", "date": "2027-05-16", "sport": "trail",
+                                        "distance_km": 35, "d_plus_m": 1500,
+                                        "duree_estimee_min": 330},
+                         "activites": acts})
+
+    def test_part_gardee(self):
+        for semaines, attendu in ((0, 100), (1, 75), (2, 75), (3, 50), (4, 50), (5, 40)):
+            r = self.calcul(semaines)
+            self.assertEqual(r.donnees["depart"], attendu, semaines)
+            self.assertEqual("d'arrêt" in r.ligne, semaines > 0)
+
+    def test_trente_minutes_au_moins(self):
+        # 40 % de 60 = 24 → 30
+        self.assertEqual(self.calcul(6, 60).donnees["depart"], 30)
+
+    def test_plafond_sans_sortie_recente(self):
+        # 6 semaines : 40 min, ligne 40 + 170 / 13 = 53 → 55, plafond 1,10 × 40 = 44
+        r = self.calcul(6)
+        self.assertEqual(r.donnees["serie"][0]["minutes"], 44)
+        # 3 semaines : la sortie du 06/12 compte encore (110 min) ; 50 + 160 / 13 = 62 → 60
+        self.assertEqual(self.calcul(3).donnees["serie"][0]["minutes"], 60)
 
 
 class DebutantAZero(unittest.TestCase):

@@ -71,6 +71,28 @@ def signal(r, texte):
     return any(texte in s for s in r.signaux)
 
 
+def controle(e):
+    """Construit chaque semaine du plan, sans séance dure, et la passe à `garde-fous`."""
+    r = commande({**e, "seances_dures": {str(n): {} for n in range(1, len(serie(
+        commande(e))) + 1)}})
+    semaines = []
+    for s in r.donnees["serie"]:
+        lun = date.fromisoformat(s["lundi"])
+        jours = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+        seances = [{"date": (lun + timedelta(days=jours.index(x["jour"]))).isoformat(),
+                    "duree_min": x["minutes"], "dure": False} for x in s["ef"]]
+        if s["sortie_longue_min"]:
+            seances.append({"date": (lun + timedelta(days=6)).isoformat(),
+                            "duree_min": s["sortie_longue_min"], "dure": False})
+        genre = {"charge": "pleine", "allégée": "allegee"}.get(s["type"], "affutage")
+        semaines.append({"lundi": s["lundi"], "type": genre, "seances": seances})
+    g = {"niveau": e["niveau"], "terrain": e["objectif_a"]["sport"],
+         "activites": e["activites"], "semaines": semaines}
+    if g["terrain"] == "route":
+        g["allure_ef_s_km"] = 360
+    return garde_fous.commande(g)
+
+
 class TroisAthletes(unittest.TestCase):
     """Les trois plans validés avec les questions Q220–Q230."""
 
@@ -103,25 +125,14 @@ class GardeFous(unittest.TestCase):
     def test_les_plans_passent_les_garde_fous(self):
         for e in (marathon(), debutant(), trail(),
                   marathon(niveau="confirme", activites=passe([(1, 70), (3, 70), (5, 70),
-                                                               (6, 120)]))):
-            r = commande({**e, "seances_dures": {str(n): {} for n in range(1, len(serie(
-                commande(e))) + 1)}})
-            semaines = []
-            for s in r.donnees["serie"]:
-                lun = date.fromisoformat(s["lundi"])
-                jours = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
-                seances = [{"date": (lun + timedelta(days=jours.index(x["jour"]))).isoformat(),
-                            "duree_min": x["minutes"], "dure": False} for x in s["ef"]]
-                if s["sortie_longue_min"]:
-                    seances.append({"date": (lun + timedelta(days=6)).isoformat(),
-                                    "duree_min": s["sortie_longue_min"], "dure": False})
-                genre = {"charge": "pleine", "allégée": "allegee"}.get(s["type"], "affutage")
-                semaines.append({"lundi": s["lundi"], "type": genre, "seances": seances})
-            g = {"niveau": e["niveau"], "terrain": e["objectif_a"]["sport"],
-                 "activites": e["activites"], "semaines": semaines}
-            if g["terrain"] == "route":
-                g["allure_ef_s_km"] = 360
-            r = garde_fous.commande(g)
+                                                               (6, 120)])),
+                  # Trail du trou des 30–40 km, et 48 km-effort borné à 75 % de la durée (Q232)
+                  trail(niveau="intermediaire", objectif_a=objectif("trail", 35, 16, 330, 1500),
+                        activites=passe([(1, 45), (3, 45), (5, 40), (6, 90)], ef=None),
+                        semaine_type=SEMAINE),
+                  trail(objectif_a=objectif("trail", 28, 16, 255, 2000),
+                        activites=passe([(1, 60), (2, 50), (3, 60), (5, 50), (6, 110)], ef=None))):
+            r = controle(e)
             self.assertTrue(r.donnees["respectes"], r.signaux)
 
 
@@ -166,7 +177,14 @@ class Depart(unittest.TestCase):
                     if a["date"] < (LUNDI - timedelta(days=7 * semaines)).isoformat()]
             r = commande(marathon(activites=acts))
             self.assertAlmostEqual(r.donnees["depart"], attendu)
-            self.assertEqual(signal(r, "après un arrêt"), semaines > 0)
+            self.assertFalse(signal(r, "Question sur le référentiel"))
+
+    def test_plan_apres_arret_passe_les_garde_fous(self):
+        # Q242 : 3 semaines d'arrêt ; sans la baisse, la sortie longue dépassait 1,30 ×
+        acts = [a for a in passe([(1, 40), (3, 35), (5, 35), (6, 100)], semaines=7)
+                if a["date"] < (LUNDI - timedelta(days=21)).isoformat()]
+        e = marathon(activites=acts)
+        self.assertEqual([x for x in controle(e).signaux if "❌" in x], [])
 
     def test_debutant_a_zero(self):
         # 3 × 30 = 90 min, 3 × 18 = 54 courues → 59

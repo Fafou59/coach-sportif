@@ -7,8 +7,8 @@ niveau ont une seule valeur dans le tableau 05.3 (Q232–Q241).
 import math
 from datetime import timedelta
 
-from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, allure_ef as lire_allure_ef, arrondi1, arrondi5,
-                    fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi,
+from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, allure_ef as lire_allure_ef, arret,
+                    arrondi1, arrondi5, fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi,
                     mediane, plancher5)
 from decoupage import decouper
 
@@ -30,6 +30,7 @@ MARATHON_KM = 42.2                         # au-delà, la route suit les lignes 
 
 AFFUTAGE = {"A-3": 0.80, "A-2": 0.60}      # part de la dernière sortie longue de charge (Q227)
 DEPART_DEBUTANT = 30                       # min, débutant qui ne court pas encore (Q221)
+DEPART_MINI = 30                           # min, après un arrêt (Q242)
 
 
 def ligne_05_3(o, duree_course):
@@ -219,6 +220,19 @@ def commande(e):
         depart = DEPART_DEBUTANT if debute else arrondi1(mediane(vals))
         src_depart = "débutant qui ne court pas encore, course-marche" if debute else (f"médiane des {len(vals)} dernières semaines courues sans course, "
                       f"au {fmt_date(date_plan)} : " + " / ".join(fmt_duree(v) for v in vals))
+        n_arret, part = arret([lu for lu in longues if lu < lundi_plan], lundi_plan) if vals else (0, 1)
+        if n_arret:
+            habituelle = depart
+            depart = max(DEPART_MINI, arrondi5(part * mediane(vals)))
+            src_depart += (f" ; {n_arret} semaine(s) sans course juste avant le plan → "
+                           f"{part:.0%} de {fmt_duree(habituelle)}, arrondi à 5 min, 30 min au "
+                           "moins").replace("%", " %")
+            debut_30 = s1 + timedelta(days=6 - 30)
+            if not any(jj >= debut_30 for jj, _, _ in histo):
+                histo.append((s1 - timedelta(days=1), float(depart),
+                              en_km(depart, allure_ef) if allure_ef else None))
+                src_depart += (" ; aucune sortie dans les 30 derniers jours, ce départ sert de "
+                               "référence au plafond 1,10 ×")
         sautees = [lu for lu in sorted(semaines_course) if not debute
                    and min(semaines_ok) < lu < lundi_plan]
         if sautees:
@@ -336,7 +350,9 @@ def commande(e):
         f"Calcul de la sortie longue : départ {fmt_duree(depart)} ("
         + ("dernière sortie longue de la reprise" if depart_reprise is not None
            else "débutant qui ne court pas encore" if not vals
-           else f"médiane des {len(vals)} semaines au {fmt_date(date_plan)}")
+           else (f"{part:.0%} de la ".replace("%", " %") if n_arret else "")
+           + f"médiane des {len(vals)} semaines au {fmt_date(date_plan)}"
+           + (f", {n_arret} semaine(s) d'arrêt" if n_arret else ""))
         + f") · pic visé {fmt_duree(pic)} (borne : {borne}) · {n_ch} semaines de charge, "
         f"{n_al} allégées · + {x} min par semaine en moyenne, chaque hausse ≤ 1,10 ×{fin}."
     )
