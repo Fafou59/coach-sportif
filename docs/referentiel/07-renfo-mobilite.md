@@ -65,6 +65,7 @@ Ce fichier fixe comment le coach prescrit le renforcement (renfo) et la mobilit�
 **6. Placement par rapport aux séances dures**
 - **Règle** : jamais de renfo lourd des membres inférieurs ni de pliométrie dans les 24 h qui précèdent une séance dure (Doma 2017). Deux placements permis, choisis en construisant la semaine-type : le lendemain de la séance dure, ou le même jour après celle-ci (« dur sur dur », pratique de coaching non démontrée). Décision utilisateur du 14/11/2026.
 - **Valeur par défaut** :
+  - **Renfo lourd** (Q257 du 27/12/2026) : exercice des membres inférieurs mené à **2 répétitions en réserve ou moins** (RIR ≤ 2), haltères à la maison compris (règle 5). La phase d'apprentissage (RIR 3–4, règle 4) et le poids du corps loin de l'échec n'en sont pas : ils se placent n'importe quel jour. Ex. squats au poids du corps le lundi, VMA le mardi : permis. Indice D : seuil déduit des règles 4 et 5, sans étude.
   - Débutant en renfo (technique encore fragile) : **le lendemain de la séance dure**, à condition qu'il reste ≥ 24 h avant la séance dure suivante.
   - Athlète à l'aise en renfo ou manquant de jours : même jour possible, dans l'ordre fixé par la règle 9 (endurance d'abord après une séance dure ; idéalement quelques heures plus tard, sinon juste après).
   - Haut du corps et gainage : n'importe quel jour.
@@ -151,6 +152,7 @@ Ce fichier fixe comment le coach prescrit le renforcement (renfo) et la mobilit�
 | Statut des volets C (07.1 débutants, 07.2 coureurs) | Valeur de départ, non plus règle (17/11) |
 | Progression débutant | Apprentissage 4–6 sem. → force 6–10 sem. → ajout de la pliométrie (course) ; pliométrie retardée sur critère observé (récupération lente, antécédent de blessure, tendons sensibles), pas sur l'âge (17/11) |
 | Placement du renfo lourd des membres inférieurs | Jamais dans les 24 h avant une séance dure ; lendemain par défaut (débutant en renfo), même jour après la séance dure possible (ordre : règle 9) |
+| Définition du renfo lourd | Membres inférieurs à RIR ≤ 2, maison comprise ; apprentissage (RIR 3–4) et poids du corps loin de l'échec : non (Q257, 27/12) |
 | Renfo la veille d'une sortie longue en endurance (clé mais pas dure) | À éviter si possible, non bloquant |
 | Introduction du renfo = hausse de la semaine (03, règle 6) | Petite hausse, compatible avec la hausse forte de la semaine (révisé le 17/11/2026 avec 03.6) |
 | Affûtage | Dernier renfo lourd à J-7/J-10, plus rien après J-4 |

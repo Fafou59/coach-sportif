@@ -132,6 +132,47 @@ class GardeFous(unittest.TestCase):
         r = commande(cas(semaine(0, 30, 35, 0), passees, niveau="debutant", terrain="trail"))
         self.assertTrue(any("ramener à 33 min" in s for s in r.signaux))
 
+    def test_debutant_sous_30_min(self):
+        # Q258 : 3 × 20 → 3 × 25 min, temps couru 3 × 10 = 30 → 33,6 min (+12 %) : une hausse
+        # forte. 3 × 20 → 3 × 26 min : +6 min, la sortie longue compte aussi. 30 → 35 min : même
+        # chose, au-delà de 30 min de séance.
+        def couru(s, m):
+            return [{**x, "temps_couru_min": m} for x in s]
+        for avant, apres, attendu in ((20, 25, 1), (20, 26, 2), (30, 35, 2)):
+            passees = [couru(semaine(r, avant, avant, 0), 10) for r in (-2, -1)]
+            r = commande(cas(couru(semaine(0, apres, apres, 0), 11.2), passees, niveau="debutant"))
+            fortes = r.donnees["semaines"][0]["hausses_fortes"]
+            self.assertEqual(len(fortes), attendu, fortes)
+            self.assertIn("temps couru +12 %", fortes)
+        # Un intermédiaire n'a pas cette exception : 20 → 25 min = +25 %
+        r = commande(cas(semaine(0, 20, 25), [semaine(-2, 20, 20), semaine(-1, 20, 20)]))
+        self.assertTrue(any("sortie longue" in x for x in r.donnees["semaines"][0]["hausses_fortes"]))
+
+    def test_dure_exige_sur_les_seances_prevues(self):
+        controlee = semaine(0, 45, 60)
+        del controlee[1]["dure"]
+        with self.assertRaisesRegex(DonneeManquante, r"seances\[1\]\.dure"):
+            commande(cas(controlee, [semaine(-2, 45, 60), semaine(-1, 45, 60)]))
+        # Dans la semaine de référence : signalé, jamais compté comme « pas dure »
+        passee = semaine(-1, 45, 60)
+        del passee[1]["dure"]
+        r = commande(cas(semaine(0, 45, 60), [semaine(-2, 45, 60), passee]))
+        self.assertTrue(any("séances dures non comparées" in s for s in r.signaux))
+
+    def test_premiere_descente(self):
+        # 05.10 : première descente (1) + séances dures 1 → 2 = 2 hausses fortes
+        passees = [semaine(-2, 45, 60), semaine(-1, 45, 60)]
+        for dures, attendu in ((1, True), (2, False)):
+            controlee = semaine(0, 45, 60, dures)
+            controlee[2]["premiere_descente"] = True
+            self.assertEqual(commande(cas(controlee, passees)).donnees["respectes"], attendu)
+
+    def test_seance_dure_a_velo(self):
+        # 01.6 : le vélo partage le budget ; 1 → 1 + 1 à vélo, et volume 25 → 27,7 km (+11 %)
+        passees = [semaine(-2, 45, 60), semaine(-1, 45, 60)]
+        r = commande(cas(semaine(0, 50, 66), passees, dures_autres=["2026-11-20"]))
+        self.assertIn("séances dures 1 → 2", r.donnees["semaines"][0]["hausses_fortes"])
+
     def test_semaines_enchainees(self):
         # Le plafond de la 2e semaine part de la sortie prévue la 1re : 66 × 1,10 = 72,6
         e = cas(semaine(0, 45, 66), [semaine(-2, 45, 60), semaine(-1, 45, 60)], terrain="trail")

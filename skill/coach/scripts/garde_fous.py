@@ -1,7 +1,7 @@
 """Garde-fous de volume sur des semaines construites (03, règles 1, 2, 6, 8 et 10).
 
 Sous-commande `garde-fous`. Les semaines contrôlées s'enchaînent : chacune entre dans
-l'historique de la suivante.
+l'historique de la suivante. `grille` reprend ces contrôles (lignes G1 à G3) par `controles`.
 """
 
 import math
@@ -30,13 +30,16 @@ def fmt_pct(p):
     return f"{p:+.0f} %".replace("-", "−")
 
 
-def lire_seance(a, nom, ef):
+def lire_seance(a, nom, ef, prevue=False):
+    if prevue:
+        lire(a, "dure", f"{nom}.dure, true ou false : séance dure ou non", bool)
     s = {"date": lire_date(a, "date", f"{nom}.date"),
          "min": float(lire(a, "duree_min", f"{nom}.duree_min", (int, float))),
          "km": lire(a, "distance_km", f"{nom}.distance_km", (int, float), defaut=None),
          "couru": lire(a, "temps_couru_min", f"{nom}.temps_couru_min", (int, float), defaut=None),
          "d_plus": lire(a, "d_plus_m", f"{nom}.d_plus_m", (int, float), defaut=None),
-         "dure": a.get("dure")}
+         "dure": a.get("dure"), "course": a.get("course"),
+         "premiere_descente": a.get("premiere_descente")}
     if s["km"] is None and ef:
         s["km"] = s["min"] * 60 / ef
     return s
@@ -61,6 +64,10 @@ def commande(e):
                                   + ", ".join(TYPES) + ".")
         types[lundi(lire_date({"j": jour}, "j", "types_semaines"))] = t
 
+    # Séances dures des autres sports : même budget (01, règle 6)
+    dures_autres = [lundi(lire_date({"d": d}, "d", "dures_autres")) for d in
+                    lire(e, "dures_autres", "dates des séances dures à vélo", list, defaut=[])]
+
     histo = [lire_seance(a, f"activites[{n}]", ef) for n, a in enumerate(acts)]
     prevues = []
     for n, s in enumerate(semaines):
@@ -68,7 +75,7 @@ def commande(e):
         if lun.weekday():
             raise DonneeManquante(f"Date invalide : semaines[{n}].lundi n'est pas un lundi.")
         types[lun] = lire_choix(s, "type", f"semaines[{n}].type", TYPES, defaut="pleine")
-        seances = [lire_seance(a, f"semaines[{n}].seances[{m}]", ef) for m, a in enumerate(
+        seances = [lire_seance(a, f"semaines[{n}].seances[{m}]", ef, True) for m, a in enumerate(
             lire(s, "seances", f"semaines[{n}].seances", list))]
         if not seances or any(lundi(x["date"]) != lun for x in seances):
             raise DonneeManquante(f"Donnée invalide : semaines[{n}].seances, une séance manque ou "
@@ -104,9 +111,10 @@ def commande(e):
     donnees, depassements = [], 0
     for lun, seances in prevues:
         tete = f"Sem. du {fmt_date(lun)}"
-        d = {"lundi": lun.isoformat(), "depassements": []}
+        d = {"lundi": lun.isoformat(), "depassements": [], "controles": []}
 
-        def alerte(texte):
+        def alerte(texte, ligne, statut="❌"):
+            d["controles"].append({"id": ligne, "statut": statut, "texte": texte})
             r.signaux.append(f"{tete} : {texte}")
             d["depassements"].append(texte)
 
@@ -121,7 +129,7 @@ def commande(e):
             elif not passe:
                 lignes.append((v, f"{nom}, non comparé"))
                 alerte(f"{nom} : aucune sortie dans les 30 jours d'avant, 1,10 × non comparé "
-                       "(reprise après arrêt : 03, règle 8).")
+                       "(reprise après arrêt : 03, règle 8).", "G1", "❔")
             else:
                 m = max(passe, key=lambda x: x[unite_sl])
                 ref = m[unite_sl]
@@ -129,6 +137,9 @@ def commande(e):
                 ok = v <= cap + 1e-9
                 montre = math.floor(cap * (10 if unite_sl == "km" else 1) + 1e-9)
                 montre = montre / 10 if unite_sl == "km" else montre
+                if v > d.get("plus_longue", {"v": -1})["v"]:
+                    d["plus_longue"] = {"v": v, "texte": f"{nb(v, unite_sl)} {'≤' if ok else '>'} "
+                                                         f"{nb(montre, unite_sl)}"}
                 comp = (f"{nom} {'≤' if ok else '>'} 1,10 × {nb(ref, unite_sl)} (sortie du "
                         f"{fmt_date(m['date'])}) = {nb(montre, unite_sl)} {'✅' if ok else '❌'}")
                 lignes.append((v, comp))
@@ -136,7 +147,10 @@ def commande(e):
                     ratio = v / ref
                     alerte(comp + (" ; plus du double" if ratio > 2 else
                                    " ; alerte forte, au-delà de 1,30 ×" if ratio > 1.3 else "")
-                           + f" : ramener à {nb(montre, unite_sl)} (03, règle 1).")
+                           + (f" : course {s['course']}, pic de course à dire et à faire choisir "
+                              "(03, règle 1)." if s["course"] in ("B", "C") else
+                              f" : ramener à {nb(montre, unite_sl)} (03, règle 1)."),
+                           "G1", "⚠️" if s["course"] in ("B", "C") else "❌")
             histo.append(s)
         r.calculs.append(f"{tete}, {len(seances)} séance(s), la plus longue : "
                          f"{max(lignes, key=lambda x: x[0])[1]} (03, règle 1).")
@@ -152,13 +166,14 @@ def commande(e):
                              "(06, règle 1).")
         elif not ss or t in SAUTEES:
             alerte("cumul sur 2 semaines non comparé, aucune séance dans la semaine de "
-                   f"référence du {fmt_date(lr)} (03, règle 2).")
+                   f"référence du {fmt_date(lr)} (03, règle 2).", "G2", "❔")
         elif t == "imprevu":
             alerte(f"la semaine du {fmt_date(lr)} a été réduite par un imprévu : volume de reprise "
-                   "selon la durée de l'arrêt (03, règle 8), pas 1,30 ×.")
+                   "selon la durée de l'arrêt (03, règle 8), pas 1,30 ×.", "G2", "❔")
         else:
             ref = sum(x[cle_vol] for x in ss)
             ok = vol <= 1.30 * ref + 1e-9
+            d["cumul_pct"] = pct(vol, ref)
             comp = (f"cumul sur 2 semaines : {nb(ref, unite_vol)} (sem. du {fmt_date(lr)}"
                     + (", dernière semaine pleine d'avant" if lr != lun - timedelta(days=14)
                        else "")
@@ -166,24 +181,27 @@ def commande(e):
             r.calculs.append(f"{tete}, {comp} (03, règle 2).")
             if not ok:
                 alerte(f"{comp} : plafond {nb(math.floor(1.30 * ref + 1e-9), unite_vol)} "
-                       "(03, règle 2).")
+                       "(03, règle 2).", "G2")
 
         # 03, règles 2 et 6 : hausse face à la dernière semaine pleine (QS29)
         lr, ss = reference(lun - timedelta(days=7))
         if not ss or types.get(lr) in SAUTEES:
             alerte("hausses non comparées, aucune séance dans la semaine de référence du "
-                   f"{fmt_date(lr)} (03, règle 6).")
+                   f"{fmt_date(lr)} (03, règle 6).", "G3", "❔")
         else:
             ref = sum(x[cle_vol] for x in ss)
             p = pct(vol, ref)
             sl_ref = max(x["min"] for x in ss)
             p_sl = pct(sl, sl_ref)
-            n_dur, n_ref = sum(bool(x["dure"]) for x in seances), sum(bool(x["dure"]) for x in ss)
+            n_dur = sum(bool(x["dure"]) for x in seances) + dures_autres.count(lun)
+            n_ref = sum(bool(x["dure"]) for x in ss) + dures_autres.count(lr)
             fortes = []
             if p > 10 + 1e-9:
                 fortes.append(f"{nom_vol} {fmt_pct(p)}")
             # En reprise, la sortie longue est fixée et bornée par le tableau (06, règle 1 ; QS32)
-            if types[lun] != "reprise" and (p_sl > 10 + 1e-9 or sl - sl_ref > 15):
+            # Débutant : +5 min par semaine jusqu'à 30 min de séance (03, règles 6 et 10 ; Q258)
+            petite = niveau == "debutant" and sl <= 30 and sl - sl_ref <= 5
+            if types[lun] != "reprise" and not petite and (p_sl > 10 + 1e-9 or sl - sl_ref > 15):
                 fortes.append(f"sortie longue {fmt_pct(p_sl)} (+{sl - sl_ref:.0f} min)")
             d_plus = None
             if terrain == "trail" and all(x["d_plus"] is not None for x in seances + ss):
@@ -192,15 +210,17 @@ def commande(e):
                     d_plus = a, b
                     if pct(b, a) > 15 + 1e-9:           # QS48
                         fortes.append(f"D+ {fmt_pct(pct(b, a))}")
-            if all(x["dure"] is None for x in ss):
+            if any(x["dure"] is None for x in ss):
                 if n_dur:
                     alerte("séances dures non comparées : `dure` manque sur les séances de la "
-                           f"semaine du {fmt_date(lr)} (03, règle 6).")
+                           f"semaine du {fmt_date(lr)} (03, règle 6).", "G3", "❔")
             elif n_dur > n_ref:
                 fortes.append(f"séances dures {n_ref} → {n_dur}")
+            if any(x["premiere_descente"] for x in seances):
+                fortes.append("première descente en EF")            # 05, règle 10
             d["hausses_fortes"] = fortes
             if types[lun] == "reprise" and n_dur > 1:
-                alerte(f"{n_dur} séances dures pendant la reprise : une seule (06, règle 1).")
+                alerte(f"{n_dur} séances dures pendant la reprise : une seule (06, règle 1).", "G4")
             r.calculs.append(
                 f"{tete}, face à la semaine du {fmt_date(lr)} : {nom_vol} {nb(ref, unite_vol)} → "
                 f"{nb(vol, unite_vol)} ({fmt_pct(p)}, repère {REPERES[niveau]} %) ; plus longue "
@@ -217,7 +237,7 @@ def commande(e):
                                  + f", une au plus {'✅' if ok else '❌'} (03, règle 6).")
                 if not ok:
                     alerte(f"{len(fortes)} hausses fortes ({' ; '.join(fortes)}) : en garder une "
-                           "(03, règle 6).")
+                           "(03, règle 6).", "G3")
                 if p > REPERES[niveau]:
                     r.signaux.append(f"{tete} : {nom_vol} {fmt_pct(p)}, au-dessus du repère de "
                                      f"{REPERES[niveau]} % ; indicateur à dire, non bloquant "
@@ -229,6 +249,9 @@ def commande(e):
             elif terrain == "trail":
                 r.signaux.append(f"{tete} : D+ non comparé, `d_plus_m` manque ou la semaine de "
                                  "référence n'en a pas (03, règle 6).")
+                if any(x["d_plus"] is None for x in seances + ss):
+                    d["controles"].append({"id": "G3", "statut": "❔", "texte":
+                                           "D+ non comparé, `d_plus_m` manque (03, règle 6)."})
         depassements += len(d["depassements"])
         donnees.append(d)
 
