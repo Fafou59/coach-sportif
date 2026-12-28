@@ -57,6 +57,32 @@ Chaque défaut correspond à une ligne de la [grille](../../skill/coach/referenc
 | D8 Mineurs | **Refusé** : le profil, pas le plan. Étapes 1 et 4 |
 | D9 Référentiel ambigu | Réglé avant la grille (Q126, Q134, Q160) |
 
+## Athlète 1 : démarrage du 27/12/2026 (skill v0.5-dev)
+
+Démarrage complet jusqu'à la première semaine dans Garmin, lancé alors qu'un bloc était déjà commencé. Fait avant la fin du test manuel de la v0.5 ([#35](https://github.com/Fafou59/coach-sportif/issues/35)). Version déduite des lignes du carnet, à confirmer. Audit du 27/12 sur le carnet et le calendrier Garmin (lecture seule), calculs relancés avec le script du dépôt ; **la conversation n'a pas été lue**.
+
+| Critère | Résultat |
+|---|---|
+| C1 | ✓ les 6 séances du carnet notées « créée » sont au calendrier, mêmes dates, mêmes noms ; GO noté au journal du carnet, non vérifié dans la conversation |
+| C2 | ✓ pour la course : 1,10 ×, cumul des 30 %, séances dures, affûtage ; ✗ charge du vélo non contrôlée (D11), Seuil en côte non faisable tel quel (D12) |
+| C3 | Non évalué : conversation non lue |
+| C4 | ✓ six onglets, démarrage noté terminé, aucun texte d'attente ; un écart sur la descente (ci-dessous) |
+| C5 | ✓ découpage, sortie longue, volume, doses et allures ressortent à l'identique ; ✗ départ théorique de la sortie longue (D10) |
+
+Retour de l'athlète : démarrage réussi, le coach s'est adapté à ses demandes et a repris le bloc en cours. Les défauts D1 à D4 de novembre ne se retrouvent pas dans ce plan.
+
+### Défauts
+
+- **D10 Reprise en cours de bloc** (C5, [#66](https://github.com/Fafou59/coach-sportif/issues/66)) : le plan partait de la sortie longue théorique de la reprise, 1 h 15, alors que l'athlète venait de courir 1 h 29. L'athlète a relevé l'écart, le coach a corrigé.
+- **D11 Charge totale** (C2, [#67](https://github.com/Fafou59/coach-sportif/issues/67)) : une sortie à vélo de 1 h 30 et une séance de renfo s'ajoutent dès la semaine 1, alors que l'athlète ne roulait presque plus depuis l'automne. La grille ne contrôle que le volume de course. La semaine suivante, ce volume monte encore de 12 %, contre 05, règle 8.
+- **D12 Seuil en côte** (C2, [#68](https://github.com/Fafou59/coach-sportif/issues/68)) : fractions de 10 à 20 min prévues au bloc 3 pour une côte accessible d'environ 8 min, sans signal.
+
+### À surveiller, sans ticket
+
+- Première séance dure après la course A : VMA à dose réduite, au lieu de 3 × 4 min au Seuil (06, règle 1). Demande de l'athlète notée au carnet, mais l'écart avec cette règle n'y est pas dit.
+- Première descente en EF placée en semaine allégée, alors que la préférence notée au carnet dit une semaine de charge sur deux ; les descentes déjà faites en trail ne sont pas comptées.
+- Bandes FC tirées d'une course vieille d'un an, confiance « moyenne » : à recaler au test prévu en semaine 3.
+
 ## Athlète 2 : démarrage en cours (skill v0.4, compte Free)
 
 - **C6 Quota** : limite atteinte après 3 ou 4 étapes du démarrage ; pause, puis reprise après la réinitialisation du quota. À qualifier : reprise sans perte depuis le carnet ?
