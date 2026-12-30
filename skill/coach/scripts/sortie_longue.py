@@ -11,6 +11,7 @@ from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, allure_ef as lire_al
                     arrondi1, arrondi5, fmt_date, fmt_duree, lire, lire_choix, lire_date, lundi,
                     mediane, plancher5)
 from decoupage import decouper
+from realise import ecart_fort, pct_ecart
 
 # Tableau 05.3, en minutes : débutant, intermédiaire, confirmé (Q240).
 TABLEAU_05_3 = {
@@ -168,10 +169,14 @@ def commande(e):
     depart_reprise = lire(e, "depart_reprise_min",
                           "après une reprise : dernière sortie longue de la reprise",
                           (int, float), defaut=None)
-    if any(not c["velo"] for c in st["courses_a"]) and depart_reprise is None:
+    realise = st["realise"]
+    if (st["apres_a"] or realise) and depart_reprise is None:
         raise DonneeManquante(
             "Donnée manquante : depart_reprise_min (dernière sortie longue de la reprise après "
             f"la course A du {fmt_date(st['courses_a'][-1]['date'])}, en min) (05, règle 12).")
+    theorie = depart_reprise if realise else None
+    if not st["apres_a"]:               # bloc 1 passé : la théorie ne fixe plus le départ
+        depart_reprise = None
     allure_ef, source_ef = lire_allure_ef(e, date_plan)
     if o["sport"] == "velo":
         raise DonneeManquante("Sortie longue vélo : pas de série calculée, le coach applique 05, règle 7.")
@@ -192,8 +197,8 @@ def commande(e):
         jj = lire_date(a, "date", f"activites[{n}].date")
         du = float(lire(a, "duree_min", f"activites[{n}].duree_min", (int, float)))
         km = lire(a, "distance_km", f"activites[{n}].distance_km", (int, float), defaut=None)
-        if jj >= date_plan:
-            continue
+        if jj > date_plan or jj >= s1 or (jj == date_plan and not realise):
+            continue                    # séances du jour lues après une reprise (Q283)
         histo.append((jj, du, km))
         lu = lundi(jj)
         if a.get("course"):
@@ -217,6 +222,28 @@ def commande(e):
         veille = s1 - timedelta(days=1)
         histo.append((veille, float(depart), en_km(depart, allure_ef) if allure_ef else None))
         src_depart = "dernière sortie longue de la reprise, 06, règle 1"
+    elif realise:
+        habituelle = realise.niveau(realise.longues, theorie, reduire=False)
+        brut = realise.niveau(realise.longues, theorie)
+        if brut is None:
+            brut = habituelle
+        depart = arrondi5(brut)
+        if realise.arret and realise.avant:
+            depart = min(arrondi5(habituelle), max(DEPART_MINI, depart))
+        src_depart = realise.explique(realise.longues, fmt_duree) + ", arrondi à 5 min"
+        debut_30 = s1 + timedelta(days=6 - 30)
+        if not any(jj >= debut_30 for jj, _, _ in histo):
+            histo.append((s1 - timedelta(days=1), float(depart),
+                          en_km(depart, allure_ef) if allure_ef else None))
+            src_depart += (" ; aucune sortie dans les 30 derniers jours, ce départ sert de "
+                           "référence au plafond 1,10 ×")
+        r.calculs.append(f"Théorie → réel : sortie longue {fmt_duree(theorie)} → "
+                         f"{fmt_duree(depart)} ({pct_ecart(depart, theorie)}) (06, règle 1).")
+        if ecart_fort(depart, theorie):
+            r.signaux.append(f"Sortie longue de départ : {fmt_duree(depart)} réalisée, "
+                             f"{fmt_duree(theorie)} prévue par la reprise "
+                             f"({pct_ecart(depart, theorie)}) ; le plan part du réalisé, à dire au "
+                             "verdict (06, règle 1).")
     else:
         lundi_plan = lundi(date_plan)
         semaines_ok = sorted([lu for lu in longues if lu < lundi_plan
@@ -371,6 +398,7 @@ def commande(e):
     r.ligne = (
         f"Calcul de la sortie longue : départ {fmt_duree(depart)} ("
         + ("dernière sortie longue de la reprise" if depart_reprise is not None
+           else f"{realise.source()}, théorie {fmt_duree(theorie)}" if realise
            else "débutant qui ne court pas encore" if not vals
            else (f"{part:.0%} de la ".replace("%", " %") if n_arret else "")
            + f"médiane des {len(vals)} semaines au {fmt_date(date_plan)}"

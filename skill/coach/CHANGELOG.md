@@ -2,6 +2,7 @@
 
 ## Non publié (en préparation de la v0.5)
 
+- #66 Démarrage après la reprise (Q273–Q286, QS53) : quand la semaine 1 tombe après la date théorique du bloc 1, le plan part du réalisé, en plus comme en moins, au lieu de la reprise théorique. Départ de la sortie longue et du volume = la plus haute des 4 dernières semaines, au plus 1,10 × la deuxième ; semaines de charge déjà faites comptées dans le premier bloc ; une semaine à 80 % ou moins tient lieu d'allégée, deux de suite se traitent comme un arrêt ; première séance dure à 3 × 4 min au Seuil quelle que soit sa date (`premiere_seance_dure`). `reprise` compare chaque semaine finie au tableau et signale un écart de plus de 10 %. Courses A demandées sur 12 semaines. `doses` accepte un bloc dont la seule semaine de charge est celle du retour de l'intensité.
 - #64 Débutant sous 30 min (Q268, Q272, QS52) : séances + 5 min par semaine jusqu'à 30 min dans `sortie-longue` et `volume`, comme dans la règle 10 de 03, au lieu de +10 % ; 3 × 20 min donne 25, 30 min puis la ligne régulière, et le plan atteint son pic. Temps couru inchangé (+10 ou +15 %). Après un arrêt, la durée des séances reste et le temps couru baisse, sans passer sous le départ de celui qui part de zéro (Q272) ; la sortie longue de départ ne dépasse plus l'habituelle.
 - #43 Consentements : « sans objet » proposé dans le message et noté au carnet (Q269).
 - #35 « Économie de quota » devient « Économie de contexte », mêmes consignes, raison mise à jour (ADR 0005).

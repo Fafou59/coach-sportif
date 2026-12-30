@@ -12,7 +12,8 @@ from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, Resultat, allure_ef,
                     arret as lire_arret, arrondi1, fmt_date, fmt_duree, lire, lire_choix,
                     lire_date, lundi, mediane)
 from decoupage import decouper
-from garde_fous import SAUTEES, TYPES
+from garde_fous import SAUTEES
+from realise import ecart_fort, lire_types, pct_ecart
 from reprise import JOURS, lire_semaine_type
 
 DUREE_REPERE = {"debutant": 40, "intermediaire": 50, "confirme": 60}   # min, hors sortie longue
@@ -89,17 +90,6 @@ def repartir(reste, plafonds, mini):
     return sorted(parts.items()), sorted(retires), reste
 
 
-def lire_types(e):
-    types = {}
-    for jour, t in lire(e, "types_semaines", "type des semaines passées non pleines", dict,
-                        defaut={}).items():
-        if t not in TYPES:
-            raise DonneeManquante(f"Valeur invalide : types_semaines {jour} = {t!r} ; attendu : "
-                                  + ", ".join(TYPES) + ".")
-        types[lundi(lire_date({"j": jour}, "j", "types_semaines"))] = t
-    return types
-
-
 def commande(e):
     if lire(e, "objectif_a.sport", "route ou trail") == "velo":
         raise DonneeManquante("Volume à vélo : pas de série calculée, le coach applique 05, règle 7 "
@@ -112,8 +102,8 @@ def commande(e):
     niveau = lire_choix(e, "niveau", "debutant, intermediaire ou confirme", NIVEAUX)
     acts = lire(e, "activites", "séances de course : date, duree_min, distance_km, course", list)
     allegee = lire_choix(e, "allegee", "-25% ou maintenue", tuple(ALLEGEE), defaut="-25%")
-    apres_a = any(not c["velo"] for c in st["courses_a"])
-    a_zero = niveau == "debutant" and not acts and not apres_a
+    apres_a, realise = st["apres_a"], st["realise"]
+    a_zero = niveau == "debutant" and not acts and not apres_a and not realise
 
     # Jours de course et contraintes
     semaine_type = lire_semaine_type(e, False)
@@ -155,8 +145,9 @@ def commande(e):
     lundi_plan = lundi(date_plan)
     reel, reel_couru, semaines_course = {}, {}, set()
     for n, a in enumerate(acts):
-        lu = lundi(lire_date(a, "date", f"activites[{n}].date"))
-        if lu >= lundi_plan:
+        jj = lire_date(a, "date", f"activites[{n}].date")
+        lu = lundi(jj)
+        if lu >= lundi_plan and not (realise and lu == realise.en_cours and jj <= date_plan):
             continue
         du = float(lire(a, "duree_min", f"activites[{n}].duree_min", (int, float)))
         km = a.get("distance_km") if u.nom == "km" else None
@@ -166,6 +157,11 @@ def commande(e):
         if a.get("course"):
             semaines_course.add(lu)
     types = lire_types(e)
+    if realise:                         # semaine réduite : jamais la référence des 30 % (Q285)
+        for lu in realise.reduites + ([realise.en_cours] if realise.en_cours else []):
+            if (lu in realise.reduites or not realise.en_cours_pleine) \
+                    and types.get(lu) not in SAUTEES:
+                types[lu] = "allegee"
     debut = sl.donnees["debut"]                         # semaines à +5 min par séance (Q268)
 
     # 1. Départ (Q221)
@@ -181,6 +177,37 @@ def commande(e):
                                   "de reprise", (int, float))) if couru else None
         r.calculs.append(f"Départ : {u.fmt(depart)} ({src}), volume de la semaine 1 "
                          "(03, règle 11 ; 06, règle 1).")
+    elif realise:
+        cle = u.nom
+        aide = f"ligne « Calcul de la reprise », en {cle}"
+        theorie = float(lire(e, f"volume_bloc1_{cle}", "bloc 1, " + aide, (int, float)))
+        reference = float(lire(e, f"volume_reference_{cle}", "volume de référence, " + aide,
+                               (int, float)))
+        depart = u.arrondi(realise.niveau(reel, theorie, reduire=not debut))
+        src, arret = realise.source(), realise.arret
+        depart_couru = None
+        if couru:
+            habituel = realise.niveau(reel_couru, reduire=False)
+            if habituel is None:
+                habituel = float(lire(e, "temps_couru_depart_min", "temps couru de la dernière "
+                                      "semaine de reprise", (int, float)))
+            depart_couru = habituel
+            if arret:                   # au moins le départ de qui part de zéro (Q272)
+                zero = len(semaine_type) * COURU_DEPART[bool(e.get("tient_12_min"))]
+                depart_couru = max(realise.niveau(reel_couru) or habituel * realise.part,
+                                   min(habituel, zero))
+        r.calculs.append(f"Départ : {u.fmt(depart)} ({realise.explique(reel, u.fmt)}) ; la semaine 1 "
+                         "fait la première hausse (03, règle 11 ; 06, règle 1).")
+        r.calculs.append(f"Théorie → réel : volume {u.fmt(theorie)} → {u.fmt(depart)} "
+                         f"({pct_ecart(depart, theorie)}) (06, règle 1).")
+        if ecart_fort(depart, theorie):
+            r.signaux.append(f"Volume de départ : {u.fmt(depart)} réalisé, {u.fmt(theorie)} prévu "
+                             f"par la reprise ({pct_ecart(depart, theorie)}) ; le plan part du "
+                             "réalisé, à dire au verdict (06, règle 1).")
+        src += f", théorie {u.fmt(theorie)}"
+        if arret > 4:
+            r.signaux.append("Arrêt de plus de 4 semaines : sans intensité pendant 1–2 "
+                             "semaines (03, règle 8).")
     elif a_zero:
         nb = len(semaine_type)
         depart = float(nb * sortie_longue.DEPART_DEBUTANT)

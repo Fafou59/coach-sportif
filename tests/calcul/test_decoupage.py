@@ -122,10 +122,14 @@ class CoursesRecentes(unittest.TestCase):
         self.assertEqual(st["s1"], date(2027, 1, 4))
 
     def test_bloc_1_deja_passe(self):
-        # reprise finie avant la date du plan : la semaine 1 ne recule pas dans le passé
-        st, _ = decouper(self.entrees(
-            courses_recentes=[{"date": "2026-11-15", "priorite": "A"}], debut_bloc1="2026-11-30"))
+        # la semaine 1 ne recule pas dans le passé ; le plan part du réalisé (test_realise.py)
+        course = dict(courses_recentes=[{"date": "2026-11-15", "priorite": "A"}],
+                      debut_bloc1="2026-11-30")
+        self.refus("activites", **course)
+        st, _ = decouper(self.entrees(**course, activites=[
+            {"date": f"2026-{j}", "duree_min": 120} for j in ("11-24", "12-01", "12-08", "12-15")]))
         self.assertEqual(st["s1"], date(2026, 12, 21))
+        self.assertIsNotNone(st["realise"])
 
     def test_course_b_ne_deplace_rien(self):
         st, r = decouper(self.entrees(

@@ -194,6 +194,14 @@ _À éviter_ : bilan de fin d'objectif, débrief
 Période qui va du lendemain d'une course objectif A au premier jour du bloc 1. Elle se découpe en semaines de reprise (R1, R2…), suit un tableau fixe de volume et contient le retour de l'intensité. « Reprise » seul désigne le retour après un arrêt (maladie, blessure, interruption).
 _À éviter_ : récupération (c'est l'état de l'athlète, pas une période du plan), reverse taper
 
+**Démarrage après la reprise** :
+Démarrage dont la semaine 1 tombe après la date théorique du bloc 1 : l'athlète a repris seul après sa course objectif A, et le plan part de ce qu'il a réalisé. Il se distingue du démarrage en pleine reprise, où le tableau de la Reprise après course s'applique encore.
+_À éviter_ : démarrage en cours de bloc (un bloc n'existe qu'une fois validé)
+
+**Semaine réduite** :
+Semaine déjà courue dont le volume vaut 80 % ou moins de la dernière semaine pleine, quelle que soit la cause. Au démarrage après la reprise, une seule tient lieu de semaine d'allègement ; plusieurs de suite se traitent comme un arrêt.
+_À éviter_ : semaine allégée (réservé à celle que le plan prévoit)
+
 ### Méthode
 
 **Référentiel de règles** :

@@ -100,7 +100,12 @@
    {"date": "2026-11-29", "duree_min": 80, "distance_km": 14.55, "facile": true},
    {"date": "2026-12-01", "duree_min": 40, "distance_km": 7.27, "facile": true},
    {"date": "2026-12-03", "duree_min": 30, "distance_km": 5.45, "facile": true},
-   {"date": "2026-12-06", "duree_min": 190, "distance_km": 42.2, "course": "A"}
+   {"date": "2026-12-06", "duree_min": 190, "distance_km": 42.2, "course": "A"},
+   {"date": "2026-12-17", "duree_min": 30, "distance_km": 5.45, "facile": true},
+   {"date": "2026-12-20", "duree_min": 45, "distance_km": 8.18, "facile": true},
+   {"date": "2026-12-22", "duree_min": 40, "distance_km": 7.27, "facile": true},
+   {"date": "2026-12-24", "duree_min": 40, "distance_km": 7.27, "facile": true},
+   {"date": "2026-12-27", "duree_min": 60, "distance_km": 10.91, "facile": true}
   ],
   "allure_ef_s_km": 330,
   "footings": false

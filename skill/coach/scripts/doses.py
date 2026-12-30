@@ -342,25 +342,36 @@ def commande(e):
         if len(longues) != charges:
             raise DonneeManquante(f"Donnée invalide : sorties_longues_min, {charges} valeurs "
                                   f"attendues, {len(longues)} reçues.")
+        f = Format(1, arrondi5(longues[0] * part / 100) * 60, 1, True)
 
     # Semaines du bloc
     non_tenues = set(lire(e, "non_tenues", "rangs des semaines de charge non tenues", list,
                           defaut=[]))
     retour = lire_date(e, "retour_intensite", "retour de l'intensité, ligne de la reprise",
                        defaut=None)
+    realise = st["realise"] if numero == 1 and not faits else None
+    if realise:                         # la date théorique est passée : seule la vraie compte (Q278)
+        reelle = lire(e, "premiere_seance_dure", "date de la première séance dure depuis la course, "
+                      "ou \"aucune\"", str)
+        retour = semaines[0]["lundi"] if reelle == "aucune" else lire_date(
+            e, "premiere_seance_dure", "ou \"aucune\"")
+        if reelle != "aucune" and retour >= semaines[0]["lundi"]:
+            raise DonneeManquante("Donnée invalide : premiere_seance_dure est une séance déjà faite, "
+                                  "avant la semaine 1, sinon \"aucune\" (06, règle 1).")
     rang, formats, segments = 0, [], []
     dose, premiere = None, True
     for s in semaines:
         tete = f"Sem. {s['num']} (lun. {fmt_date(s['lundi'])}, {s['type']})"
+        rang += s["type"] == "charge"
+        if retour and lundi(retour) == s["lundi"] and (s["type"] == "charge" or realise):
+            r.calculs.append(f"{tete} : 3 × 4 min au Seuil, retour de l'intensité, seule "
+                             "séance dure (06, règle 1).")
+            segments.append((f"sem. {rang}" if s["type"] == "charge" else "allégée")
+                            + " 3 × 4 min au Seuil (retour de l'intensité)")
+            formats.append({"semaine": s["num"], "lundi": s["lundi"].isoformat(),
+                            "type": "retour", "format": "3 × 4 min", "minutes": 12})
+            continue
         if s["type"] == "charge":
-            rang += 1
-            if retour and lundi(retour) == s["lundi"]:
-                r.calculs.append(f"{tete} : 3 × 4 min au Seuil, retour de l'intensité, seule "
-                                 "séance dure (06, règle 1).")
-                segments.append("sem. 1 3 × 4 min au Seuil (retour de l'intensité)")
-                formats.append({"semaine": s["num"], "lundi": s["lundi"].isoformat(),
-                                "type": "retour", "format": "3 × 4 min", "minutes": 12})
-                continue
             if not premiere:
                 if rang - 1 in non_tenues:
                     explication = f"dose reconduite, séance de la semaine {rang - 1} non tenue"
@@ -378,9 +389,11 @@ def commande(e):
             dose = f
             segments.append(f"sem. {rang} {fmt_dose(f)}")
         else:
-            courte = dose.reps == 2 and dose.series == 1 and not dose.continu       # QS46
-            f_all = affuter(dose, 0.60, trail) if courte else reduire(dose, 0.60)
-            explication, hausse = (f"60 % de {fmt_s(temps(dose))}, "
+            entiere = dose or f         # aucune dose de charge avant elle : celle du départ (Q284)
+            courte = entiere.reps == 2 and entiere.series == 1 and not entiere.continu     # QS46
+            f_all = affuter(entiere, 0.60, trail) if courte else reduire(entiere, 0.60)
+            explication, hausse = (f"60 % de {fmt_s(temps(entiere))}"
+                                   + (", " if dose else " (dose de départ), ")
                                    + ("2 fractions plus courtes" if courte else "même fraction")), ""
             segments.append(f"allégée {fmt_dose(f_all)}")
         g = dose if s["type"] == "charge" else f_all
@@ -396,6 +409,7 @@ def commande(e):
     if any(n >= rang or n < 1 for n in non_tenues):
         r.signaux.append("non_tenues : la dernière semaine de charge du bloc ne change que le bloc "
                          "suivant (champ `depart`) (01, règle 9).")
+    dose = dose or f                    # seule semaine de charge = retour de l'intensité
     ratio = recuperation(q, dose)[1]
     if velo:
         r.calculs.append(f"Cible à vélo : {VELO[q]} (01, règle 9).")
@@ -428,6 +442,11 @@ def commande(e):
             texte_carte = f" · à la carte : {prevue_c}"
             r.calculs.append(f"À la carte : {prevue_c}, la sortie longue contient déjà l'effort "
                              "spécifique (01, règle 8).")
+
+    if carte and realise and any((s["lundi"] - lundi(retour)).days <= 7 for s in semaines):
+        r.calculs.append("À la carte : Aucune ou Légère la semaine du retour de l'intensité et la "
+                         "suivante (06, règle 1).")
+        texte_carte += " (Aucune ou Légère la semaine du retour de l'intensité et la suivante)"
 
     # Affûtage (01, règle 9)
     texte_aff, affutage = "", []

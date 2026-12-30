@@ -64,9 +64,18 @@ Donne tout ce que tu as : le script choisit la meilleure donnée (course, test, 
 | `objectif_a.distance_km` | distance officielle (route, trail) | Objectifs |
 | `objectif_a.d_plus_m` | D+ (trail) | Profil de course |
 | `rythme` | `3+1` (par défaut) ou `2+1` sur critère observé | Plan |
-| `courses_recentes` | courses des 6 dernières semaines : `date`, `priorite` (`A`, `B` ou `C`) ; `[]` s'il n'y en a pas. Inutile si `activites` est donné | Garmin et Objectifs ; priorité inconnue : ❓ à l'athlète |
+| `courses_recentes` | courses A des **12** dernières semaines, B et C des 6 dernières : `date`, `priorite` (`A`, `B` ou `C`) ; `[]` s'il n'y en a pas. Inutile si `activites` est donné | Garmin et Objectifs ; priorité inconnue : ❓ à l'athlète |
 | `blocs_faits` | nouveau découpage seulement : blocs déjà faits, `phase` (`base` ou `specifique`), `palier` (1 à 4, ou `null`), `semaines` | Plan |
-| `debut_bloc1` | exigé après une course A : lundi du bloc 1 (06, règle 1) | Plan, ligne « Calcul de la reprise » |
+| `debut_bloc1` | exigé après une course A : lundi du bloc 1, même passé (06, règle 1) | Plan, ligne « Calcul de la reprise » |
+
+**Bloc 1 déjà passé à la semaine 1** (démarrage après la reprise, 06, règle 1) : le script déduit du réalisé le départ et les semaines déjà faites. Donne en plus, à `decoupage` et à toutes les sous-commandes qui le refont :
+
+| Champ | Contenu | Source |
+|---|---|---|
+| `activites` | **toutes** les séances de course depuis la course A comprise, celles du jour aussi : `date`, `duree_min`, `distance_km` (route), `course` | Garmin |
+| `types_semaines` | seulement si l'athlète confirme que la semaine en cours est finie et réduite, ou qu'une semaine lue autrement était pleine : lundi → `allegee`, `imprevu` ou `pleine` | réponse à la ❓ |
+
+Aux bilans, garde la date de « réalisé au … », les mêmes `activites` et les mêmes `types_semaines` : les blocs restent identiques.
 
 ### `paliers`
 
@@ -98,13 +107,14 @@ Un bloc par appel. Les champs de `paliers` (à vélo : ceux de `decoupage`), plu
 
 | Champ | Contenu | Source |
 |---|---|---|
-| `date_plan` | après le démarrage : la date de la semaine 1 de la ligne « Calcul du découpage », pour retrouver les mêmes blocs | Plan |
+| `date_plan` | après le démarrage : la date de la semaine 1 de la ligne « Calcul du découpage », pour retrouver les mêmes blocs (bloc 1 déjà passé au démarrage : la date de « réalisé au … ») | Plan |
 | `bloc` | numéro du bloc ; `1` si le découpage n'a aucun bloc (affûtage seul) | Plan |
 | `depart` | semaine 2 **réellement tenue** du bloc précédent de même qualité, si elle diffère de la ligne : `{"repetitions": 3, "fraction_min": 10}` (`series` pour un 30/30) ; exigé après un nouveau découpage | Plan |
 | `non_tenues` | rangs des semaines de charge dont la principale n'a pas été tenue, ex. `[2]` : dose reconduite | bilans |
 | `sorties_longues_min` | marathon, bloc d'allure marathon ou plan trop court pour en avoir un : sorties longues des semaines de charge du bloc | série de `sortie-longue` |
 | `principale`, `a_la_carte` | qualité choisie par l'athlète à la place du calcul ; `principale` exigée à vélo : `Seuil`, `Seuil haut`, `VMA`, `Puissance en côte` (course), `Endurance de vitesse` (confirmé) | réponse à la ❓ |
 | `retour_intensite` | bloc 1 après un 10 km, si le retour de l'intensité y tombe : sa date | ligne « Calcul de la reprise » |
+| `premiere_seance_dure` | bloc 1, si sa date théorique est déjà passée : date de la première séance dure **faite** depuis la course, ou `"aucune"` ; remplace `retour_intensite` | Garmin ; en cas de doute, ❓ à l'athlète |
 
 ### `reprise`
 
@@ -118,7 +128,7 @@ Un bloc par appel. Les champs de `paliers` (à vélo : ceux de `decoupage`), plu
 | `haut_fourchettes` | `true` sur critère observé : récupération lente, blessures, tendons sensibles | Athlète |
 | `seances_dures` | débutant : `true` si le plan contient des séances dures | Plan |
 | `semaine_type` | rôle de chaque jour de course : `principale`, `a_la_carte`, `ef` ou `sortie_longue`, ex. `{"mardi": "principale", "dimanche": "sortie_longue"}` | Plan, Semaine-type |
-| `activites` | course A : séances de course des **10 semaines** avant la course : `date`, `duree_min`, `distance_km`, `course` = priorité, `facile` | Garmin |
+| `activites` | course A : séances de course des **10 semaines** avant la course, et toutes celles faites depuis (comparées au tableau, écart de plus de 10 % signalé) : `date`, `duree_min`, `distance_km`, `course` = priorité, `facile` | Garmin |
 | `allure_ef_s_km` | route : allure EF ; sans elle, médiane des sorties `facile` | Repères |
 | `footings` | marathon, ultra : `true` ou `false`, réponse de l'athlète à la ❓ | conversation |
 | `volumes_prevus_km` (trail : `volumes_prevus_min`) | course B : volumes prévus au plan pour la semaine suivante (deux pour un marathon ou plus) | Plan, ligne « Calcul du volume » |
@@ -137,7 +147,7 @@ Les champs de `decoupage`, plus :
 | `allegee` | `-25%` (par défaut) ou `maintenue` | choix de l'athlète |
 | `allure_ef_s_km` | route : allure EF, en secondes par km ; sans elle, le script prend la médiane des sorties `facile` ; l'une des deux est exigée de plus de 25 km au marathon | Repères |
 | `objectif_a.d_plus_m` | exigé en trail et sur route au-delà du marathon (`0` si plat) : la course s'y classe en km-effort | Profil de course |
-| `depart_reprise_min` | exigé après une course A : dernière sortie longue de la reprise, en min | Plan, ligne « Calcul de la reprise » |
+| `depart_reprise_min` | exigé après une course A : dernière sortie longue de la reprise, en min ; bloc 1 déjà passé, sert à montrer « théorie → réel » | Plan, ligne « Calcul de la reprise » |
 
 Exemple :
 
@@ -176,7 +186,7 @@ Contrôle de la semaine **faite** : 1,10 ×, cumul sur 2 semaines, hausses forte
 |---|---|---|
 | `niveau`, `terrain` | niveau ; `route` ou `trail` selon l'objectif | Athlète, Objectifs |
 | `activites` | séances de course faites depuis **6 semaines** : `date`, `duree_min`, `distance_km`, `dure` (`true` ou `false`), `d_plus_m` (trail), `temps_couru_min` (course-marche) | Garmin |
-| `types_semaines` | semaines passées non pleines, lundi → `allegee`, `affutage`, `recuperation` (après une course B ou C), `course` (semaine d'une course A), `reprise` ou `imprevu` | Plan |
+| `types_semaines` | semaines passées non pleines, lundi → `allegee`, `affutage`, `recuperation` (après une course B ou C), `course` (semaine d'une course A), `reprise` ou `imprevu` ; démarrage après la reprise : `allegee` pour une seule semaine réduite, `imprevu` à partir de deux de suite | Plan |
 | `semaines` | semaines à contrôler, dans l'ordre : `lundi`, `type` (`pleine` par défaut), `seances` (mêmes champs que `activites` ; `dure` exigé, `premiere_descente` s'il y a lieu) | Garmin |
 | `dures_autres` | dates des séances dures à vélo, passées et prévues | Garmin, Plan |
 | `allure_ef_s_km` | convertit les séances prévues en durée | Repères |
@@ -192,14 +202,14 @@ Les champs de `garde-fous` (`terrain` peut valoir `velo`), plus :
 | `date` | aujourd'hui | conversation |
 | `semaines` | semaine entamée (bilan express) : ses séances déjà faites et celles à venir, sans les répéter dans `activites` | Garmin, plan construit |
 | `semaines[].seances[]` | en plus : `role` (`principale`, `a_la_carte`, `sortie_longue`, `ef`, `course`) ; séance dure : `qualite` et `format`, recopiés de la ligne « Calcul des doses » (créneau à la carte pas encore choisi : sans `format`) ; course : `course` = priorité, `dure` = `true` ; trail : `descente_min`, `premiere_descente`, `descente_rapide` | plan construit |
-| `plan` | bloc : les données passées à `volume` **et** à `doses`, `bloc` et `seances_dures` compris. Toutes les semaines du bloc sont exigées | JSON des calculs |
+| `plan` | bloc : les données passées à `volume` **et** à `doses`, `bloc`, `seances_dures` et `premiere_seance_dure` compris. Toutes les semaines du bloc sont exigées | JSON des calculs |
 | `reprise` | semaines de reprise : les données passées à `reprise` | JSON du calcul |
 | `course_a` | date de la prochaine course A, `null` s'il n'y en a pas ; inutile avec `plan` | Objectifs |
 | `renfo` | séances de renfo : `date`, `contenu` (`lourd`, `pliometrie`, `apprentissage`, `activation`, `haut`), `apres_seance` si une séance dure tombe le même jour, `premier` = `true` pour la toute première ; `[]` si aucune | plan construit |
 | `lundi_suivant_dur` | seulement si un renfo lourd tombe le dernier dimanche : le lendemain est-il un jour dur ? | Plan |
 | `contraintes` | `jours` : durée maximale par jour de course, `null` = sans limite ; `absences` : dates indisponibles, `[]` si aucune | Athlète |
 | `acces_a_la_carte` | l'athlète y a-t-il droit (01, règle 8) ? Exigé dès qu'une séance à la carte est dure | Plan |
-| `retour_intensite` | après une course | Plan, ligne « Calcul de la reprise » |
+| `retour_intensite` | après une course ; bloc 1 déjà passé au démarrage : date réelle de la première séance dure, faite ou prévue | Plan, ligne « Calcul de la reprise » ou bloc détaillé |
 | `derive_recuperation` | confirmé, deux séances dures à 24 h : une métrique dérive-t-elle ? | Repères |
 | `constats` | tes lignes, avec ce que tu as comparé : `{"G12": "aucun imprévu ouvert"}`, ou `{"G12": {"statut": "❌", "texte": "…"}}`. Toujours G11 et G12 ; sans `plan` ni `reprise`, aussi G7 à G9 ; à vélo, aussi G1 à G3 | carnet |
 | `maintenus` | ❌ gardé → ⚠️, avec sa raison : `{"G8": "réduit par G3"}` | réponse de l'athlète, grille.md |

@@ -135,6 +135,18 @@ Suites données le 27/12/2026 (ticket « Trous du tableau 05.3 : durée maximale
 
 Sources ajoutées : Higdon, Marathon Handbook, NHS Couch to 5K (**sources secondaires**).
 
+Suites données le 30/12/2026 (ticket « Démarrage en cours de bloc : le plan repart de la reprise théorique, pas du réalisé », décisions Q273–Q286) :
+
+| ID | Suite | Indice — statut |
+|---|---|---|
+| 06.1, 05.12, 03.11 | Bloc 1 théorique passé : départ = la plus haute des 4 dernières semaines courues, au plus 1,10 × la deuxième | D — valeur de départ |
+| 06.1 | Écart théorie / réalisé de plus de 10 % : signal | D — indicateur |
+| 06.1, 03.2 | Une semaine réduite (80 % ou moins) tient lieu d'allégée et se saute au garde-fou des 30 % ; deux de suite = arrêt (03.8) | D — garde-fou de prudence, non prouvé |
+| 04.13 | Semaines de charge déjà faites comptées dans le bloc entamé | D — valeur de départ |
+| 06.1 | Première séance dure à 3 × 4 min au Seuil, quelle que soit sa date | D — garde-fou de prudence, non prouvé |
+
+Source ajoutée : Coleman et al. 2024 (semaine de coupure en musculation).
+
 Suites données le 28/11/2026 (ticket « Reprise après une course : quelle règle chiffrée ? », décisions Q155–Q170, sources de [recherches/reprise-apres-course.md](recherches/reprise-apres-course.md)) :
 
 | ID | Suite | Indice — statut |

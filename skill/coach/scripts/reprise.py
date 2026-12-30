@@ -10,6 +10,7 @@ import doses
 from commun import (NIVEAUX, NOMS_NIVEAUX, DonneeManquante, Resultat, allure_ef, arrondi1,
                     arrondi5, fmt_allure, fmt_date, fmt_duree, lire, lire_choix, lire_date,
                     lire_priorite, lundi, mediane, plancher5)
+from realise import ECART, ecart_fort, pct_ecart
 
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
 ROLES = ("principale", "a_la_carte", "ef", "sortie_longue")
@@ -111,6 +112,54 @@ def references(e, course, trail):
 
 def km(x):
     return f"{x:g} km".replace(".", ",")
+
+
+def comparer(e, c, r, semaines, ef, trail, date_plan, bloc1):
+    """Théorie et réalisé, semaine finie par semaine finie (06, règle 1 ; Q280, Q281)."""
+    volumes, longues = {}, {}
+    for a in e["activites"]:
+        jj = lire_date(a, "date", "activites.date")
+        if jj <= c["date"] or jj > date_plan:
+            continue
+        lu, du = lundi(jj), float(a["duree_min"])
+        val = du if trail else a["distance_km"] if a.get("distance_km") else du * 60 / ef
+        volumes[lu] = volumes.get(lu, 0) + val
+        longues[lu] = max(longues.get(lu, 0), du)
+    finies = [(s, lire_date(s, "lundi", "lundi")) for s in semaines if not s["plafond"]]
+    finies = [(s, lu) for s, lu in finies if lu + timedelta(days=7) <= date_plan]
+    if not finies:
+        return
+    if not volumes:
+        r.signaux.append("Aucune séance depuis la course dans `activites` : ajoute celles faites "
+                         "depuis, ou dis à l'athlète que rien n'a été couru (06, règle 1).")
+        return
+    fmt = fmt_duree if trail else (lambda x: km(round(x, 1)))
+    ecarts, retard = [], None
+    for s, lu in finies:
+        prevu = s["volume_min" if trail else "volume_km"]
+        paires = [("volume", volumes.get(lu, 0), prevu, fmt)]
+        if s["sortie_longue_min"]:
+            paires.append(("sortie longue", longues.get(lu, 0), s["sortie_longue_min"], fmt_duree))
+        r.calculs.append(f"{s['nom']}, théorie → réel : " + ", ".join(
+            f"{nom} {f(p)} → {f(v)} ({pct_ecart(v, p)})" for nom, v, p, f in paires)
+            + " (06, règle 1).")
+        forts = [f"{nom} {pct_ecart(v, p)}" for nom, v, p, _ in paires if ecart_fort(v, p)]
+        if forts:
+            ecarts.append(f"{s['nom']} " + " et ".join(forts))
+        sl = s["sortie_longue_min"]
+        retard = longues.get(lu, 0) if sl and longues.get(lu, 0) < (1 - ECART) * sl else None
+    if not ecarts:
+        return
+    texte = "Écart de plus de 10 % entre la reprise prévue et le réalisé : " + " ; ".join(ecarts)
+    if lundi(date_plan) >= bloc1:
+        texte += " ; le bloc 1 est passé, le plan part du réalisé"
+    else:
+        texte += " ; le tableau reste, demande la cause en une ❓"
+        if retard:
+            texte += (" ; sans douleur ni maladie, propose de limiter la prochaine sortie longue à "
+                      f"{fmt_duree(plancher5(1.10 * retard))} (1,10 × la dernière, "
+                      f"{fmt_duree(retard)}), l'athlète choisit")
+    r.signaux.append(texte + " (06, règle 1).")
 
 
 def reprise_a(e, c, cat, ke, r):
@@ -317,6 +366,7 @@ def reprise_a(e, c, cat, ke, r):
         r.calculs.append("Semaine du retour de l'intensité et la suivante : à la carte Aucune ou "
                          "Légère ; la suivante, principale à la dose de la règle 9 du fichier 01 (06, règle 1).")
 
+    comparer(e, c, r, semaines, ef, trail, date_plan, bloc1)
     rang = (lundi(date_plan) - r1).days // 7 + 1
     cours = ""
     if 1 <= rang < regle["bloc1"]:

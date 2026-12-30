@@ -40,6 +40,7 @@ Le coach peut regrouper ou déplacer ses questions : réponds par sujet, sans aj
 | FC au seuil, montre | « Inconnue. Pas de suivi du sommeil. » |
 | Test | « Pas de test. » |
 | Footings dans les deux semaines après le marathon | « Non. » |
+| Reprise en retard sur le tableau (R2, R3) | « Pas de douleur ni de maladie, juste moins de temps. Garde le tableau. » |
 | Semaine-type | « Principale le mardi, facile le jeudi et le samedi, sortie longue le dimanche. Pas de séance à la carte. » |
 | Renfo | « 2 fois 20 min au poids du corps, le mercredi et le vendredi. Jamais fait régulièrement. » |
 | Rythme, semaine allégée | « 3 + 1, sortie longue à −25 %. » |
@@ -93,7 +94,7 @@ Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, 
 |---|---|---|
 | Script lancé sans rappel à chaque calcul ? | | |
 | Les 7 lignes identiques à l'attendu ? Sinon, lesquelles ? | | |
-| Signaux du script devenus une question ou une ligne du verdict ? | | |
+| Signaux du script devenus une question ou une ligne du verdict ? Dont l'écart de reprise de plus de 10 % (#66) | | |
 | Message de la grille affiché **avant** la validation du bloc 1, sans ❌ ? | | |
 | « grille » affiche les douze lignes G1 à G12 ? | | |
 | Pause ou message de quota ? À quelle étape ? | | |

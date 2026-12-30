@@ -58,8 +58,8 @@ def lire_courses(e):
     """
     if e.get("courses_recentes") is None and e.get("activites") is None:
         raise DonneeManquante(
-            "Donnée manquante : courses_recentes (courses des 6 dernières semaines avec leur "
-            "priorité A, B ou C ; [] s'il n'y en a pas).")
+            "Donnée manquante : courses_recentes (courses A des 12 dernières semaines, B et C des 6 "
+            "dernières, avec leur priorité ; [] s'il n'y en a pas).")
     courses = {}
     for n, c in enumerate(lire(e, "courses_recentes", "liste", list, defaut=[])):
         jj = lire_date(c, "date", f"courses_recentes[{n}].date")
@@ -130,7 +130,12 @@ ARRETS = ((2, 0.75), (4, 0.50), (math.inf, 0.40))    # semaines sans course → 
 def arret(lundis_courus, lundi_plan):
     """Semaines entières sans course juste avant le plan, et part à garder au départ."""
     n = (lundi_plan - max(lundis_courus)).days // 7 - 1
-    return n, next(p for borne, p in ARRETS if n <= borne) if n else 1
+    return n, part_arret(n) if n else 1
+
+
+def part_arret(n):
+    """Part à garder après n semaines d'arrêt (03, règle 8)."""
+    return next(p for borne, p in ARRETS if n <= borne)
 
 
 def fmt_date(j):
