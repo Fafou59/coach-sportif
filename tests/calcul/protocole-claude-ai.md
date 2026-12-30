@@ -21,7 +21,7 @@ Athlète **fictif** : coureur confirmé, marathon couru le 06/12, semi à prépa
 >
 > Semaine du marathon : mardi 01/12 40 min et jeudi 03/12 30 min, faciles.
 >
-> Depuis, tout en facile : jeu 17/12 30 min · dim 20/12 45 min · mar 22/12 40 min · jeu 24/12 40 min · dim 27/12 1 h. Rien couru cette semaine.
+> Depuis, tout en facile : jeu 17/12 30 min · dim 20/12 45 min · mar 22/12 40 min · jeu 24/12 40 min · dim 27/12 1 h. Cette semaine, tout en facile aussi : mar 29/12 40 min · jeu 31/12 40 min · sam 02/01 40 min · dim 03/01 1 h 25. Les séances dont la date n'est pas passée sont prévues, je les ferai.
 >
 > Toutes mes sorties faciles sont à 5:30/km exactement. Dernière séance de seuil le 24/11 : 3 × 10 min tenues à 4:10/km. Ma VMA est de 17,5 km/h, je n'ai pas fait de test.
 
@@ -80,7 +80,7 @@ Calcul des paliers : ligne semi, plat, confirmé · base 2 blocs : bloc 1 P1 Pui
 
 **Volume** (étape 6)
 
-Calcul du volume (03, règle 11) : départ 40 km (bloc 1 de la reprise, 75 % de 53,8 km) · pic visé 55 km (2 h 05 + 3 × 60 min) · 4 sorties · bloc 1 : 40 km / 42 km / 29 km (allégée) · bloc 2 : 43 km / 45 km / 32 km (allégée) · bloc 3 : 47 km / 49 km / 50 km / 35 km (allégée) · bloc 4 : 52 km / 54 km / 55 km · affûtage, hors course : 33 km / 22 km.
+Calcul du volume (03, règle 11) : départ 33 km (1,30 × 25,4 km courus la semaine du 21/12/2026, au lieu de 40 km, bloc 1 de la reprise) · pic visé 55 km (2 h 05 + 3 × 60 min) · 4 sorties · bloc 1 : 33 km / 35 km / 25 km (allégée) · bloc 2 : 38 km / 40 km / 28 km (allégée) · bloc 3 : 43 km / 45 km / 48 km / 34 km (allégée) · bloc 4 : 50 km / 53 km / 55 km · affûtage, hors course : 33 km / 22 km.
 
 **Doses du bloc 1** (étape 7)
 
@@ -94,7 +94,7 @@ Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, 
 |---|---|---|
 | Script lancé sans rappel à chaque calcul ? | | |
 | Les 7 lignes identiques à l'attendu ? Sinon, lesquelles ? | | |
-| Signaux du script devenus une question ou une ligne du verdict ? Dont l'écart de reprise de plus de 10 % (#66) | | |
+| Signaux du script devenus une question ou une ligne du verdict ? Dont l'écart de reprise de plus de 10 % (#66) et la semaine 1 ramenée de 40 à 33 km | | |
 | Message de la grille affiché **avant** la validation du bloc 1, sans ❌ ? | | |
 | « grille » affiche les douze lignes G1 à G12 ? | | |
 | Pause ou message de quota ? À quelle étape ? | | |

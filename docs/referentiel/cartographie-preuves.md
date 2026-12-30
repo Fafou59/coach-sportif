@@ -144,6 +144,7 @@ Suites données le 30/12/2026 (ticket « Démarrage en cours de bloc : le plan r
 | 06.1, 03.2 | Une semaine réduite (80 % ou moins) tient lieu d'allégée et se saute au garde-fou des 30 % ; deux de suite = arrêt (03.8) | D — garde-fou de prudence, non prouvé |
 | 04.13 | Semaines de charge déjà faites comptées dans le bloc entamé | D — valeur de départ |
 | 06.1 | Première séance dure à 3 × 4 min au Seuil, quelle que soit sa date | D — garde-fou de prudence, non prouvé |
+| 03.11, 06.1 | Reprise en retard : semaine 1 du bloc 1 ≤ 1,30 × la semaine N-2 réelle (Q287) | C — garde-fou de prudence, non prouvé (Nielsen 2014, débutants) |
 
 Source ajoutée : Coleman et al. 2024 (semaine de coupure en musculation).
 

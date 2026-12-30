@@ -88,6 +88,32 @@ def preparer(e):
     return sorted(sortie, key=lambda s: s["lundi"])
 
 
+def completer(e, jour, semaines, exige):
+    """Séances faites, plus celles prévues d'ici dimanche : une semaine entamée n'est pas une
+    semaine de référence (03, règle 2 ; QS54)."""
+    faites = lire(e, "activites", "séances de course faites depuis 6 semaines", list)
+    suivante = semaines[0]["lundi"] == lundi(jour) + timedelta(days=7)
+    if "semaine_en_cours" not in e and not (exige and suivante and jour.weekday() < 6):
+        return faites
+    prevues = lire(e, "semaine_en_cours", "séances de course encore prévues d'ici dimanche, "
+                   "aujourd'hui compris : mêmes champs qu'`activites`, `dure` exigé ; [] si aucune",
+                   list)
+    if prevues and semaines[0]["lundi"] <= lundi(jour):
+        raise DonneeManquante("Donnée invalide : semaine_en_cours, la semaine entamée est déjà dans "
+                              "`semaines`.")
+    deja = {a.get("date") for a in faites}
+    for n, a in enumerate(prevues):
+        j = lire_date(a, "date", f"semaine_en_cours[{n}].date")
+        lire(a, "dure", f"semaine_en_cours[{n}].dure, true ou false : séance dure ou non", bool)
+        if j < jour or lundi(j) != lundi(jour):
+            raise DonneeManquante(f"Donnée invalide : semaine_en_cours[{n}].date, du "
+                                  f"{fmt_date(jour)} à dimanche seulement.")
+        if a["date"] in deja:
+            raise DonneeManquante(f"Donnée invalide : semaine_en_cours[{n}], séance du "
+                                  f"{fmt_date(j)} déjà dans `activites`.")
+    return faites + prevues
+
+
 def charge(e, g, semaines, nom):
     """G1 à G3 : `garde-fous` sur les mêmes semaines."""
     entree = {**e, "semaines": [{**s["brut"], "type": s["type"] or "pleine"} for s in semaines]}
@@ -472,8 +498,10 @@ def commande(e):
     def nom(lun):
         return att[lun]["nom"] if lun in att else f"sem. du {court(lun)}"
 
-    faites = [{**a, "jour": lire_date(a, "date", f"activites[{n}].date")} for n, a in enumerate(
-        lire(e, "activites", "séances de course faites depuis 6 semaines", list))]
+    nb_faites = len(lire(e, "activites", "séances de course faites depuis 6 semaines", list))
+    e = {**e, "activites": completer(e, jour, semaines, terrain != "velo")}
+    faites = [{**a, "jour": lire_date(a, "date", f"activites[{n}].date")}
+              for n, a in enumerate(e["activites"])]
     autres = [{"jour": lire_date({"d": d}, "d", "dures_autres"), "dure": True} for d in
               lire(e, "dures_autres", "dates des séances dures à vélo", list, defaut=[])]
     renfos = []
@@ -507,8 +535,10 @@ def commande(e):
 
     rendre(e, r, g, semaines, bloc, jour)
     r.entrees = [f"niveau {NOMS_NIVEAUX[niveau]}, {terrain}",
-                 f"{len(semaines)} semaine(s) construite(s), {len(faites)} séance(s) faite(s), "
-                 f"{len(renfos)} renfo(s)"] + [f"refait : {s}" for s in sources]
+                 f"{len(semaines)} semaine(s) construite(s), {nb_faites} séance(s) faite(s), "
+                 + (f"{len(faites) - nb_faites} prévue(s) d'ici dimanche, "
+                    if len(faites) > nb_faites else "")
+                 + f"{len(renfos)} renfo(s)"] + [f"refait : {s}" for s in sources]
     return r
 
 

@@ -175,7 +175,7 @@ Les champs de `sortie-longue`, plus :
 | `activites[].temps_couru_min` | débutant, comme pour `sortie-longue` ; le plan passe alors en durée | Garmin, ou réponse de l'athlète |
 | `tient_12_min` | course-marche : `true` si l'athlète court 12 min sans s'arrêter, sinon `false` ; exigé d'un débutant qui ne court pas encore, à demander aussi après un arrêt | réponse à la ❓ (demarrage.md, étape 6) |
 | `types_semaines` | comme pour `garde-fous` | Plan |
-| `volume_reference_km` et `volume_bloc1_km` (ou `_min`) | exigés après une course A, dans l'unité du nouveau plan : km sur route, min en trail et en course-marche (avec `temps_couru_depart_min` : temps couru de la dernière semaine de reprise) | ligne « Calcul de la reprise » |
+| `volume_reference_km` et `volume_bloc1_km` (ou `_min`) | exigés après une course A, tels que la ligne les donne (reprise en retard : le script baisse lui-même la semaine 1), dans l'unité du nouveau plan : km sur route, min en trail et en course-marche (avec `temps_couru_depart_min` : temps couru de la dernière semaine de reprise) | ligne « Calcul de la reprise » |
 | `seances_dures` | pour détailler les EF d'un bloc : durée **totale** des séances dures par numéro de semaine, ex. `{"4": {"principale": 55}}`, `{}` pour une semaine sans séance dure | `doses`, plus échauffement, récupérations et retour au calme |
 
 ### `garde-fous`
@@ -200,6 +200,7 @@ Les champs de `garde-fous` (`terrain` peut valoir `velo`), plus :
 | Champ | Contenu | Source |
 |---|---|---|
 | `date` | aujourd'hui | conversation |
+| `semaine_en_cours` | exigé si la première semaine contrôlée commence lundi prochain et qu'on n'est pas dimanche : séances de course **encore prévues** d'ici dimanche, aujourd'hui compris, mêmes champs qu'`activites`, `dure` exigé ; `[]` si aucune. Celles déjà faites restent dans `activites` ; pendant une reprise, prévues = le tableau | Garmin (calendrier), réponse de l'athlète |
 | `semaines` | semaine entamée (bilan express) : ses séances déjà faites et celles à venir, sans les répéter dans `activites` | Garmin, plan construit |
 | `semaines[].seances[]` | en plus : `role` (`principale`, `a_la_carte`, `sortie_longue`, `ef`, `course`) ; séance dure : `qualite` et `format`, recopiés de la ligne « Calcul des doses » (créneau à la carte pas encore choisi : sans `format`) ; course : `course` = priorité, `dure` = `true` ; trail : `descente_min`, `premiere_descente`, `descente_rapide` | plan construit |
 | `plan` | bloc : les données passées à `volume` **et** à `doses`, `bloc`, `seances_dures` et `premiere_seance_dure` compris. Toutes les semaines du bloc sont exigées | JSON des calculs |

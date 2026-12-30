@@ -168,6 +168,37 @@ class Depart(unittest.TestCase):
         with self.assertRaises(DonneeManquante):
             commande(e)
 
+    def test_reprise_en_retard(self):
+        # Q287 : marathon le 22/11, bloc 1 le 21/12, N-2 = semaine du 07/12. À 6:00/km :
+        # 120 min = 20 km → 26 km au plus, au lieu de 36 ; 180 min = 30 km → 39, départ gardé
+        def cas(minutes, course="2026-11-22", plan="2026-12-15"):
+            acts = [{"date": course, "duree_min": 240, "distance_km": 42.2, "course": "A"}]
+            if minutes:
+                acts.append({"date": "2026-12-09", "duree_min": minutes, "distance_km": minutes / 6})
+            return marathon(date_plan=plan, activites=acts, debut_bloc1="2026-12-21",
+                            courses_recentes=[{"date": course, "priorite": "A"}],
+                            depart_reprise_min=75, volume_bloc1_km=36, volume_reference_km=48)
+        r = commande(cas(120))
+        self.assertEqual((r.donnees["depart"], serie(r)[0]), (26, 26))
+        self.assertLessEqual(serie(r)[1], 1.10 * 26)
+        self.assertTrue(signal(r, "Sem. 1 ramenée de 36 km à 26 km"))
+        self.assertIn("1,30 × 20 km courus la semaine du 07/12/2026", r.ligne)
+        r = commande(cas(180))
+        self.assertEqual(serie(r)[0], 36)
+        self.assertFalse(signal(r, "ramenée"))
+        # Rien couru en N-2 : pas de calcul, la question de l'arrêt
+        r = commande(cas(0))
+        self.assertEqual(serie(r)[0], 36)
+        self.assertTrue(signal(r, "Aucune séance la semaine du 07/12/2026"))
+        # Semaine N-2 pas encore finie au jour du plan : inconnue, rien de réduit ni signalé
+        r = commande(cas(120, plan="2026-12-10"))
+        self.assertEqual(serie(r)[0], 36)
+        self.assertFalse(signal(r, "Aucune séance") or signal(r, "ramenée"))
+        # Après un 10 km, N-2 est la semaine de la course : jamais une référence
+        r = commande(cas(120, course="2026-12-13"))
+        self.assertEqual(serie(r)[0], 36)
+        self.assertFalse(signal(r, "Aucune séance") or signal(r, "ramenée"))
+
     def test_ligne_apres_course_a(self):
         self.assertEqual([ligne_reguliere(36, 48, j, 4, True) for j in (1, 2, 3, 4)],
                          [36, 40, 44, 48])

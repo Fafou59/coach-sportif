@@ -98,7 +98,7 @@ Référentiel : 01, 03 (règles 1, 2, 6, 8, 10, 11), 05, 07.
    **EF** : relance `calcul.py volume` avec `seances_dures` (durée totale des séances dures, semaine par semaine) ; chaque EF prend le jour et la durée qu'il donne. La Ligne carnet ne change pas.
 2. **Après une course récente**, les semaines de reprise se recopient de la ligne « Calcul de la reprise » : volume, sortie longue, EF, séance du retour de l'intensité.
 3. Qualités sur le terrain de 04 (règle 11) ; une descente rapide n'est jamais proposée par défaut.
-4. **Grille d'autocontrôle** ([grille.md](grille.md)) sur toutes les semaines du bloc, reprise comprise ; son message suit le tableau des séances.
+4. **Grille d'autocontrôle** ([grille.md](grille.md)) sur toutes les semaines du bloc, reprise comprise ; plan fait avant dimanche : demande d'abord en ❓ les séances de course encore prévues cette semaine (`semaine_en_cours`) ; son message suit le tableau des séances.
 5. Validation de l'athlète. Sauvegarde : Plan (bloc en cours, ligne de la grille), « État du démarrage : 8/8 ».
 
 ## Étape 8/8 : « GO » et première semaine dans Garmin

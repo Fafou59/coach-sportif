@@ -167,6 +167,7 @@ def commande(e):
     # 1. Départ (Q221)
     reference, arret = None, 0
     if apres_a:
+        lundi_course = lundi(max(c["date"] for c in st["courses_a"] if not c["velo"]))
         cle = u.nom
         aide = f"ligne « Calcul de la reprise », en {cle}"
         depart = float(lire(e, f"volume_bloc1_{cle}", "bloc 1, " + aide, (int, float)))
@@ -175,6 +176,22 @@ def commande(e):
         src = f"bloc 1 de la reprise, 75 % de {u.fmt(reference)}"
         depart_couru = float(lire(e, "temps_couru_depart_min", "temps couru de la dernière semaine "
                                   "de reprise", (int, float))) if couru else None
+        # Reprise en retard : la semaine 1 aussi reste sous 1,30 × la semaine N-2 réelle (Q287)
+        n2 = s1 - timedelta(days=14)
+        connue = lundi_course < n2 < lundi_plan and types.get(n2) not in SAUTEES
+        plafond = u.plancher(CUMUL * reel[n2]) if connue and n2 in reel else None
+        if plafond is not None and depart > plafond + 1e-9 and st["semaines"][0]["num"] not in debut:
+            prevu, depart = depart, plafond
+            src = (f"1,30 × {u.fmt(reel[n2])} courus la semaine du {fmt_date(n2)}, au lieu de "
+                   f"{u.fmt(prevu)}, bloc 1 de la reprise")
+            r.signaux.append(f"Sem. 1 ramenée de {u.fmt(prevu)} à {u.fmt(depart)} : reprise en "
+                             f"retard sur le tableau, {u.fmt(reel[n2])} courus la semaine du "
+                             f"{fmt_date(n2)}, et le garde-fou des 30 % sur 2 semaines prime ; à "
+                             "dire au verdict (03, règles 2 et 11).")
+        elif connue and n2 not in reel:
+            r.signaux.append(f"Aucune séance la semaine du {fmt_date(n2)}, en pleine reprise : 30 % "
+                             "sur 2 semaines non comparés ; demande la cause, volume selon la durée "
+                             "de l'arrêt (03, règle 8).")
         r.calculs.append(f"Départ : {u.fmt(depart)} ({src}), volume de la semaine 1 "
                          "(03, règle 11 ; 06, règle 1).")
     elif realise:
@@ -340,7 +357,9 @@ def commande(e):
                 if v > HAUSSE * prec + 1e-9:
                     v, note = u.plancher(HAUSSE * prec), f"plafond 1,10 × {u.fmt(prec)}"
                     au_plafond.append(num)
-                ref = None if apres_a and j <= 2 else cumul(s["lundi"], reel, prevus)
+                ref = cumul(s["lundi"], reel, prevus)
+                if apres_a and s["lundi"] - timedelta(days=14) <= lundi_course:
+                    ref = None                  # semaine de course ou d'avant : 06, règle 1
                 if ref and v > CUMUL * ref + 1e-9:
                     v, note = u.plancher(CUMUL * ref), f"garde-fou 1,30 × {u.fmt(ref)}"
                     cumules.append(num)

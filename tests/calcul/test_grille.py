@@ -553,6 +553,56 @@ class PlansCalcules(unittest.TestCase):
                     self.assertEqual(statuts(r)[k], "✅", f"{nom}, bloc {bloc}, {texte(r, k)}")
 
 
+class SemaineEnCours(Cas):
+    """QS54 : plan fait en milieu de semaine, semaine 1 le lundi d'après."""
+
+    def mercredi(self, **plus):
+        """Mercredi 11/11 : une séance faite sur quatre dans la semaine du 09/11."""
+        acts = [a for a in passe() if a["date"] <= "2026-11-10"]
+        return bilan(date="2026-11-11", activites=acts, **plus)
+
+    RESTE = [a for a in passe() if a["date"] >= "2026-11-12"]
+
+    def test_completee(self):
+        r = commande(self.mercredi(semaine_en_cours=self.RESTE))
+        self.assertEqual(set(statuts(r).values()), {"✅", "sans objet"}, r.calculs)
+        self.assertEqual([statuts(r)[k] for k in ("G1", "G2", "G3")], ["✅"] * 3)
+        self.assertTrue(any("3 prévue(s) d'ici dimanche" in x for x in r.entrees))
+
+    def test_exigee(self):
+        with self.assertRaisesRegex(DonneeManquante, "semaine_en_cours"):
+            commande(self.mercredi())
+
+    def test_vide(self):
+        # Rien d'autre d'ici dimanche : la semaine est vraiment réduite, la hausse se voit
+        self.ligne("G3", "❌", self.mercredi(semaine_en_cours=[]), "volume")
+
+    def test_inutile(self):
+        commande(bilan())                                       # dimanche : semaine finie
+        e = bilan(date="2026-11-16")                            # la semaine entamée est contrôlée
+        commande(e)
+        with self.assertRaisesRegex(DonneeManquante, "déjà dans `semaines`"):
+            commande({**e, "semaine_en_cours": [{**seance(1, 50), "dure": False}]})
+
+    def test_dates(self):
+        for jour, erreur in (("2026-11-10", "à dimanche seulement"),
+                             ("2026-11-17", "à dimanche seulement")):
+            with self.assertRaisesRegex(DonneeManquante, erreur):
+                commande(self.mercredi(semaine_en_cours=[{**self.RESTE[0], "date": jour}]))
+        e = self.mercredi(semaine_en_cours=[{**self.RESTE[0], "date": "2026-11-11"}])
+        e["activites"].append({**self.RESTE[0], "date": "2026-11-11"})
+        with self.assertRaisesRegex(DonneeManquante, "déjà dans `activites`"):
+            commande(e)
+
+    def test_seance_dure_prevue(self):
+        # Dure prévue le dimanche 15/11, principale le mardi 17/11 : 48 h ; le lundi : trop près
+        reste = [{**a, "dure": a["date"] == "2026-11-15"} for a in self.RESTE]
+        s = bilan()["semaines"][0]["seances"]
+        s[0] = seance(0, 50, "principale", True)
+        self.ligne("G5", "❌", self.mercredi(semaine_en_cours=reste, semaines=[
+            {"lundi": LUNDI.isoformat(), "seances": s}]))
+
+
 class Stabilite(unittest.TestCase):
 
     def test_identifiants(self):

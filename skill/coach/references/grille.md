@@ -18,7 +18,7 @@ Un créneau à la carte pas encore choisi compte comme un jour dur.
 | Ligne | Contrôle | Règles | Qui |
 |---|---|---|---|
 | G1 | Chaque sortie de course ≤ 1,10 × la plus longue des 30 derniers jours ; débutant : sans plafond jusqu'à 30 min | 03, règles 1 et 10 | script |
-| G2 | Volume ≤ 1,30 × celui de la semaine N-2 (ou de la dernière semaine pleine avant elle) | 03, règles 2 et 8 | script |
+| G2 | Volume ≤ 1,30 × celui de la semaine N-2 (ou de la dernière semaine pleine avant elle), semaine entamée comptée avec ses séances prévues | 03, règles 2 et 8 | script |
 | G3 | Une hausse forte au plus par semaine, D+ et première descente compris | 03, règle 6 ; 05, règle 10 | script |
 | G4 | Nombre de séances dures, vélo compris, selon le niveau, la reprise et l'accès à l'à la carte | 01, règles 3 et 8 ; 06, règle 1 | script |
 | G5 | 48 h entre deux séances dures (24 h : confirmé, 2e au Seuil, sans dérive) ; 72 h après une descente rapide et avant une course B ; 48 h après la première descente ou le premier renfo ; dernière à J-4 d'une course A | 01, règles 4 et 9 ; 04, règle 5 ; 05, règle 10 ; 07, règle 6 | script |
