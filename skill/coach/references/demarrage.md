@@ -103,7 +103,7 @@ Référentiel : 01, 03 (règles 1, 2, 6, 8, 10, 11), 05, 07.
 
 ## Étape 8/8 : « GO » et première semaine dans Garmin
 
-1. Relis « Imprévus ouverts » (onglet Plan), puis tableau des séances jusqu'au premier dimanche, plus le lundi d'après (même rythme que le bilan du dimanche).
+1. Relis « Imprévus ouverts » (onglet Plan), puis tableau des séances jusqu'au **dimanche de la semaine en cours**, plus le lundi d'après (démarrage un dimanche : jusqu'au dimanche suivant, plus le lundi). Le bilan de ce dimanche crée la semaine d'après, ajustée à ce qui a été couru : annonce-le en une ligne.
 2. Bloc ✅ GO requis, puis création, planification, relecture et confirmation selon garmin.md.
 3. Explique le rythme en une ligne : un seul mot, « check », quand tu veux (surtout après une séance importante, et le dimanche) ; le coach choisit lui-même entre check, bilan du dimanche et bilan express.
 4. **Relecture du carnet** avant de conclure : aucun texte d'attente, aucune valeur « proposée » remplacée depuis (SKILL.md, Carnet), séances du Plan identiques au calendrier relu.

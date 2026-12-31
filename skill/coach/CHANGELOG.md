@@ -2,6 +2,7 @@
 
 ## Non publié (en préparation de la v0.5)
 
+- Formulations (Q294) : une question sur une règle porte son sujet en mots simples, le numéro de la règle reste au carnet ; à l'étape 8, les séances proposées s'arrêtent au dimanche de la semaine en cours, plus le lundi ; le nom d'une séance s'écrit `R \| …` dans les tableaux du carnet, comme dans Garmin.
 - Première séance dure après une course A (Q292) : 3 × 4 min au Seuil en semaine 1 tant qu'aucune séance dure n'a été faite, même quand le bloc 1 commence à sa date théorique ; `doses` exige `premiere_seance_dure` au lieu d'ignorer sans rien dire un retour de l'intensité manqué, et limite l'à la carte à Aucune ou Légère la semaine du retour et la suivante dans tous les cas.
 - #42 Message de la grille (QS55) : plus de renvoi à une règle, de nom de champ ni de « R4 » dans le texte montré à l'athlète ; « grille » affiche toujours le détail complet.
 - #36, #37 Présentation (Q289, Q290) : contrôles des allures résumés en une ligne quand tout est bon, chaque ❌ recopié ; qualités des blocs demandées dans le message du plan, avec une alternative, et non plus avant le tableau.
