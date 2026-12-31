@@ -5,6 +5,7 @@ refont `volume`, `doses` ou `reprise` depuis leurs propres entrées, G11 et G12 
 coach. Un plan avec un ❌ n'a ni message ni ligne au carnet.
 """
 
+import re
 from datetime import timedelta
 
 import doses
@@ -28,6 +29,15 @@ ROLES = ("principale", "a_la_carte", "sortie_longue", "ef", "course")
 RENFOS = ("lourd", "pliometrie", "apprentissage", "activation", "haut")
 TOLERANCE = 5                                           # min (Q245, G8)
 GENRES = {"charge": "pleine", "allégée": "allegee"}
+# Codes internes, jamais montrés dans le Message (QS55)
+REGLES = r"0\d, règles? \d+(?:(?:, | et )\d+)*"
+RENVOI = rf"{REGLES}(?: ; (?:{REGLES}|QS?\d+))*"
+CHAMPS = {"acces_a_la_carte": "accès non noté", "dure": "le type de séance",
+          "qualite": "la qualité", "derive_recuperation": "la dérive de récupération",
+          "lundi_suivant_dur": "la séance du lundi suivant",
+          "apres_seance": "l'ordre dans la journée", "seances_dures": "la durée des séances dures",
+          "allure_ef_s_km": "l'allure EF", "temps_couru_min": "le temps couru",
+          "contraintes": "la liste de tes contraintes", "d_plus_m": "le D+"}
 
 
 def court(j):
@@ -37,6 +47,14 @@ def court(j):
 def normal(texte):
     """« 3 x 8 min » et « 3 × 8 min » sont le même format."""
     return "".join(str(texte).lower().replace("x", "×").split())
+
+
+def pour_athlete(texte, semaines):
+    """Sans renvoi à une règle, nom de champ ni code de semaine de reprise (QS55)."""
+    texte = re.sub(rf"\s*\({RENVOI}\)", "", texte)
+    texte = re.sub(rf"\s*[:;,]\s*{RENVOI}", "", texte)
+    texte = re.sub(r"`(\w+)`", lambda m: CHAMPS.get(m.group(1), m.group(1)), texte)
+    return re.sub(r"\bR\d\b", lambda m: semaines.get(m.group(), "reprise"), texte)
 
 
 class Grille:
@@ -533,7 +551,8 @@ def commande(e):
             g.constats[k] = [(ALERTE if s == KO else s, f"{t}, gardé : {raison}" if s == KO else t)
                              for s, t in g.constats[k]]
 
-    rendre(e, r, g, semaines, bloc, jour)
+    rendre(e, r, g, semaines, bloc, jour,
+           {a["nom"]: f"sem. du {court(lun)}" for lun, a in att.items()})
     r.entrees = [f"niveau {NOMS_NIVEAUX[niveau]}, {terrain}",
                  f"{len(semaines)} semaine(s) construite(s), {nb_faites} séance(s) faite(s), "
                  + (f"{len(faites) - nb_faites} prévue(s) d'ici dimanche, "
@@ -542,7 +561,7 @@ def commande(e):
     return r
 
 
-def rendre(e, r, g, semaines, bloc, jour):
+def rendre(e, r, g, semaines, bloc, jour, dates):
     statuts = {k: g.statut(k) for k in NOMS}
     objet = f"bloc {bloc}" if bloc else "reprise" if e.get("reprise") else "semaine"
     fin = semaines[-1]["lundi"] + timedelta(days=6)
@@ -577,7 +596,7 @@ def rendre(e, r, g, semaines, bloc, jour):
         if corriges:
             lignes += ["", "**Corrigé avant de te le montrer :** " + " · ".join(
                 f"{c['texte']} ({', '.join(c['lignes'])})" for c in corriges)]
-        message = "\n".join(lignes + ["", "Écris « grille » pour le détail."])
+        message = pour_athlete("\n".join(lignes + ["", "Écris « grille » pour le détail."]), dates)
         r.signaux = [f"{k} {statuts[k]} {g.texte(k)} : " + (
             "à dire au verdict." if statuts[k] == ALERTE else
             "demander la donnée et relancer ; sinon présenter avec ❔ et le dire au verdict.")

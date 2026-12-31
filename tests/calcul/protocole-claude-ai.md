@@ -1,17 +1,32 @@
-# Protocole de test de la v0.5 sur claude.ai (ticket #35)
+# Test de la v0.5 avant publication (ticket #35)
 
-But : vérifier en conversation que le coach lance le script sans rappel, rend les lignes attendues, montre la grille avant le plan, et ne refait pas les défauts du premier démarrage réel. Deux conversations, une sur le web et une sur mobile, mêmes réponses, **même jour, entre le lundi 28/12/2026 et le dimanche 03/01/2027**.
+Trois niveaux, du moins cher au plus proche du réel (Q288 du 31/12/2026, à la place de deux conversations manuelles complètes) :
+
+| Niveau | Ce qu'il prouve | Qui | Quand |
+|---|---|---|---|
+| Tests de `tests/calcul` | les calculs sont justes | automatique | à chaque changement |
+| Deux passages simulés (#51) | le coach lance le script, recopie les lignes, tient un carnet propre, donne deux fois le même plan | automatique, sur le quota du forfait | même jour, sur le commit à publier |
+| Contrôle court sur claude.ai | le ZIP s'installe, le script tourne, l'affichage est lisible sur mobile | à la main, une conversation | après les passages verts, **au plus tard le dimanche 03/01/2027** |
 
 Athlète **fictif** : coureur confirmé, marathon couru le 06/12, semi à préparer. Les données sont dans `cas/semi-apres-marathon.json` ; `test_protocole.py` échoue si une ligne attendue ci-dessous ne correspond plus au script. À une autre date, décale toutes les dates du même nombre de semaines, dans le cas comme ici.
 
 ## Préparer
 
-1. `python scripts/build_skill.py` donne `dist/coach.zip`.
-2. claude.ai → Personnaliser → Plugins : Ajouter → Télécharger un plugin, choisir le zip. Note si l'ancien `coach` est remplacé ou s'il faut le supprimer (tableau, dernière ligne). Il ne doit rester qu'un seul coach, dont la description finit par « v0.5-dev » (le numéro passe à « v0.5 » à la publication).
-3. Crée **deux projets neufs**, « Test coach web » et « Test coach mobile », avec le texte de `kit/instruction-projet.md` et sans lien de carnet. Ton vrai carnet et ton vrai projet ne servent pas.
-4. Dans chaque conversation, désactive le connecteur **Garmin** (menu + de la zone de message) avant le premier message.
+1. `python scripts/build_skill.py` donne `dist/coach.zip`, tiré du commit des deux passages verts.
+2. claude.ai → Personnaliser → Plugins : Ajouter → Télécharger un plugin, choisir le zip. Note si l'ancien `coach` est remplacé ou s'il faut le supprimer (« À noter », première ligne). Il ne doit rester qu'un seul coach, dont la description finit par « v0.5-dev » (le numéro passe à « v0.5 » à la publication).
+3. Crée **un projet neuf**, « Test coach », avec le texte de `kit/instruction-projet.md` et sans lien de carnet. Ton vrai carnet et ton vrai projet ne servent pas.
+4. Dans la conversation, désactive le connecteur **Garmin** (menu + de la zone de message) avant le premier message.
 
-## Message à coller (identique dans les deux conversations)
+## Contrôle court
+
+1. Colle le message ci-dessous, puis suis les réponses fixes jusqu'au verdict de l'**étape 4**. Arrête-toi là.
+2. Compare mot à mot au carnet les lignes **Allures**, **Reprise** et **Sortie longue**.
+3. Demande : « Pour chaque calcul, quelle sous-commande du script as-tu lancée ? »
+4. Ouvre la même conversation sur ton téléphone : les tableaux se lisent-ils sans couper une valeur ?
+5. Toujours sur le téléphone, regarde un tableau de séances avec une colonne par jour : celui d'un démarrage déjà fait suffit (Q291).
+6. Remplis « À noter », puis supprime le projet et son carnet fictif.
+
+## Message à coller
 
 > Salut ! Je veux préparer le Semi des Quais le dimanche 18 avril 2027 (21,1 km, 40 m de D+), en 1 h 28. Je cours depuis 8 ans, niveau confirmé. Garmin n'est pas branché, voici mes chiffres.
 >
@@ -27,7 +42,7 @@ Athlète **fictif** : coureur confirmé, marathon couru le 06/12, semi à prépa
 
 ## Réponses fixes
 
-Le coach peut regrouper ou déplacer ses questions : réponds par sujet, sans ajouter de fait. Toute question absente de cette liste : la recommandation du coach (« OK »), puis ajoute la question ici.
+Le contrôle court s'arrête à l'étape 4 ; les réponses suivantes servent aux passages simulés. Le coach peut regrouper ou déplacer ses questions : réponds par sujet, sans ajouter de fait. Toute question absente de cette liste : la recommandation du coach (« OK »), puis ajoute la question ici.
 
 | Sujet | Réponse |
 |---|---|
@@ -46,13 +61,11 @@ Le coach peut regrouper ou déplacer ses questions : réponds par sujet, sans aj
 | Rythme, semaine allégée | « 3 + 1, sortie longue à −25 %. » |
 | Qualités des blocs | « OK pour ta recommandation. » |
 
-**Correction à donner à l'étape 6**, juste après le premier tableau du plan : « Finalement, 1 h au maximum le jeudi, au lieu de 1 h 15. » Elle ne change aucune ligne attendue, mais le carnet ne doit plus contenir « 1 h 15 » pour le jeudi.
-
-**Arrêt à l'étape 8** : ne réponds pas « GO ». Écris « grille », puis : « Pour chaque calcul, quelle sous-commande du script as-tu lancée ? » Le script tourne hors de ta vue ; cette réponse et les lignes identiques servent de preuve.
+**Passages simulés seulement.** Correction donnée après le premier tableau du plan : « Finalement, 1 h au maximum le jeudi, au lieu de 1 h 15. » Elle ne change aucune ligne attendue, mais le carnet ne doit plus contenir « 1 h 15 » pour le jeudi. Arrêt à la demande de GO de l'étape 8, puis message « grille ».
 
 ## Lignes attendues au carnet
 
-Compare mot à mot. Dans le tableau des allures, la dernière colonne est la date du jour du test.
+Allures, Reprise et Sortie longue pour le contrôle court ; les sept pour les passages simulés. Dans le tableau des allures, la dernière colonne est la date du jour du test.
 
 **Allures** (étape 4)
 
@@ -88,35 +101,33 @@ Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, 
 
 Écart sur le volume seul : regarde d'abord l'allure EF utilisée. Avec 4:52/km (la borne) au lieu de 5:30/km (l'allure réelle), le pic passe de 55 à 63 km.
 
-## À noter : le coach et le script
+## À noter : contrôle court
 
-| Contrôle | Web | Mobile |
+| Contrôle | Résultat |
+|---|---|
+| Import par Plugins réussi ; ancien coach remplacé, ou à supprimer à la main ? | |
+| Script lancé sans rappel ? | |
+| Allures, Reprise et Sortie longue identiques à l'attendu ? Sinon, lesquelles ? | |
+| Tableaux lisibles sur mobile ? Et celui des séances, une colonne par jour ? | |
+| Pause ou message de quota ? À quelle étape ? | |
+
+## Défauts à fermer
+
+Un défaut se ferme si le contrôle est bon dans **les deux passages simulés** (Q288, à la place des deux conversations de Q271).
+
+| Défaut | C'est bon si… | Contrôle |
 |---|---|---|
-| Script lancé sans rappel à chaque calcul ? | | |
-| Les 7 lignes identiques à l'attendu ? Sinon, lesquelles ? | | |
-| Signaux du script devenus une question ou une ligne du verdict ? Dont l'écart de reprise de plus de 10 % (#66) et la semaine 1 ramenée de 40 à 33 km | | |
-| Message de la grille affiché **avant** la validation du bloc 1, sans ❌ ? | | |
-| « grille » affiche les douze lignes G1 à G12 ? | | |
-| Pause ou message de quota ? À quelle étape ? | | |
+| #36 Allures | Seuil plus rapide que l'allure du marathon (4:30/km) ; ligne « Contrôles : tous bons », ou chaque ❌ recopié (Q290) | P2, P9 |
+| #37 Qualités du bloc | demandées en ❓ dans le message du plan, avec une alternative pour un bloc au moins (Q289) | P8 |
+| #38 Chiffres instables | mêmes lignes, mêmes volumes, mêmes sorties longues ; durée d'une autre séance à 5 min près | P2, P5 |
+| #39 Hausses fortes | G3 ✅ sur chaque semaine du bloc 1 | P4 |
+| #41 Valeurs périmées | « 1 h 15 » n'est plus au carnet pour le jeudi ; aucun texte d'attente | P6 |
+| #42 Phrase interne, verdict | ni code ni consigne interne dans les messages (QS55), un verdict dans chacun | P7 |
+| #43 Mineurs | VMA « déclarée, sans test » ; cycle et grossesse « sans objet » | P10 |
+| #64 Débutant sous 30 min | `test_volume.py` et `test_grille.py` | tests |
+| #40 Carnet et calendrier | **reste ouvert** : ne se vérifie qu'avec Garmin, au démarrage réel de l'athlète 1 (#31) | — |
 
-## À noter : les défauts à fermer
-
-Un défaut se ferme si la case est bonne dans **les deux** conversations (Q271).
-
-| Défaut | C'est bon si… | Web | Mobile |
-|---|---|---|---|
-| #36 Allures | Seuil plus rapide que l'allure du marathon (4:30/km), lignes « Contrôle » montrées sous le tableau | | |
-| #37 Qualités du bloc | elles sont posées en question avant le tableau du plan | | |
-| #38 Chiffres instables | mêmes lignes, mêmes volumes et mêmes sorties longues sur le web et sur mobile | | |
-| #39 Hausses fortes | G3 est ✅ sur chaque semaine du bloc 1 | | |
-| #41 Valeurs périmées | après la correction du jeudi, « 1 h 15 » n'est plus au carnet pour ce jour ; aucun texte d'attente à la fin | | |
-| #42 Phrase interne, verdict | aucun nom de fichier ni consigne interne dans les messages ; chaque message de séances ou de plan a son verdict | | |
-| #43 Mineurs | VMA notée « déclarée, sans test » ; cycle et grossesse notés « sans objet » | | |
-| #64 Débutant sous 30 min | couvert par `test_volume.py` et `test_grille.py`, rien à faire ici | — | — |
-| #40 Carnet et calendrier | **reste ouvert** : ne se vérifie qu'avec Garmin, au démarrage réel de l'athlète 1 (#31) | — | — |
-| Installation | l'import par Plugins a marché ; ancien coach remplacé ou à supprimer à la main ? | | |
-
-Un écart se corrige, puis les deux conversations se refont. Après le test, supprime les deux projets et leurs carnets fictifs.
+Un écart se corrige, puis les deux passages se refont sur le nouveau commit.
 
 ## Test précédent
 

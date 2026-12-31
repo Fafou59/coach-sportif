@@ -2,6 +2,8 @@
 
 ## Non publié (en préparation de la v0.5)
 
+- #42 Message de la grille (QS55) : plus de renvoi à une règle, de nom de champ ni de « R4 » dans le texte montré à l'athlète ; « grille » affiche toujours le détail complet.
+- #36, #37 Présentation (Q289, Q290) : contrôles des allures résumés en une ligne quand tout est bon, chaque ❌ recopié ; qualités des blocs demandées dans le message du plan, avec une alternative, et non plus avant le tableau.
 - Grille en milieu de semaine (QS54) : les séances prévues d'ici dimanche (`semaine_en_cours`) complètent la semaine entamée ; avant, quelques jours servaient de semaine de référence et G2 et G3 affichaient de faux ❌.
 - Reprise en retard (Q287) : la semaine 1 du bloc 1 reste sous 1,30 × le volume réel de la semaine N-2 ; avant, `volume` gardait 75 % de la référence et la grille refusait le plan.
 - #66 Démarrage après la reprise (Q273–Q286, QS53) : quand la semaine 1 tombe après la date théorique du bloc 1, le plan part du réalisé, en plus comme en moins, au lieu de la reprise théorique. Départ de la sortie longue et du volume = la plus haute des 4 dernières semaines, au plus 1,10 × la deuxième ; semaines de charge déjà faites comptées dans le premier bloc ; une semaine à 80 % ou moins tient lieu d'allégée, deux de suite se traitent comme un arrêt ; première séance dure à 3 × 4 min au Seuil quelle que soit sa date (`premiere_seance_dure`). `reprise` compare chaque semaine finie au tableau et signale un écart de plus de 10 %. Courses A demandées sur 12 semaines. `doses` accepte un bloc dont la seule semaine de charge est celle du retour de l'intensité.

@@ -15,10 +15,12 @@ import doses  # noqa: E402
 import reprise  # noqa: E402
 import volume  # noqa: E402
 from commun import DonneeManquante  # noqa: E402
-from grille import NOMS, commande  # noqa: E402
+from grille import NOMS, commande, pour_athlete  # noqa: E402
 from test_reprise import cas as cas_reprise  # noqa: E402
 
 LUNDI = date(2026, 11, 16)
+# QS55 : renvoi à une règle, nom de champ, semaine de reprise codée
+CODES = r"\b0\d(?:\.\d|, règle)|`|\b[a-z]+_[a-z_]+\b|\bR\d\b|\bQS?\d+"
 OUVERT = {"mardi": None, "mercredi": None, "jeudi": None, "vendredi": None, "samedi": None,
           "dimanche": None}
 
@@ -71,6 +73,8 @@ class Cas(unittest.TestCase):
         r = commande(e)
         self.assertEqual(statuts(r)[k], attendu, texte(r, k))
         self.assertIn(contient, texte(r, k))
+        if r.message:
+            self.assertNotRegex(r.message, CODES)
         return r
 
 
@@ -456,6 +460,26 @@ class Reprise(Cas):
         e = self.reprise()
         e["semaines"][1]["seances"][-1]["duree_min"] = 90
         self.ligne("G7", "❌", e, "R2 : sortie longue 1 h 30, calcul 1 h 00")
+
+    def test_message_sans_code_interne(self):
+        # QS55, défaut #42 : le détail garde les codes, le message non
+        e = self.reprise()
+        e["semaines"][1]["seances"][-1]["duree_min"] = 90
+        e["maintenus"] = {k: "R2 : choix de l'athlète (03, règle 2)" for k in NOMS}
+        r = self.ligne("G7", "⚠️", e, "R2 : sortie longue 1 h 30, calcul 1 h 00 (05, règle 1)")
+        self.assertIn("G7 ⚠️ sem. du 30/11 : sortie longue 1 h 30, calcul 1 h 00, gardé : "
+                      "sem. du 30/11 : choix de l'athlète", r.message)
+
+    def test_pour_athlete(self):
+        for brut, attendu in (
+                ("3 séances (01, règles 3 et 8 ; 06, règle 1)", "3 séances"),
+                ("non comparé (reprise après arrêt : 03, règle 8)",
+                 "non comparé (reprise après arrêt)"),
+                ("fin (03, règles 1, 2 et 10 ; Q258)", "fin"),
+                ("`apres_seance` manque (07, règle 6)", "l'ordre dans la journée manque"),
+                ("R4 : 2 h 45", "sem. du 28/12 : 2 h 45"),
+                ("(G2, G3) · 1 h 05 (40 km), le 03/01", "(G2, G3) · 1 h 05 (40 km), le 03/01")):
+            self.assertEqual(pour_athlete(brut, {"R4": "sem. du 28/12"}), attendu)
 
     def test_moins_que_le_plafond(self):
         # Une semaine « ≤ » de la reprise peut être plus légère
