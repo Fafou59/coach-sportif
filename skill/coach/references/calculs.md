@@ -114,7 +114,7 @@ Un bloc par appel. Les champs de `paliers` (à vélo : ceux de `decoupage`), plu
 | `sorties_longues_min` | marathon, bloc d'allure marathon ou plan trop court pour en avoir un : sorties longues des semaines de charge du bloc | série de `sortie-longue` |
 | `principale`, `a_la_carte` | qualité choisie par l'athlète à la place du calcul ; `principale` exigée à vélo : `Seuil`, `Seuil haut`, `VMA`, `Puissance en côte` (course), `Endurance de vitesse` (confirmé) | réponse à la ❓ |
 | `retour_intensite` | bloc 1 après un 10 km, si le retour de l'intensité y tombe : sa date | ligne « Calcul de la reprise » |
-| `premiere_seance_dure` | bloc 1, si sa date théorique est déjà passée : date de la première séance dure **faite** depuis la course, ou `"aucune"` ; remplace `retour_intensite` | Garmin ; en cas de doute, ❓ à l'athlète |
+| `premiere_seance_dure` | exigé au bloc 1 après une course A, sauf après un 10 km dont le retour de l'intensité tombe dans le bloc 1 : date **réelle** de la première séance dure depuis la course, faite ou encore prévue avant la semaine 1, sinon `"aucune"` ; remplace `retour_intensite` | Garmin et séances annoncées, jamais la date du tableau de reprise ; en cas de doute, ❓ à l'athlète |
 
 ### `reprise`
 
@@ -210,7 +210,7 @@ Les champs de `garde-fous` (`terrain` peut valoir `velo`), plus :
 | `lundi_suivant_dur` | seulement si un renfo lourd tombe le dernier dimanche : le lendemain est-il un jour dur ? | Plan |
 | `contraintes` | `jours` : durée maximale par jour de course, `null` = sans limite ; `absences` : dates indisponibles, `[]` si aucune | Athlète |
 | `acces_a_la_carte` | l'athlète y a-t-il droit (01, règle 8) ? Exigé dès qu'une séance à la carte est dure | Plan |
-| `retour_intensite` | après une course ; bloc 1 déjà passé au démarrage : date réelle de la première séance dure, faite ou prévue | Plan, ligne « Calcul de la reprise » ou bloc détaillé |
+| `retour_intensite` | après une course : date réelle de la première séance dure, faite ou prévue | Plan, ligne « Calcul de la reprise » ou bloc détaillé |
 | `derive_recuperation` | confirmé, deux séances dures à 24 h : une métrique dérive-t-elle ? | Repères |
 | `constats` | tes lignes, avec ce que tu as comparé : `{"G12": "aucun imprévu ouvert"}`, ou `{"G12": {"statut": "❌", "texte": "…"}}`. Toujours G11 et G12 ; sans `plan` ni `reprise`, aussi G7 à G9 ; à vélo, aussi G1 à G3 | carnet |
 | `maintenus` | ❌ gardé → ⚠️, avec sa raison : `{"G8": "réduit par G3"}` | réponse de l'athlète, grille.md |

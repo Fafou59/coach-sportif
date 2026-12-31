@@ -111,6 +111,52 @@ class Ticket66(unittest.TestCase):
             self.assertIn(cle, str(c.exception))
 
 
+class BlocUnALaDatePrevue(unittest.TestCase):
+    """Bloc 1 à sa date théorique, retour de l'intensité manqué (Q292)."""
+
+    def setUp(self):
+        cas = json.loads((ICI / "cas" / "semi-apres-marathon.json").read_text(encoding="utf-8"))
+        self.e = cas["doses"]
+
+    def test_aucune_seance_dure_faite(self):
+        r = doses.commande(self.e)
+        self.assertIn("sem. 1 3 × 4 min au Seuil (retour de l'intensité) · sem. 2 8 × 30 s (4 min) "
+                      "· allégée 4 × 30 s", r.ligne)
+        self.assertIn("Aucune ou Légère", r.ligne)
+
+    def test_seance_dure_faite_pendant_la_reprise(self):
+        self.e["premiere_seance_dure"] = "2026-12-22"
+        r = doses.commande(self.e)
+        self.assertIn("sem. 1 8 × 30 s (4 min) · sem. 2 9 × 30 s", r.ligne)
+        self.assertNotIn("Aucune ou Légère", r.ligne)
+
+    def test_seance_dure_la_derniere_semaine_de_reprise(self):
+        self.e["premiere_seance_dure"] = "2026-12-30"       # la semaine 1 est la suivante
+        r = doses.commande(self.e)
+        self.assertIn("sem. 1 8 × 30 s", r.ligne)
+        self.assertIn("Aucune ou Légère", r.ligne)
+
+    def test_reponse_exigee(self):
+        del self.e["premiere_seance_dure"]
+        for plus in ({}, {"retour_intensite": "2026-12-22"}):   # la date du tableau ne suffit pas
+            with self.assertRaises(DonneeManquante) as c:
+                doses.commande({**self.e, **plus})
+            self.assertIn("premiere_seance_dure", str(c.exception))
+
+    def test_date_dans_le_bloc_refusee(self):
+        self.e["premiere_seance_dure"] = "2027-01-05"
+        with self.assertRaises(DonneeManquante) as c:
+            doses.commande(self.e)
+        self.assertIn("aucune", str(c.exception))
+
+    def test_retour_dans_le_bloc_1(self):
+        # Après un 10 km, la date de la reprise suffit : même ligne
+        attendu = doses.commande(self.e).ligne
+        del self.e["premiere_seance_dure"]
+        self.e["retour_intensite"] = "2027-01-05"
+        self.assertEqual(doses.commande(self.e).ligne, attendu)
+
+
 class Departs(unittest.TestCase):
 
     def test_deux_plus_hautes(self):

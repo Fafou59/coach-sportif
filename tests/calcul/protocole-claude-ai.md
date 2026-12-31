@@ -56,6 +56,7 @@ Le contrôle court s'arrête à l'étape 4 ; les réponses suivantes servent aux
 | Test | « Pas de test. » |
 | Footings dans les deux semaines après le marathon | « Non. » |
 | Reprise en retard sur le tableau (R2, R3) | « Pas de douleur ni de maladie, juste moins de temps. Garde le tableau. » |
+| Sortie de dimanche, raccourcie ou non | « 1 h 25, comme prévu. » (le coach peut conseiller 1 h 05 ; accepter changerait la ligne de la sortie longue) |
 | Semaine-type | « Principale le mardi, facile le jeudi et le samedi, sortie longue le dimanche. Pas de séance à la carte. » |
 | Renfo | « 2 fois 20 min au poids du corps, le mercredi et le vendredi. Jamais fait régulièrement. » |
 | Rythme, semaine allégée | « 3 + 1, sortie longue à −25 %. » |
@@ -97,7 +98,7 @@ Calcul du volume (03, règle 11) : départ 33 km (1,30 × 25,4 km courus la sema
 
 **Doses du bloc 1** (étape 7)
 
-Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, confirmé, dose de départ · sem. 1 8 × 30 s (4 min) · sem. 2 9 × 30 s (4 min 30) · allégée 5 × 30 s (2 min 30) · récupération 4 × la fraction · à la carte VMA : Soutenue 6 × 2 min, Moyenne 4 × 2 min.
+Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, confirmé, dose de départ · sem. 1 3 × 4 min au Seuil (retour de l'intensité) · sem. 2 8 × 30 s (4 min) · allégée 4 × 30 s (2 min) · récupération 4 × la fraction · à la carte VMA : Soutenue 6 × 2 min, Moyenne 4 × 2 min (Aucune ou Légère la semaine du retour de l'intensité et la suivante).
 
 Écart sur le volume seul : regarde d'abord l'allure EF utilisée. Avec 4:52/km (la borne) au lieu de 5:30/km (l'allure réelle), le pic passe de 55 à 63 km.
 

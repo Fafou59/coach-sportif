@@ -96,7 +96,7 @@ Référentiel : 04 (règles 1 à 5, 7, 8, 11 à 13), 03 (règles 5, 8, 10, 11), 
 Référentiel : 01, 03 (règles 1, 2, 6, 8, 10, 11), 05, 07.
 1. Détaille le bloc 1 séance par séance, au format des noms Garmin (garmin.md), qualité principale et d'entretien. **Doses** : lance `calcul.py doses` (calculs.md) pour le bloc 1, montre ses Calculs et recopie sa Ligne carnet au Plan : chaque séance dure prend son format, son temps cumulé et sa récupération.
    **EF** : relance `calcul.py volume` avec `seances_dures` (durée totale des séances dures, semaine par semaine) ; chaque EF prend le jour et la durée qu'il donne. La Ligne carnet ne change pas.
-2. **Après une course récente**, les semaines de reprise se recopient de la ligne « Calcul de la reprise » : volume, sortie longue, EF, séance du retour de l'intensité.
+2. **Après une course récente**, les semaines de reprise se recopient de la ligne « Calcul de la reprise » : volume, sortie longue, EF, séance du retour de l'intensité. **Première séance dure** : cherche dans Garmin la première **faite** depuis la course (`premiere_seance_dure`), sinon `"aucune"`. Aucune : la semaine 1 porte 3 × 4 min au Seuil, même allégée, et la qualité du bloc commence la semaine suivante ; dis-le en une phrase. L'athlète préfère une autre qualité, par exemple la VMA : à sa dose Moyenne, 12 min cumulées au plus, notée comme préférence au journal.
 3. Qualités sur le terrain de 04 (règle 11) ; une descente rapide n'est jamais proposée par défaut.
 4. **Grille d'autocontrôle** ([grille.md](grille.md)) sur toutes les semaines du bloc, reprise comprise ; plan fait avant dimanche : demande d'abord en ❓ les séances de course encore prévues cette semaine (`semaine_en_cours`) ; son message suit le tableau des séances.
 5. Validation de l'athlète. Sauvegarde : Plan (bloc en cours, ligne de la grille), « État du démarrage : 8/8 ».
@@ -114,8 +114,7 @@ Référentiel : 01, 03 (règles 1, 2, 6, 8, 10, 11), 05, 07.
 La semaine 1 du plan tombe après la date théorique du bloc 1 (06, règle 1) : l'athlète a repris seul, et le plan part de ce qu'il a **réalisé**, en plus ou en moins.
 1. Lis dans Garmin toutes les séances depuis la course A et passe-les à chaque sous-commande (calculs.md, « Bloc 1 déjà passé »). Le script en tire le départ, les semaines de charge déjà faites et la semaine réduite.
 2. Pose en un message les ❓ de ses Signaux : cause d'une semaine réduite ou d'un arrêt, semaine en cours finie ou non. Maladie ou douleur : 06 (règles 2 à 4) d'abord, le plan ensuite. Une réponse qui change `types_semaines` : relance.
-3. Repère la première séance dure faite depuis la course (`premiere_seance_dure`), sinon `"aucune"`. Aucune : la première est 3 × 4 min au Seuil, même en semaine allégée. L'athlète préfère une autre qualité, par exemple la VMA : à sa dose Moyenne, 12 min cumulées au plus, notée comme préférence au journal.
-4. Montre « théorie → réel » pour la sortie longue et le volume au verdict, avec la raison du nouveau départ.
+3. Montre « théorie → réel » pour la sortie longue et le volume au verdict, avec la raison du nouveau départ.
 
 C'est réglé quand chaque semaine depuis la course est classée (charge, réduite, sans course) et que chaque Signal a sa réponse.
 

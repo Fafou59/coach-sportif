@@ -2,6 +2,7 @@
 
 ## Non publié (en préparation de la v0.5)
 
+- Première séance dure après une course A (Q292) : 3 × 4 min au Seuil en semaine 1 tant qu'aucune séance dure n'a été faite, même quand le bloc 1 commence à sa date théorique ; `doses` exige `premiere_seance_dure` au lieu d'ignorer sans rien dire un retour de l'intensité manqué, et limite l'à la carte à Aucune ou Légère la semaine du retour et la suivante dans tous les cas.
 - #42 Message de la grille (QS55) : plus de renvoi à une règle, de nom de champ ni de « R4 » dans le texte montré à l'athlète ; « grille » affiche toujours le détail complet.
 - #36, #37 Présentation (Q289, Q290) : contrôles des allures résumés en une ligne quand tout est bon, chaque ❌ recopié ; qualités des blocs demandées dans le message du plan, avec une alternative, et non plus avant le tableau.
 - Grille en milieu de semaine (QS54) : les séances prévues d'ici dimanche (`semaine_en_cours`) complètent la semaine entamée ; avant, quelques jours servaient de semaine de référence et G2 et G3 affichaient de faux ❌.

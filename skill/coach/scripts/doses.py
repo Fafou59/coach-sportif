@@ -349,21 +349,25 @@ def commande(e):
                           defaut=[]))
     retour = lire_date(e, "retour_intensite", "retour de l'intensité, ligne de la reprise",
                        defaut=None)
-    realise = st["realise"] if numero == 1 and not faits else None
-    if realise:                         # la date théorique est passée : seule la vraie compte (Q278)
-        reelle = lire(e, "premiere_seance_dure", "date de la première séance dure depuis la course, "
-                      "ou \"aucune\"", str)
+    # Bloc 1 après une course A : seule la vraie première séance dure compte, pas la date du tableau,
+    # que le bloc 1 théorique soit passé (Q278) ou non (Q292)
+    apres_a = numero == 1 and not faits and (st["realise"] or (
+        e.get("debut_bloc1") and not (retour and retour >= semaines[0]["lundi"])))
+    if apres_a:
+        reelle = lire(e, "premiere_seance_dure", "bloc 1 après une course A : date de la première "
+                      "séance dure depuis la course, faite ou encore prévue avant la semaine 1, "
+                      "sinon \"aucune\"", str)
         retour = semaines[0]["lundi"] if reelle == "aucune" else lire_date(
             e, "premiere_seance_dure", "ou \"aucune\"")
         if reelle != "aucune" and retour >= semaines[0]["lundi"]:
-            raise DonneeManquante("Donnée invalide : premiere_seance_dure est une séance déjà faite, "
-                                  "avant la semaine 1, sinon \"aucune\" (06, règle 1).")
+            raise DonneeManquante("Donnée invalide : premiere_seance_dure tombe avant la semaine 1, "
+                                  "sinon \"aucune\" (06, règle 1).")
     rang, formats, segments = 0, [], []
     dose, premiere = None, True
     for s in semaines:
         tete = f"Sem. {s['num']} (lun. {fmt_date(s['lundi'])}, {s['type']})"
         rang += s["type"] == "charge"
-        if retour and lundi(retour) == s["lundi"] and (s["type"] == "charge" or realise):
+        if retour and lundi(retour) == s["lundi"] and (s["type"] == "charge" or apres_a):
             r.calculs.append(f"{tete} : 3 × 4 min au Seuil, retour de l'intensité, seule "
                              "séance dure (06, règle 1).")
             segments.append((f"sem. {rang}" if s["type"] == "charge" else "allégée")
@@ -443,7 +447,8 @@ def commande(e):
             r.calculs.append(f"À la carte : {prevue_c}, la sortie longue contient déjà l'effort "
                              "spécifique (01, règle 8).")
 
-    if carte and realise and any((s["lundi"] - lundi(retour)).days <= 7 for s in semaines):
+    if carte and retour and any(
+            0 <= (s["lundi"] - lundi(retour)).days <= 7 for s in semaines):
         r.calculs.append("À la carte : Aucune ou Légère la semaine du retour de l'intensité et la "
                          "suivante (06, règle 1).")
         texte_carte += " (Aucune ou Légère la semaine du retour de l'intensité et la suivante)"

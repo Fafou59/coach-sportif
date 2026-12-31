@@ -296,6 +296,7 @@
    {"date": "2026-12-27", "duree_min": 60, "distance_km": 10.91, "facile": true}
   ],
   "allure_ef_s_km": 330,
-  "bloc": 1
+  "bloc": 1,
+  "premiere_seance_dure": "aucune"
  }
 }

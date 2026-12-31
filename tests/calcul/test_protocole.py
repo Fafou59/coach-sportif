@@ -59,15 +59,16 @@ class Protocole(unittest.TestCase):
                                 ("2027-01-03", 85))]
         plan = {**copy.deepcopy(self.cas["doses"]), **copy.deepcopy(self.cas["volume"]), "bloc": 1,
                 "seances_dures": {n: {"principale": 50} for n in "123"}}
-        formats = {1: "8 × 30 s", 2: "9 × 30 s", 3: "5 × 30 s"}
+        dure = {1: ("Seuil", "3 × 4 min"), 2: ("Puissance en côte", "8 × 30 s"),
+                3: ("Puissance en côte", "4 × 30 s")}
         rang = {"jeudi": 3, "samedi": 5}
         semaines = []
         for s in volume.commande(copy.deepcopy(plan)).donnees["serie"]:
             if s["bloc"] != 1:
                 continue
             lundi = date.fromisoformat(s["lundi"])
-            seances = [(1, 50, "principale", {"qualite": "Puissance en côte",
-                                              "format": formats[s["semaine"]]})]
+            qualite, format_ = dure[s["semaine"]]
+            seances = [(1, 50, "principale", {"qualite": qualite, "format": format_})]
             seances += [(rang[x["jour"]], x["minutes"], "ef", {}) for x in s["ef"]]
             seances.append((6, s["sortie_longue_min"], "sortie_longue", {}))
             semaines.append({"lundi": s["lundi"], "seances": [
