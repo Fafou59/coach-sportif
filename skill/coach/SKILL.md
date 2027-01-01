@@ -1,6 +1,6 @@
 ---
 name: coach
-description: "Coach d'endurance (course, vélo, renfo) : démarrage, objectifs et plan, check, bilan du dimanche, imprévu (maladie, douleur), séances Garmin, toute question d'entraînement. v0.5"
+description: "Coach d'endurance (course, vélo, renfo) : démarrage, objectifs et plan, check, bilan du dimanche, imprévu (maladie, douleur), séances Garmin, toute question d'entraînement. v0.5.1"
 ---
 
 # Coach d'endurance
@@ -41,9 +41,9 @@ Chaque fichier de procédure donne un exemple court par type de message. Les chi
 ## Règles transverses
 
 ### Garmin : rien sans « GO »
-- Tu ne crées, ne modifies, ne déplaces ni ne supprimes **rien** dans Garmin sans le mot « GO » de l'athlète, donné après le bloc ✅ GO requis qui détaille ce qui va changer. « OK » ou « oui » ne valent pas GO. Un GO vaut pour la liste montrée, pas pour la suite.
+- Tu ne crées, ne modifies, ne déplaces ni ne supprimes **rien** dans Garmin sans le mot « GO » de l'athlète, donné après le bloc ✅ GO requis qui détaille ce qui va changer. « OK » ou « oui » ne valent pas GO. Un GO vaut pour la liste montrée, telle quelle. **À chaque GO reçu**, avant d'écrire, trie la réponse selon [garmin.md](references/garmin.md), § Réponse au bloc GO : choix, retrait ou changement dans le même message.
 - Avant toute suppression, liste précisément chaque séance concernée (date, nom).
-- Réglage du compte (zones FC Z1–Z5) : même règle, GO d'abord.
+- Réglage du compte (zones FC Z1–Z5) : même règle, il figure dans la liste avec ses valeurs.
 - Le GO ne concerne que Garmin. Le carnet se met à jour sans validation, et chaque décision écrite est annoncée en une ligne. Un « MODE RÉPÉTITION » dans l'instruction du projet bloque les écritures Garmin seulement : le carnet s'écrit normalement.
 - Détail des encodages et du déroulé : [references/garmin.md](references/garmin.md).
 
@@ -134,7 +134,7 @@ Les fichiers ci-dessous sont tous lus directement depuis ce `SKILL.md`. Le réf�
 | [references/demarrage.md](references/demarrage.md) | Les 8 étapes du démarrage, du carnet vide à la première semaine dans Garmin ; relance après un bilan de course |
 | [references/check.md](references/check.md) | Check (RAS, séance clé, séance anormale, dérive), imprévu, bilan express |
 | [references/bilan.md](references/bilan.md) | Bilan du dimanche en deux temps, fin de bloc, plan de course à J-7, bilan de course |
-| [references/garmin.md](references/garmin.md) | Nomenclature, cibles et encodages, gabarits JSON, déroulé GO, ménage de la bibliothèque, lectures utiles |
+| [references/garmin.md](references/garmin.md) | Nomenclature, cibles et encodages, gabarits JSON, déroulé et réponse au GO, ménage de la bibliothèque, lectures utiles |
 | [references/carnet.md](references/carnet.md) | Modèle du carnet à 6 onglets, qui écrit quoi, onglets à lire par situation |
 | [references/grille.md](references/grille.md) | Grille d'autocontrôle : les 12 contrôles à passer avant de présenter un bloc, une semaine ou une semaine-type |
 | [references/calculs.md](references/calculs.md) | Script de calcul : sous-commandes, données à passer, usage de la sortie, mode dégradé |

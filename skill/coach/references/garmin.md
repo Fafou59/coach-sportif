@@ -2,19 +2,37 @@
 
 Connecteur : missingmcp, qui fait tourner garmin_mcp sans modification (commit `a2ca5fc`, validé le 17/11/2026). Si un outil cité ici manque ou a changé de nom, dis-le et passe en mode dégradé (séances en texte). Repères de l'athlète (allures, FTP, bandes FC) : onglet Repères du carnet. Bornes des bandes FC et zones Coggan : référentiel 02 (règle 7, tableau B).
 
-Sommaire : Déroulé de création · Modifier, déplacer, supprimer · Ménage de la bibliothèque · Nom des séances · Cibles · Gabarits `upload_workout` · Lectures utiles · Parcours et PacePro · Zones FC du compte · Exemples.
+Sommaire : Déroulé de création · Réponse au bloc GO · Modifier, déplacer, supprimer · Ménage de la bibliothèque · Nom des séances · Cibles · Gabarits `upload_workout` · Lectures utiles · Parcours et PacePro · Zones FC du compte · Exemples.
 
 ## Déroulé de création
 
 1. **Tableau de la semaine** en format B (jour, nom de séance) ; séance principale marquée ★. Avant lui, lis le calendrier avec `get_scheduled_workouts` **depuis aujourd'hui** jusqu'à la fin de la période : chaque séance déjà prévue ce jour-là ou après, quelle que soit son origine, figure dans le tableau (garder, retirer ou remplacer).
-2. Bloc ✅ **GO requis** en fin de message (format B) ; seul le mot « GO » de l'athlète valide.
-3. **Créer** chaque séance avec `upload_workout` (renfo simple : `create_strength_workout`).
-4. **Planifier** à sa date : `schedule_workout(workout_id, date)`, ou `schedule_week([{date, workout_id}])` qui renvoie aussi les ID d'entrées de calendrier.
-5. **Relire** chaque séance avec `get_workout_by_id(id, raw=true)` : nom, sport, nombre de répétitions, cibles ; surtout l'unité `percent` des % FTP et l'ordre des bornes d'allure.
-6. **Confirmer** à l'athlète : tableau de ce qui est créé, et toute anomalie corrigée ou restante.
-7. **Carnet** dans le même message : relis `get_scheduled_workouts` sur la période, puis écris au Plan (bloc en cours et journal) les séances créées, retirées et restantes, telles que le calendrier les montre.
+   - **Cibles** : une ligne sous le tableau avec chaque cible qui part dans ces séances (plafond FC, allure, % FTP). Le nom `R | EF 45'` ne montre pas son plafond.
+   - **Séance à la carte à choisir** : chaque option proposée figure avec son jour et son nom complet, et passe la grille ; la recommandée est marquée, et le message de la grille est le sien.
+2. Bloc ✅ **GO requis** en fin de message (format B) ; seul le mot « GO » de l'athlète valide. La liste couvre tout ce qui sera écrit, réglage du compte compris. Une ❓ qui décide du contenu d'une ligne se pose dans un message d'avant, sans bloc GO ; à côté du bloc restent le choix entre versions affichées et les ❓ dont la réponse laisse d'ordinaire la liste intacte.
+3. **Trier la réponse** avant tout appel d'écriture : § Réponse au bloc GO.
+4. **Créer** chaque séance avec `upload_workout` (renfo simple : `create_strength_workout`).
+5. **Planifier** à sa date : `schedule_workout(workout_id, date)`, ou `schedule_week([{date, workout_id}])` qui renvoie aussi les ID d'entrées de calendrier.
+6. **Relire** chaque séance avec `get_workout_by_id(id, raw=true)` : nom, sport, nombre de répétitions, cibles ; surtout l'unité `percent` des % FTP et l'ordre des bornes d'allure.
+7. **Confirmer** à l'athlète : tableau de ce qui est créé, et toute anomalie corrigée ou restante.
+8. **Carnet** dans le même message : relis `get_scheduled_workouts` sur la période, puis écris au Plan (bloc en cours et journal) les séances créées, retirées et restantes, telles que le calendrier les montre.
 
 N'utilise pas `push_workout_to_device` : le calendrier se synchronise seul, et chaque appel ajoute une copie sur la montre.
+
+## Réponse au bloc GO
+
+L'athlète a validé ce qu'il a vu : **tu écris seulement des lignes affichées, telles quelles**. Lis son message en entier, réponses aux ❓ comprises, puis prends la dernière ligne du tableau qui s'applique :
+
+| Réponse | Exemple | Ce que tu écris |
+|---|---|---|
+| GO seul | « GO » | Toute la liste ; à la carte : l'option recommandée |
+| GO + choix | « Moyenne, GO » | La liste, avec cette option affichée |
+| GO + retrait | « GO sauf jeudi » | Les autres lignes. Remplacement retiré : l'ancienne séance reste, la nouvelle n'est pas créée |
+| GO + changement | « GO, mais 1h20 dimanche » | **Rien**, même les lignes non touchées : liste corrigée, repassée à la grille, et nouveau bloc GO |
+
+**Changement** : au moins une ligne ne serait plus celle affichée (jour, contenu, durée, cible, réglage du compte). Un chiffre donné par l'athlète en est un : 1h20 au lieu de 1h10 change aussi la description (glucides au-delà de 75 min) et le volume de la semaine. Une douleur, une maladie ou une contrainte apprise dans la réponse aussi, même sans demande ; traite-la d'abord (check.md, § 3). Dans le doute, c'est un changement.
+
+Dis en une ligne que rien n'est encore écrit, et pourquoi. Le nouveau GO vaut pour toute la liste corrigée.
 
 ## Modifier, déplacer, supprimer
 
@@ -151,10 +169,12 @@ Le connecteur lit un parcours de Garmin Connect mais ne peut ni l'importer, ni l
 
 ## Zones FC du compte (Z1–Z5, analyse)
 
-Optionnel, après GO seulement, un sport à la fois : `set_heart_rate_zones(sport="running" ou "cycling", calculation_method="custom_bpm", max_hr=…, zone_boundaries=[Z1, Z2, Z3, Z4, Z5])`, 5 planchers en bpm strictement croissants.
+Optionnel. Lis d'abord `get_heart_rate_zones(sport)`, puis mets le réglage dans la liste du bloc GO : une ligne par sport, planchers Z1 à Z5 **avant → après**, et FC max si elle change. Revenir à d'anciennes zones est un réglage comme un autre : nouvelle liste, nouveau GO.
+
+Après GO, un sport à la fois : `set_heart_rate_zones(sport="running" ou "cycling", calculation_method="custom_bpm", max_hr=…, zone_boundaries=[Z1, Z2, Z3, Z4, Z5])`, 5 planchers en bpm strictement croissants.
 - Planchers Z2 à Z5 : ceux que donne `calcul.py zones` pour le sport (calculs.md), Friel en course, Coggan à vélo ; Z1 = plancher actuel conservé.
 - **Ne passe jamais `resting_hr`** : cela coupe la mise à jour automatique de la FC de repos par Garmin.
-- Lis d'abord `get_heart_rate_zones(sport)`, puis relis le résultat renvoyé. Aucun effet sur les activités passées.
+- Relis le résultat renvoyé. Aucun effet sur les activités passées.
 
 ## Exemples de messages (format B)
 
@@ -169,6 +189,8 @@ Chiffres inventés pour montrer la forme ; les vrais viennent du carnet (onglet 
 > | Jeu | `R \| Frac. 45' 4×4' @Seuil r:2' ★` |
 > | Ven | `Renfo \| 30'` |
 > | Dim | `R \| SL 1h10` |
+>
+> Cibles : Facile ≤ 148 bpm (mer, dim) · Seuil 4'25–4'35 (jeu).
 >
 > **Verdict :** 4 séances, dans le budget (1 séance dure).
 >
@@ -187,6 +209,27 @@ Chiffres inventés pour montrer la forme ; les vrais viennent du carnet (onglet 
 >
 > ---
 > ✅ **GO requis** — suppression de ces 2 séances de la bibliothèque (leurs entrées passées du calendrier disparaîtront aussi) — Réponds « GO » pour valider.
+
+**GO avec un changement** (réponse de l'athlète : « GO, mais 1h20 dimanche ») :
+
+> ### Semaine du 24/11, corrigée
+> | Jour | Séance |
+> |---|---|
+> | Mer | `R \| EF 40' + 6×15" LD` |
+> | Jeu | `R \| Frac. 45' 4×4' @Seuil r:2' ★` |
+> | Ven | `Renfo \| 30'` |
+> | Dim | `R \| SL 1h20` (au lieu de 1h10), avec 30 à 60 g de glucides par heure |
+>
+> Cibles : Facile ≤ 148 bpm (mer, dim) · Seuil 4'25–4'35 (jeu).
+>
+> **Verdict :** rien n'est encore écrit dans Garmin, car dimanche a changé ; 1h20 reste dans tes garde-fous.
+>
+> ---
+> ✅ **GO requis** — création et planification de ces 4 séances dans Garmin — Réponds « GO » pour valider.
+
+**Réglage du compte :**
+
+> ✅ **GO requis** — zones FC course de ton compte, planchers Z1 à Z5 : 100 · 136 · 144 · 152 · 160 → 100 · 139 · 147 · 155 · 163 bpm — Réponds « GO » pour valider.
 
 **Après création :**
 

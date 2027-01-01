@@ -33,13 +33,13 @@ Seulement sur signal (durée de sommeil hors plage, ou forme ≤ 2) : sommeil re
 
 1. **Imprévus ouverts** et **douleur** : feu tricolore d'abord (référentiel 06, règle 4) ; un imprévu ouvert prime sur le bloc détaillé. **Dérive** : grille du référentiel 08 (règle 6). Forme, jambes, stress et motivation pèsent avec les données ; un indicateur seul ne déclenche rien.
 2. Dis clairement si une adaptation est nécessaire ou non, et pourquoi.
-3. **Séance à la carte** : si l'athlète y a droit (référentiel 01, règle 8 : intermédiaire ou confirmé, ≈ 3 h 30/semaine et au moins 4 séances, après 4 semaines avec une séance dure bien tolérée), **recommande une option d'après les réponses du temps 1**. Dérive en cours : Aucune ou Légère seulement. Intermédiaire dont la sortie longue contient de l'allure spécifique : Aucune ou Légère. Jamais d'endurance de vitesse en à la carte. L'athlète choisit avant le GO ; seule l'option retenue est créée. S'il n'y a pas droit : « pas encore disponible », sans recommander d'option.
+3. **Séance à la carte** : si l'athlète y a droit (référentiel 01, règle 8 : intermédiaire ou confirmé, ≈ 3 h 30/semaine et au moins 4 séances, après 4 semaines avec une séance dure bien tolérée), **recommande une option d'après les réponses du temps 1**. Dérive en cours : Aucune ou Légère seulement. Intermédiaire dont la sortie longue contient de l'allure spécifique : Aucune ou Légère. Jamais d'endurance de vitesse en à la carte. L'athlète choisit parmi les options affichées, avec son GO (garmin.md, Déroulé de création, points 1 à 3) ; seule l'option retenue est créée. S'il n'y a pas droit : « pas encore disponible », sans recommander d'option.
    **Ouverture de l'à la carte** (premier bilan où l'athlète y a droit) : son créneau devient un jour dur. Repasse la semaine-type à la grille (G5, G6) ; changée, écris-la au carnet et annonce-le.
 4. Construis la semaine à partir du bloc détaillé et des lignes « Calcul du volume » et « Calcul des doses » (onglet Plan) — pendant une reprise après course, à partir de la ligne « Calcul de la reprise » — et des contraintes annoncées.
    **Dose de la principale** : format de la ligne « Calcul des doses ». Il ne monte que si la séance précédente de la même qualité a été tenue (toutes les fractions, la dernière dans la cible) et sans dérive ; sinon, dose reconduite et notée au journal. En affûtage : segment « affûtage », jamais de hausse ; séance non tenue ou dérive : à la carte limitée à Aucune ou Légère (01, règle 9).
    Passe la semaine construite à la **grille d'autocontrôle** ([grille.md](grille.md)) ; son message suit le tableau de la semaine.
 5. Message format B : adaptation, tableau de la semaine **jusqu'au lundi d'après** (séances déjà créées exclues), séance principale ★, option à la carte ; puis le tableau des séances à retirer de la bibliothèque (garmin.md, Ménage de la bibliothèque : séances sans occurrence future seulement). Un seul bloc ✅ GO requis pour les deux listes.
-6. Après GO : création, planification, relecture, confirmation (garmin.md) ; ménage de la bibliothèque (`delete_workouts`, aperçu puis confirmation).
+6. Réponse de l'athlète triée, puis création, planification, relecture, confirmation (garmin.md) ; ménage de la bibliothèque (`delete_workouts`, aperçu puis confirmation).
 7. Carnet, sans demander de validation (annonce en une ligne ce qui est écrit) : onglet Plan (statut des séances, ligne du suivi hebdomadaire, journal des décisions, dernière séance analysée, imprévus ouverts mis à jour), onglet Repères (plage) déjà à jour. Le carnet s'écrit au temps 2 même sans GO Garmin, et aussi en MODE RÉPÉTITION.
 
 ## Fin de bloc
@@ -130,7 +130,9 @@ Chiffres inventés pour montrer la forme ; les vrais viennent du carnet (onglet 
 >
 > Écris « grille » pour le détail.
 >
-> À la carte : je recommande **Aucune** (jambes 2/5, allègement).
+> Cibles : Facile ≤ 148 bpm (EF et sortie longue) · Seuil 4'25–4'35 (jeu).
+>
+> À la carte : je recommande **Aucune** (jambes 2/5, allègement). Tu en veux une ? Dis-le sans GO, je te remontre la semaine.
 > ### À retirer de la bibliothèque
 > | Séance | Dernière date | Future ? |
 > |---|---|---|

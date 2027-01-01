@@ -100,8 +100,8 @@ Proposé au premier check qui suit un dimanche sans bilan. Deux messages. Relis 
 - séance à la carte : si l'athlète y a droit (référentiel 01, règle 8), **recommande une option** d'après sa réponse et les données Garmin ; sinon, « pas encore disponible » en une ligne ;
 - place la séance principale en premier ; s'il ne reste pas assez de jours pour tenir 48 h entre elle et l'à la carte (72 h après une descente rapide, 01, règle 4), limite l'à la carte à Aucune ou Légère ; dérive en cours : Aucune ou Légère seulement ;
 - tableau des séances restantes jusqu'à dimanche, plus le lundi d'après, passé à la grille d'autocontrôle ([grille.md](grille.md)), dont le message le suit ;
-- l'athlète répond **en une fois** : option + « GO ».
-Puis création selon garmin.md. Le ménage de la bibliothèque attend le prochain bilan du dimanche. Note « bilan express du <date> » dans le journal du Plan et mets à jour la dernière séance analysée.
+- options à la carte affichées (garmin.md, Déroulé de création, point 1) : l'athlète répond **en une fois**, option + « GO ».
+Puis tri de la réponse et création selon garmin.md. Le ménage de la bibliothèque attend le prochain bilan du dimanche. Note « bilan express du <date> » dans le journal du Plan et mets à jour la dernière séance analysée.
 
 ## Exemples (format B, données fictives)
 
@@ -156,14 +156,12 @@ Chiffres inventés pour montrer la forme ; les plafonds, plages et cibles réels
 > | VFC | 52 ms | 56–68 | 3 j 🟠 |
 > | FC repos | 52 | 46–50 | 3 j 🟠 |
 >
-> **Verdict :** deux signaux sur 3 jours, fatigue probable, pas d'alarme (grille : habitude de coach, non prouvée).
+> **Verdict :** deux signaux sur 3 jours, fatigue probable, pas d'alarme (grille : habitude de coach, non prouvée). Je propose une EF demain et le fractionné samedi.
 >
 > ❓ **Q1 – Une explication ?** (maladie, stress, alcool, voyage, mauvaise nuit…)
-> ❓ **Q2 – Demain** : EF 40' au lieu du fractionné, reporté à samedi si la récupération revient ?
-> ➡️ Oui, EF 40'. Réponds « OK », ou « je garde le fractionné », ou « repos ».
 >
 > ---
-> ✅ **GO requis** — si OK : `R | Frac. 50' 6×3' @VMA r:2' ★` de mercredi déplacé à samedi, `R | EF 40'` créé mercredi — Réponds « GO » pour valider.
+> ✅ **GO requis** — `R | Frac. 50' 6×3' @VMA r:2' ★` de mercredi déplacé à samedi, `R | EF 40'` (Facile ≤ 148 bpm) créé mercredi — Réponds « GO » pour valider ; sans GO, ta semaine reste telle quelle.
 
 **Imprévu : maladie**
 
@@ -179,7 +177,9 @@ Chiffres inventés pour montrer la forme ; les plafonds, plages et cibles réels
 > | Jour | Prévu | Proposé |
 > |---|---|---|
 > | Jeu | `R \| Frac. 45' 4×4' @Seuil r:2' ★` | `R \| EF 30'` si test OK |
-> | Sam | `V \| SL 1h30` | Frac. Seuil ★ (si 48 h sans symptômes) |
+> | Sam | `V \| SL 1h30` | `R \| Frac. 45' 4×4' @Seuil r:2' ★` (si 48 h sans symptômes) |
+>
+> Cibles : Facile ≤ 148 bpm (jeu) · Seuil 4'25–4'35 (sam).
 >
 > Carnet : imprévu « maladie, au-dessus du cou » ajouté aux imprévus ouverts, séances de jeudi et samedi marquées.
 >
@@ -204,14 +204,17 @@ Chiffres inventés pour montrer la forme ; les plafonds, plages et cibles réels
 > | Jour | Séance |
 > |---|---|
 > | Mer | `R \| Frac. 45' 4×4' @Seuil r:2' ★` |
-> | Ven | `R \| EF 40' + 6×15" LD` (à la carte : Légère) |
+> | Ven, à la carte | Légère ➡️ : `R \| EF 40' + 6×15" LD` |
+> | ou | Moyenne : `R \| Frac. 45' 4×2' @VMA r:2'` |
 > | Dim | `R \| SL 1h15` |
 > | Lun | `R \| EF 40'` |
 >
+> Cibles : Facile ≤ 148 bpm (EF et sortie longue) · Seuil 4'25–4'35 (mer) · VMA 3'45–3'55 (ven, si Moyenne).
+>
 > **Verdict :** forme 3, pas de douleur, aucun imprévu ouvert.
 >
-> ❓ **Q1 – À la carte de vendredi** : Aucune, Légère, Moyenne ou Soutenue ?
-> ➡️ Légère ; Moyenne reste possible vendredi, 48 h après la principale.
+> ❓ **Q1 – À la carte de vendredi** : Légère ou Moyenne ?
+> ➡️ Légère ; Moyenne reste possible, 48 h après la principale.
 >
 > ---
-> ✅ **GO requis** — création des 4 séances ci-dessus — Réponds en une fois : option (ou « OK ») + « GO ».
+> ✅ **GO requis** — création des 4 séances ci-dessus, vendredi selon ton choix — Réponds en une fois : option + « GO » ; « GO » seul = Légère.
