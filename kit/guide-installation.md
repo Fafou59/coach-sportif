@@ -71,7 +71,7 @@ Un seul mot à retenir : **« check »**.
 Quelques règles du jeu :
 
 - **Sans cette option, c'est toi qui lances le coach**, avec « check ».
-- **Rien ne change dans ta montre sans ton « GO »** : le coach te montre d'abord ce qu'il va créer, déplacer ou supprimer, puis attend que tu écrives **GO**. Si tu demandes un changement dans le même message, il n'écrit rien : il te remontre la liste corrigée et attend un nouveau GO.
+- **Rien ne change dans ta montre sans ton « GO »** : le coach te montre d'abord ce qu'il va créer, déplacer ou supprimer, puis attend que tu écrives **GO**. Si tu demandes un changement ou un ajout dans le même message, il n'écrit rien : il te remontre la liste corrigée et attend un nouveau GO.
 - Ses questions sont numérotées (❓ Q1, Q2…). Quand il te donne une recommandation (➡️), répondre **« OK »** veut dire que tu la suis.
 - Il te dit à quel point chaque conseil est prouvé (« solide », « peu étudié », « habitude de coach »…). Demande **« pourquoi ? »** pour avoir l'étude.
 - Il propose, **tu décides**. Il peut te challenger une fois, puis il applique ton choix.

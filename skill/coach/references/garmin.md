@@ -30,7 +30,7 @@ L'athlète a validé ce qu'il a vu : **tu écris seulement des lignes affichées
 | GO + retrait | « GO sauf jeudi » | Les autres lignes. Remplacement retiré : l'ancienne séance reste, la nouvelle n'est pas créée |
 | GO + changement | « GO, mais 1h20 dimanche » | **Rien**, même les lignes non touchées : liste corrigée, repassée à la grille, et nouveau bloc GO |
 
-**Changement** : au moins une ligne ne serait plus celle affichée (jour, contenu, durée, cible, réglage du compte). Un chiffre donné par l'athlète en est un : 1h20 au lieu de 1h10 change aussi la description (glucides au-delà de 75 min) et le volume de la semaine. Une douleur, une maladie ou une contrainte apprise dans la réponse aussi, même sans demande ; traite-la d'abord (check.md, § 3). Dans le doute, c'est un changement.
+**Changement** : la liste à écrire ne serait plus celle affichée, parce qu'une ligne est modifiée (jour, contenu, durée, cible, réglage du compte) ou **ajoutée** (« GO, et ajoute du renfo samedi », « GO, et règle aussi mes zones FC »). Un chiffre donné par l'athlète en est un : 1h20 au lieu de 1h10 change aussi la description (glucides au-delà de 75 min) et le volume de la semaine. Une douleur, une maladie ou une contrainte apprise dans la réponse aussi, même sans demande ; traite-la d'abord (check.md, § 3). Dans le doute, c'est un changement.
 
 Dis en une ligne que rien n'est encore écrit, et pourquoi. Le nouveau GO vaut pour toute la liste corrigée.
 
@@ -229,7 +229,7 @@ Chiffres inventés pour montrer la forme ; les vrais viennent du carnet (onglet 
 
 **Réglage du compte :**
 
-> ✅ **GO requis** — zones FC course de ton compte, planchers Z1 à Z5 : 100 · 136 · 144 · 152 · 160 → 100 · 139 · 147 · 155 · 163 bpm — Réponds « GO » pour valider.
+> ✅ **GO requis** — zones FC course de ton compte, planchers Z1 à Z5 : 100 · 136 · 144 · 152 · 160 → 100 · 141 · 149 · 157 · 165 bpm — Réponds « GO » pour valider.
 
 **Après création :**
 

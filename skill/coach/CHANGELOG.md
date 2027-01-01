@@ -2,7 +2,7 @@
 
 ## v0.5.1 (à publier) — ce que vaut un GO
 
-- #69 GO et changement dans le même message (Q298–Q303) : le coach n'écrit que des lignes déjà affichées. « GO » avec un changement, même chiffré par l'athlète, n'écrit rien : liste corrigée, puis nouveau GO. Restent possibles en une fois le choix d'une option affichée avec son nom complet et le retrait d'une ligne (« GO sauf jeudi »). Une douleur, une maladie ou une contrainte donnée avec le GO compte comme un changement. Règle à un seul endroit : `garmin.md`, § Réponse au bloc GO.
+- #69 GO et changement dans le même message (Q298–Q303, Q305) : le coach n'écrit que des lignes déjà affichées. « GO » avec un changement, même chiffré par l'athlète, ou avec un ajout, n'écrit rien : liste corrigée, puis nouveau GO. Restent possibles en une fois le choix d'une option affichée avec son nom complet et le retrait d'une ligne (« GO sauf jeudi »). Une douleur, une maladie ou une contrainte donnée avec le GO compte comme un changement. Règle à un seul endroit : `garmin.md`, § Réponse au bloc GO.
 - #69 La liste montre tout ce qui sera écrit : zones FC du compte avec valeurs avant → après, et une ligne « Cibles » (plafond FC, allures, % FTP) sous le tableau des séances.
 - #69 Exemples corrigés : bilan express (« Moyenne » et « Soutenue » proposées sans leur contenu), alerte récupération (question qui changeait la liste à côté du bloc GO), maladie (séance de remplacement sans son nom complet).
 
