@@ -44,7 +44,7 @@ _À éviter_ : yoga, stretching
 ### Plan
 
 **Carnet** :
-Document vivant propre à chaque athlète, organisé en six onglets (Athlète, Objectifs, Repères, Plan, Notes, Archives), source de vérité de ce qui est décidé. Le réalisé et le planifié, eux, se lisent dans la montre.
+Document vivant propre à chaque athlète, organisé en six onglets (Athlète, Objectifs, Repères, Plan, Notes, Archives), source de vérité de ce qui est décidé. Le réalisé et les séances à venir, eux, se lisent dans la montre ; les séances passées qui étaient prévues se lisent dans le carnet.
 _À éviter_ : journal, fiche athlète (la fiche est une partie du carnet)
 
 **Démarrage** :

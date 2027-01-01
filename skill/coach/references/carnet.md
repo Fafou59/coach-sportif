@@ -190,8 +190,8 @@ Calcul de la reprise : <Ligne carnet de `calcul.py reprise` après une course A 
 Qualité principale : … · Qualité d'entretien : …
 Calcul des doses (01, règle 9) : <Ligne carnet de `calcul.py doses` pour ce bloc>. Une dose reconduite (séance non tenue, dérive) est notée au journal.
 Grille d'autocontrôle : <Ligne carnet de `calcul.py grille` pour ce bloc>
-| Semaine | Jour | Séance (nom Garmin exact, ex. R \| EF 45') | Statut |
-|---|---|---|---|
+| Semaine | Jour | Séance (nom Garmin exact, ex. R \| EF 45') | Statut | ID Garmin |
+|---|---|---|---|---|
 
 ## Suivi hebdomadaire (rempli au bilan du dimanche)
 | Semaine | Course (km, h) | Total (h) | Charge RPE | Bande Facile | Plus longue sortie |

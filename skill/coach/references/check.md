@@ -6,7 +6,7 @@ Sommaire : 0. Quel rendez-vous ? · 1. Lire · 2. Classer et répondre (séance 
 
 ## 0. Quel rendez-vous ?
 
-« check », « bilan » et « point » se traitent de la même façon. Lis l'onglet Plan (date du dernier bilan, imprévus ouverts), puis Garmin pour aujourd'hui (`get_scheduled_workouts` et `get_activities_by_date` du jour), et prends **la première ligne qui s'applique** :
+« check », « bilan » et « point » se traitent de la même façon. Lis l'onglet Plan (date du dernier bilan, imprévus ouverts), puis Garmin pour aujourd'hui (`get_scheduled_workouts` et `get_activities_by_date` du jour ; séance prévue ou déjà faite : [garmin.md](garmin.md), § Séances prévues : carnet ou calendrier), et prends **la première ligne qui s'applique** :
 
 | Situation | Rendez-vous |
 |---|---|
@@ -29,7 +29,7 @@ Principe des questions : ne demande jamais ce que Garmin mesure déjà (durée d
 4. Garmin, plages courtes :
    - `get_activities_by_date` depuis le lendemain de la **dernière séance analysée** (onglet Plan), 3 derniers jours au plus ;
    - `get_sleep_summary_range` sur les 10 dernières nuits : durée de sommeil, FC de repos, VFC nocturne, d'où la moyenne sur 7 jours de chacun des 3 derniers jours ;
-   - `get_scheduled_workouts` d'aujourd'hui à J+2 (Garmin fait foi pour le planifié) ;
+   - `get_scheduled_workouts` d'aujourd'hui à J+2, comparé au carnet ; une séance passée se lit au carnet (garmin.md, § Séances prévues : carnet ou calendrier) ;
    - `get_activity` (effort perçu) seulement pour une séance clé ou une séance qui semble anormale.
 5. Le choix du rendez-vous est fait au § 0 : ici, seulement le check.
 
@@ -93,7 +93,7 @@ Suivi : douleur orange ou rouge réévaluée à chaque check ; orange depuis plu
 
 Proposé au premier check qui suit un dimanche sans bilan. Deux messages. Relis d'abord les imprévus ouverts : ils priment sur la semaine à créer.
 
-**Message 1** : synthèse en 3 lignes au plus (séances faites sur prévues, volume, récupération face à la plage, imprévus ouverts), puis les questions : `❓ **Q1 – Forme** (1 = vidé · 5 = au top)` et `❓ **Q2 – Douleur** (non, ou où et combien sur 10)`, plus le suivi de chaque imprévu ouvert. Recalcule la plage personnelle comme au bilan du dimanche (bilan.md) puisque le dimanche a sauté.
+**Message 1** : synthèse en 3 lignes au plus (séances faites sur prévues, celles-ci lues au carnet : garmin.md, § Séances prévues : carnet ou calendrier ; volume, récupération face à la plage, imprévus ouverts), puis les questions : `❓ **Q1 – Forme** (1 = vidé · 5 = au top)` et `❓ **Q2 – Douleur** (non, ou où et combien sur 10)`, plus le suivi de chaque imprévu ouvert. Recalcule la plage personnelle comme au bilan du dimanche (bilan.md) puisque le dimanche a sauté.
 
 **Message 2**, après la réponse :
 - douleur signalée ou imprévu ouvert : feu tricolore et conduite de l'imprévu d'abord ;

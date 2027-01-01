@@ -2,11 +2,23 @@
 
 Connecteur : missingmcp, qui fait tourner garmin_mcp sans modification (commit `a2ca5fc`, validé le 17/11/2026). Si un outil cité ici manque ou a changé de nom, dis-le et passe en mode dégradé (séances en texte). Repères de l'athlète (allures, FTP, bandes FC) : onglet Repères du carnet. Bornes des bandes FC et zones Coggan : référentiel 02 (règle 7, tableau B).
 
-Sommaire : Déroulé de création · Réponse au bloc GO · Modifier, déplacer, supprimer · Ménage de la bibliothèque · Nom des séances · Cibles · Gabarits `upload_workout` · Lectures utiles · Parcours et PacePro · Zones FC du compte · Exemples.
+Sommaire : Séances prévues : carnet ou calendrier · Déroulé de création · Réponse au bloc GO · Modifier, déplacer, supprimer · Ménage de la bibliothèque · Nom des séances · Cibles · Gabarits `upload_workout` · Lectures utiles · Parcours et PacePro · Zones FC du compte · Exemples.
+
+## Séances prévues : carnet ou calendrier
+
+`get_scheduled_workouts` oublie des séances passées, faites ou non, sans message d'erreur ; plus rarement, une séance d'aujourd'hui ou à venir. Une réponse vide ne prouve donc pas que rien n'était prévu. Le carnet, c'est ici le tableau « Bloc en cours » de l'onglet Plan, sans les séances retirées.
+
+| Jour | Le prévu se lit | Si les deux diffèrent |
+|---|---|---|
+| Hier et avant | Carnet | Séance du carnet absente de Garmin : elle était prévue, n'en parle pas comme d'une anomalie. Séance que seul Garmin montre, ou à une autre date : ajoute-la, ou prends la date de Garmin |
+| Aujourd'hui | Calendrier et carnet | Séance du carnet absente du calendrier : faite si une activité du jour lui correspond, sinon encore à faire |
+| Demain et après | Calendrier, comparé au carnet | Séance du carnet absente du calendrier : dis-le et demande à l'athlète avant d'en créer une autre ce jour-là |
+
+Carnet sans tableau pour la période passée : prends le calendrier, dis qu'il peut être incomplet et demande à l'athlète ce qui manque.
 
 ## Déroulé de création
 
-1. **Tableau de la semaine** en format B (jour, nom de séance) ; séance principale marquée ★. Avant lui, lis le calendrier avec `get_scheduled_workouts` **depuis aujourd'hui** jusqu'à la fin de la période : chaque séance déjà prévue ce jour-là ou après, quelle que soit son origine, figure dans le tableau (garder, retirer ou remplacer).
+1. **Tableau de la semaine** en format B (jour, nom de séance) ; séance principale marquée ★. Avant lui, lis le calendrier avec `get_scheduled_workouts` **depuis aujourd'hui** jusqu'à la fin de la période, comparé au carnet (§ Séances prévues : carnet ou calendrier) : chaque séance déjà prévue ce jour-là ou après, quelle que soit son origine, figure dans le tableau (garder, retirer ou remplacer).
    - **Cibles** : une ligne sous le tableau avec chaque cible qui part dans ces séances (plafond FC, allure, % FTP). Le nom `R | EF 45'` ne montre pas son plafond.
    - **Séance à la carte à choisir** : chaque option proposée figure avec son jour et son nom complet, et passe la grille ; la recommandée est marquée, et le message de la grille est le sien.
 2. Bloc ✅ **GO requis** en fin de message (format B) ; seul le mot « GO » de l'athlète valide. La liste couvre tout ce qui sera écrit, réglage du compte compris. Une ❓ qui décide du contenu d'une ligne se pose dans un message d'avant, sans bloc GO ; à côté du bloc restent le choix entre versions affichées et les ❓ dont la réponse laisse d'ordinaire la liste intacte.
@@ -15,7 +27,7 @@ Sommaire : Déroulé de création · Réponse au bloc GO · Modifier, déplacer,
 5. **Planifier** à sa date : `schedule_workout(workout_id, date)`, ou `schedule_week([{date, workout_id}])` qui renvoie aussi les ID d'entrées de calendrier.
 6. **Relire** chaque séance avec `get_workout_by_id(id, raw=true)` : nom, sport, nombre de répétitions, cibles ; surtout l'unité `percent` des % FTP et l'ordre des bornes d'allure.
 7. **Confirmer** à l'athlète : tableau de ce qui est créé, et toute anomalie corrigée ou restante.
-8. **Carnet** dans le même message : relis `get_scheduled_workouts` sur la période, puis écris au Plan (bloc en cours et journal) les séances créées, retirées et restantes, telles que le calendrier les montre.
+8. **Carnet** dans le même message : relis `get_scheduled_workouts` d'aujourd'hui à la fin de la période, puis écris au Plan (bloc en cours et journal) les séances créées, retirées et restantes, telles que le calendrier les montre, avec l'**ID de séance** de chacune (colonne ID Garmin, à ajouter si le tableau ne l'a pas). Une séance planifiée que le calendrier relu ne montre pas s'écrit aussi, et tu le dis. Les lignes des jours passés restent.
 
 N'utilise pas `push_workout_to_device` : le calendrier se synchronise seul, et chaque appel ajoute une copie sur la montre.
 
@@ -44,8 +56,8 @@ Dis en une ligne que rien n'est encore écrit, et pourquoi. Le nouveau GO vaut p
 
 Supprimer une séance de la bibliothèque retire probablement aussi toutes ses entrées passées du calendrier (une séance supprimée disparaît de toutes ses dates). D'où, dans l'ordre :
 1. Le ménage vient **après** la comparaison prévu / fait du temps 1 ; le détail de la semaine est déjà dans le carnet.
-2. Candidates : les séances planifiées de la semaine écoulée, chacune **identifiée par son ID de séance** (`get_scheduled_workouts`), jamais par son nom : deux séances peuvent porter le même nom.
-3. Garde seulement celles qui n'ont **aucune occurrence future** au calendrier (même ID planifié aujourd'hui ou plus tard) ; une séance encore planifiée plus tard reste.
+2. Candidates : les séances de la semaine écoulée inscrites au carnet, chacune **identifiée par son ID de séance** (colonne ID Garmin), jamais par son nom : deux séances peuvent porter le même nom. ID absent du carnet : prends celui de `get_scheduled_workouts` s'il montre la séance à sa date ; sinon elle reste dans la bibliothèque, dis-le en une ligne.
+3. Garde seulement celles qui n'ont **aucune occurrence future**, ni au calendrier ni au carnet (même ID aujourd'hui ou plus tard ; ligne du carnet sans ID : même nom) ; une séance encore prévue plus tard reste.
 4. Tableau (séance, dernière date, « future : non ») dans le bloc ✅ GO requis du temps 2, puis `delete_workouts(ids)` aperçu (`confirm=false`) et confirmation (`confirm=true`). Les activités réalisées restent.
 
 ## Nom des séances
@@ -152,7 +164,7 @@ Les valeurs de cible des gabarits sont des emplacements ou des exemples de calcu
 | Détail d'une activité, effort perçu | `get_activity(id)` | `workout_rpe` sur 0–100 : divise par 10 |
 | Répétitions d'un fractionné | `get_activity_splits(id)` ou `get_activity_typed_splits(id)` | Séance clé seulement |
 | Temps par zone FC | `get_activity_hr_in_timezones(id)` | Bande Facile = Z1 + Z2 |
-| Séances planifiées | `get_scheduled_workouts(start, end)` | Fait foi pour le planifié |
+| Séances planifiées | `get_scheduled_workouts(start, end)` | Incomplet pour le passé : § Séances prévues : carnet ou calendrier |
 | Sommeil, FC de repos, VFC nocturne | `get_sleep_summary_range(start, end)` | 90 nuits au plus ; un appel pour 28–30 j |
 | VFC en tendance | `get_hrv_trend(start, end)` | 30 jours au plus |
 | FC de repos d'un jour | `get_rhr_day(date)` | |

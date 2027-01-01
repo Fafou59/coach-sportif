@@ -9,14 +9,14 @@ Sommaire : Temps 1 · Temps 2 · Fin de bloc · Course A ou B à J-7 · Bilan de
 1. Outils Garmin disponibles ? Sinon : connexion-garmin.md ou mode dégradé.
 2. Carnet : tous les onglets sauf Archives. **Imprévus ouverts** (onglet Plan) d'abord : ils s'affichent dans les points saillants et ont leur question de suivi.
 3. Garmin, semaine du lundi au dimanche :
-   - `get_scheduled_workouts` (prévu) et `get_activities_by_date` (fait) ;
+   - **prévu** : tableau « Bloc en cours » du carnet, complété par `get_scheduled_workouts` ([garmin.md](garmin.md), § Séances prévues : carnet ou calendrier) ; **fait** : `get_activities_by_date` ;
    - `get_activity` pour chaque activité : effort perçu (/10) → charge = RPE × durée en minutes, tous sports ;
    - `get_activities_by_date` sur 30 jours, course seulement : plus longue sortie, séance entière (référence du plafond 1,10 × de la semaine suivante) ;
    - temps en bande Facile (Z1 + Z2 de `get_activity_hr_in_timezones`) pour les séances de course et de vélo, plafond lu dans l'onglet Repères ; si c'est trop coûteux, omets-le.
    Séance clé déjà commentée (avant la « Dernière séance analysée » du Plan) : une ligne de rappel, sans nouvelle question.
 4. **Plage personnelle** : `get_sleep_summary_range` sur les 30 dernières nuits (un seul appel ; `get_hrv_trend` sur 30 jours si la VFC y manque). Pour la VFC, la FC de repos et la durée de sommeil : ligne de base = moyenne sur 28–30 j, SWC = 0,5 × écart-type, plage = ligne de base ± SWC. Compare la moyenne des 7 derniers jours. Mets à jour l'onglet Repères (référentiel 08, règles 1, 4 et 9). Moins de 28 nuits ou pas de mesures : dis-le ; les questions de ressenti portent la récupération.
 5. Calcule les **indicateurs**, commentés mais jamais décisifs seuls. Volume : lance `calcul.py garde-fous` (calculs.md) sur la semaine **faite**, et reprends sa hausse face à la dernière semaine pleine (repères 10 / 15 / 20 % selon le niveau) et son cumul sur 2 semaines. À ta charge : hausse de la charge RPE totale, part de la sortie longue (repère selon le volume, 05, règle 4 ; au-dessus, propose d'allonger les autres sorties, jamais de couper la sortie longue), répartition en bande Facile (≈ 80/20, jusqu'à 70/30 sous 5 h/semaine). Compare avec le suivi hebdomadaire de l'onglet Plan.
-6. Message format B : tableau prévu / fait, points saillants (séances clés, indicateurs, récupération, imprévus ouverts, notes de l'athlète), puis les questions. **Aucune adaptation à ce stade.** Écart entre prévu et fait sans explication dans les données (séance absente du calendrier, activité manquante) : « cause inconnue », et demande à l'athlète.
+6. Message format B : tableau prévu / fait, points saillants (séances clés, indicateurs, récupération, imprévus ouverts, notes de l'athlète), puis les questions. **Aucune adaptation à ce stade.** Écart entre prévu et fait sans explication dans les données (activité manquante, séance faite sans être prévue) : « cause inconnue », et demande à l'athlète.
 
 **Questions** (format ❓, toutes les échelles 5 = au mieux ; réponse possible en une ligne, dans l'ordre des numéros, puis texte libre facultatif) :
 1. `❓ **Q1 – Forme** (1 = vidé · 5 = au top)`
@@ -40,7 +40,7 @@ Seulement sur signal (durée de sommeil hors plage, ou forme ≤ 2) : sommeil re
    Passe la semaine construite à la **grille d'autocontrôle** ([grille.md](grille.md)) ; son message suit le tableau de la semaine.
 5. Message format B : adaptation, tableau de la semaine **jusqu'au lundi d'après** (séances déjà créées exclues), séance principale ★, option à la carte ; puis le tableau des séances à retirer de la bibliothèque (garmin.md, Ménage de la bibliothèque : séances sans occurrence future seulement). Un seul bloc ✅ GO requis pour les deux listes.
 6. Réponse de l'athlète triée, puis création, planification, relecture, confirmation (garmin.md) ; ménage de la bibliothèque (`delete_workouts`, aperçu puis confirmation).
-7. Carnet, sans demander de validation (annonce en une ligne ce qui est écrit) : onglet Plan (statut des séances, ligne du suivi hebdomadaire, journal des décisions, dernière séance analysée, imprévus ouverts mis à jour), onglet Repères (plage) déjà à jour. Le carnet s'écrit au temps 2 même sans GO Garmin, et aussi en MODE RÉPÉTITION.
+7. Carnet, sans demander de validation (annonce en une ligne ce qui est écrit) : onglet Plan (statut des séances, ID Garmin gardé, ligne du suivi hebdomadaire, journal des décisions, dernière séance analysée, imprévus ouverts mis à jour), onglet Repères (plage) déjà à jour. Le carnet s'écrit au temps 2 même sans GO Garmin, et aussi en MODE RÉPÉTITION.
 
 ## Fin de bloc
 

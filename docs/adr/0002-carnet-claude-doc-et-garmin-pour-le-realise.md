@@ -16,3 +16,6 @@ Confirmé. Le carnet reste un Claude Doc, mais la raison n'est plus la contraint
 Changer de carnet obligerait aussi à refaire le faux serveur de carnet du harnais de test.
 
 La mémoire du compte reste active dans le projet du coach, mais le coach continue de l'ignorer : elle n'est pas une source (QP7, QP11). Raisons : données sensibles sans accord noté, résumé que Claude révise seul et qui peut être périmé, et scénarios automatisés qui tournent sans mémoire.
+
+## Précision sur le planifié (01/01/2027, ticket #92)
+Garmin renvoie un calendrier incomplet pour le passé : des séances faites ou manquées n'y figurent plus, sans message d'erreur. Le calendrier ne fait donc foi que pour aujourd'hui et la suite, comparé au carnet ; le prévu des jours passés se lit dans le carnet, qui garde aussi l'identifiant Garmin de chaque séance.
