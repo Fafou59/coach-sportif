@@ -112,6 +112,7 @@ Suites données le 27/12/2026 (ticket « Volume de course par semaine du plan : 
 | ID | Suite | Indice — statut |
 |---|---|---|
 | 03.11 | Volume de chaque semaine calculé : départ, pic, ligne régulière, répartition | D — valeur de départ |
+| 03.11 | EF de 20 min au moins, à tout niveau : choix pratique, sans étude sur le seuil (Q296) | D — valeur de départ |
 | 03.11 | +10 % au plus par semaine de charge, après le garde-fou des 30 % (Buist 2008 : la règle des 10 % ne réduit pas les blessures) | C — garde-fou de prudence, non prouvé |
 | 03.5, 03.8 | Allégée à 70 % (80 % si sortie longue maintenue) ; départ après un arrêt à 75 / 50 / 40 % | D — valeur de départ |
 | 04.4, 05.1 | Affûtage : volume 80 / 60 / 40 %, course non comprise ; sortie longue 80 / 60 % puis aucune | A (principe) — règle ; D (pourcentages) — valeur de départ |

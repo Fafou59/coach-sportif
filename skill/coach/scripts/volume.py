@@ -18,6 +18,7 @@ from reprise import JOURS, lire_semaine_type
 
 DUREE_REPERE = {"debutant": 40, "intermediaire": 50, "confirme": 60}   # min, hors sortie longue
 HAUSSE, CUMUL = 1.10, 1.30
+EF_MINI = 20                               # min, tous niveaux (Q296)
 ALLEGEE = {"-25%": 0.70, "maintenue": 0.80}          # selon la sortie longue allégée
 AFFUTAGE = {"A-3": 0.80, "A-2": 0.60, "A-1": 0.40}
 # Course-marche, selon que l'athlète tient 12 min sans s'arrêter (Q243).
@@ -387,7 +388,7 @@ def commande(e):
         prevus_couru[s["lundi"]] = c
         lignes.append({"s": s, "v": v, "couru": c, "sl": longue, "note": note})
 
-    repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi, niveau)
+    repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi)
 
     # Signaux
     charges = [x for x in lignes if x["s"]["type"] == "charge"]
@@ -452,9 +453,8 @@ def commande(e):
     return r
 
 
-def repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi, niveau):
+def repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi):
     """Une ligne de calcul par semaine ; EF au jour près si `seances_dures` la donne (Q228)."""
-    mini = 20 if niveau == "debutant" else 30
     dures = lire(e, "seances_dures", "durée totale des séances dures par semaine", dict, defaut={})
     connues = {str(x["s"]["num"]) for x in lignes}
     if set(dures) - connues:
@@ -499,12 +499,12 @@ def repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi, niveau):
             borne = longue or math.inf
             ef, retires, perdu = repartir(
                 minutes - (longue or 0) - total,
-                [(k, min(borne, maxi.get(k, math.inf))) for k in jours if k not in places], mini)
+                [(k, min(borne, maxi.get(k, math.inf))) for k in jours if k not in places], EF_MINI)
             x["ef"] = [{"jour": JOURS[k], "minutes": m} for k, m in ef]
             texte += " ; EF : " + (", ".join(f"{JOURS[k]} {fmt_duree(m)}" for k, m in ef) or "aucune")
             if retires:
                 texte += (f" ; sans course : {', '.join(JOURS[k] for k in retires)} (EF de moins de "
-                          f"{mini} min)")
+                          f"{EF_MINI} min)")
             depasse = (longue or 0) + total - minutes
             if depasse > 2.5:
                 r.signaux.append(f"Sem. {s['num']} : sortie longue et séances dures dépassent le "
@@ -512,7 +512,7 @@ def repartition(e, r, u, lignes, semaine_type, j_sl, autres, maxi, niveau):
                                  "contrôler par `garde-fous` (03, règle 11).")
             elif perdu:
                 raison = ("ne tiennent pas dans les jours disponibles" if ef or not retires
-                          else f"font moins qu'une EF de {mini} min")
+                          else f"font moins qu'une EF de {EF_MINI} min")
                 r.signaux.append(f"Sem. {s['num']} : {fmt_duree(perdu)} d'EF {raison} ; volume "
                                  "réduit d'autant (03, règle 11).")
         r.calculs.append(texte + " (03, règle 11).")

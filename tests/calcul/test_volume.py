@@ -376,10 +376,17 @@ class Repartition(unittest.TestCase):
             commande(marathon(seances_dures={"4": {"a_la_carte": 43}}))
 
     def test_reste_trop_court_pour_une_ef(self):
-        # Sem. 6 : 27 km = 162 min − 85 − 50 = 27 → 25 min, sous 30 : aucune EF
-        r = commande(marathon(seances_dures={"6": {"principale": 50}}))
+        # Sem. 6 : 27 km = 162 min − 85 − 60 = 17 → 15 min, sous 20 : aucune EF
+        r = commande(marathon(seances_dures={"6": {"principale": 60}}))
         self.assertEqual(r.donnees["serie"][5]["ef"], [])
-        self.assertTrue(signal(r, "25 min d'EF font moins qu'une EF de 30 min"))
+        self.assertTrue(signal(r, "15 min d'EF font moins qu'une EF de 20 min"))
+
+    def test_ef_de_20_min_gardee(self):
+        # Q296 : sem. 6, 162 − 85 − 55 = 22 → une EF de 20 ; − 35 = 42 → 20 + 20
+        for dure, attendu in ((55, [20]), (35, [20, 20])):
+            r = commande(marathon(seances_dures={"6": {"principale": dure}}))
+            self.assertEqual([x["minutes"] for x in r.donnees["serie"][5]["ef"]], attendu)
+            self.assertFalse(signal(r, "font moins qu'une EF"))
 
     def test_ce_qui_tient_dans_les_jours(self):
         # 32 km sur 5 jours, puis 2 sorties : au plus 2 × la sortie longue
