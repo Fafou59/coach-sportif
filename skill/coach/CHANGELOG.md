@@ -1,7 +1,8 @@
 # Journal des versions du skill `coach`
 
-## Non publié (en préparation de la v0.5)
+## v0.5 (01/01/2027) — calculs par script, démarrage après une course, forfait payant
 
+- Tableau des séances : une colonne par jour acceptée, lisible sur téléphone (Q291).
 - Durée minimale d'une EF (Q296) : 20 min à tout niveau, au lieu de 30 min (20 chez le débutant) ; les petites semaines gardent les sorties demandées et leur volume prévu.
 - Formulations (Q294) : une question sur une règle porte son sujet en mots simples, le numéro de la règle reste au carnet ; à l'étape 8, les séances proposées s'arrêtent au dimanche de la semaine en cours, plus le lundi ; le nom d'une séance s'écrit `R \| …` dans les tableaux du carnet, comme dans Garmin.
 - Première séance dure après une course A (Q292) : 3 × 4 min au Seuil en semaine 1 tant qu'aucune séance dure n'a été faite, même quand le bloc 1 commence à sa date théorique ; `doses` exige `premiere_seance_dure` au lieu d'ignorer sans rien dire un retour de l'intensité manqué, et limite l'à la carte à Aucune ou Légère la semaine du retour et la suivante dans tous les cas.

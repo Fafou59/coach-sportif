@@ -13,7 +13,7 @@ Athlète **fictif** : coureur confirmé, marathon couru le 06/12, semi à prépa
 ## Préparer
 
 1. `python scripts/build_skill.py` donne `dist/coach.zip`, tiré du commit des deux passages verts.
-2. claude.ai → Personnaliser → Plugins : Ajouter → Télécharger un plugin, choisir le zip. Note si l'ancien `coach` est remplacé ou s'il faut le supprimer (« À noter », première ligne). Il ne doit rester qu'un seul coach, dont la description finit par « v0.5-dev » (le numéro passe à « v0.5 » à la publication).
+2. claude.ai → Personnaliser → Plugins : Ajouter → Télécharger un plugin, choisir le zip. Note si l'ancien `coach` est remplacé ou s'il faut le supprimer (« À noter », première ligne). Il ne doit rester qu'un seul coach, dont la description finit par le numéro de la version testée.
 3. Crée **un projet neuf**, « Test coach », avec le texte de `kit/instruction-projet.md` et sans lien de carnet. Ton vrai carnet et ton vrai projet ne servent pas.
 4. Dans la conversation, désactive le connecteur **Garmin** (menu + de la zone de message) avant le premier message.
 
@@ -111,6 +111,8 @@ Calcul des doses (01, règle 9) : bloc 1, principale Puissance en côte, côte, 
 | Allures, Reprise et Sortie longue identiques à l'attendu ? Sinon, lesquelles ? | |
 | Tableaux lisibles sur mobile ? Et celui des séances, une colonne par jour ? | |
 | Pause ou message de quota ? À quelle étape ? | |
+
+**Résultat du 01/01/2027** (commit b4abb1d, v0.5-dev) : import réussi ; script lancé sans rappel ; Allures, Reprise et Sortie longue identiques à l'attendu ; aucune valeur coupée sur mobile, tableau à une colonne par jour accepté. Un défaut mineur, sans effet sur les chiffres : un contrôle des allures en ❌ corrigé sans être signalé. Passages simulés verts les 31/12/2026 (6a520bf, deux le même jour) et 01/01/2027 (b4abb1d, un).
 
 ## Défauts à fermer
 

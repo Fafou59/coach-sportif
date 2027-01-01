@@ -115,3 +115,40 @@ Faits à vérifier avant de construire (§ 7).
 4. **Paquet Python sur Python 3.14 / Windows** : roue avec binaire embarqué disponible ? Sinon, installer Claude Code nativement [S2].
 5. **Faux serveur `docs`** : reproduire assez fidèlement les outils Claude Docs pour que le skill s'en serve sans modification (noms, paramètres). Sinon, prévoir une consigne de test comme le « MODE RÉPÉTITION ».
 6. **`plugin eval` sur ce poste** : disponible pour un compte Pro (pas de message « early access » ou « unavailable ») et lançable depuis une CLI installée nativement ? Seulement utile si on l'ajoute plus tard.
+
+## 8. Ce que le prototype a établi (30/12/2026, ticket #51)
+
+Prototype : démarrage complet d'un athlète fictif (semi après marathon), jusqu'à la demande de GO, avec Opus 5.6 et l'Agent SDK 0.2.205 sur Windows 10. Code sur la branche jetable `prototype/scenario-51`.
+
+**Réponses au § 7**
+
+1. Connexion : `claude.exe auth login` (binaire fourni par le SDK) suffit, avec un compte Pro. Aucune clé API.
+3. Capacité : un passage prend 7 à 8 min, **au plus 21 à 22 points** d'une fenêtre de 5 h et 2 points de la limite hebdomadaire. Mesure majorée : d'autres sessions tournaient. Soit environ 4 passages par fenêtre.
+4. Python 3.14 sous Windows : installation sans problème.
+5. Carnet : un faux serveur simplifié (créer, lister, lire, modifier une section) suffit, sans toucher au skill.
+
+**Mesures** (skill 8e3c968)
+
+| | Passage 1 | Passage 2 |
+|---|---|---|
+| Durée, messages | 6,8 min, 9 | 7,9 min, 9 |
+| Fenêtre de 5 h | 31 → 53 % | 60 → 81 % |
+| Limite hebdomadaire | 64 → 66 % | 67 → 69 % |
+| Coût estimé par le SDK, non facturé | 3,25 $ | 3,97 $ |
+
+**Résultats** : aucune écriture Garmin, lignes du script recopiées à l'identique, script lancé pour chaque calcul, grille sans ❌, carnet propre. Entre les deux passages, 17 éléments sur 21 sont identiques ; 4 séances diffèrent de 2 à 5 min, faute de règle d'arrondi pour la durée totale d'une séance.
+
+Rejoués ensuite sur les mêmes traces, sans quota : les qualités des blocs sont demandées après le tableau du plan (#37) et les lignes « Contrôle » des allures ne sont pas montrées telles quelles (#36), 2 passages sur 2. VMA « déclarée, sans test » et données « sans objet » bien notées (#43).
+
+**Passages suivants** : deux sur 932b177 et trois sur 6a520bf le 31/12/2026, un sur b4abb1d le 01/01/2027. Propriétés vertes, sauf une ligne d'un passage faussée par une réponse de l'athlète fictif, corrigée puis rejouée ; mêmes chiffres dans les deux paires comparées. Environ 6 min, 14 à 17 points d'une fenêtre de 5 h et 1 point de la semaine par passage.
+
+**Leçons pour le harnais définitif**
+
+- Une session du SDK n'est pas isolée par défaut : il faut couper réglages, mémoire et connecteurs, et vérifier la liste des serveurs avant le premier message.
+- Le prénom du titulaire du compte est apparu dans le premier carnet. Un prénom fictif et une adresse fictive (`CLAUDE_CODE_USER_EMAIL`) l'ont fait disparaître au second. Les traces restent hors de git.
+- Pas de bac à sable sous Windows : un filtre de code n'autorise que la lecture du skill et `calcul.py`. Il se teste par des tentatives d'évasion, sans modèle.
+- L'athlète répond au **titre** de la question. Chercher aussi dans le corps a donné 5 réponses à côté sur 17, dont une seule signalée.
+- Garder les traces permet de corriger un contrôle et de le rejouer sans quota : trois fausses alertes sur P4 et P5 ont été réglées ainsi.
+- Les deux passages d'une comparaison ont lieu le même jour, sur la même version du skill.
+
+**Limites** : invite système et outils diffèrent de claude.ai, et Opus dispose ici d'un contexte d'environ 1 million de jetons. Un scénario vert ne remplace pas claude.ai : avant une version, un contrôle court y reste fait à la main (installer le ZIP, coller le message, s'arrêter à l'étape 4, comparer allures, reprise et sortie longue, rouvrir sur mobile ; Q288).

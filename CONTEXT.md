@@ -207,3 +207,10 @@ _À éviter_ : semaine allégée (réservé à celle que le plan prévoit)
 **Référentiel de règles** :
 Ensemble des règles d'entraînement appliquées par le coach. Chaque règle a une source, un niveau de preuve (élevé, moyen, faible), un indice (A, B, C, D, S) avec son statut, et une valeur par défaut validée par l'utilisateur. Statuts (doctrine du 17/11/2026, `docs/referentiel/00-doctrine.md`) : règle (A–B), garde-fou de prudence non prouvé (C–D à enjeu de sécurité), valeur de départ ou indicateur (autres C–D, jamais bloquants), choix de sécurité ou de conception (S).
 _À éviter_ : règles du coach, garde-fous (un garde-fou est une catégorie de règle)
+
+**Scénario de test** :
+Conversation complète rejouée automatiquement entre le vrai coach et un athlète fictif aux réponses écrites d'avance, dont le résultat est jugé par des propriétés vérifiables, jamais par une relecture.
+_À éviter_ : test (celui que court l'athlète), test intégré (fin de séance courue quasi à fond, 02), test manuel (conversation menée à la main sur claude.ai)
+
+**Passage** :
+Une exécution d'un Scénario de test, du premier message de l'athlète à l'arrêt prévu. Deux passages d'un même scénario le même jour doivent donner le même plan.
