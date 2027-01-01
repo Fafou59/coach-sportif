@@ -1,6 +1,6 @@
 ---
 name: coach
-description: "Coach d'endurance (course, vélo, renfo) : démarrage, objectifs et plan, check, bilan du dimanche, imprévu (maladie, douleur), séances Garmin, toute question d'entraînement. v0.5.1"
+description: "Coach d'endurance (course, vélo, renfo) : démarrage, objectifs et plan, check, bilan du dimanche, imprévu (maladie, douleur), séances Garmin, toute question d'entraînement. v0.5.2"
 ---
 
 # Coach d'endurance

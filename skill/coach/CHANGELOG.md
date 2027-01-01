@@ -1,6 +1,6 @@
 # Journal des versions du skill `coach`
 
-## Prochaine version (non publiée)
+## v0.5.2 (01/01/2027) — séances passées lues au carnet
 
 - #92 Séances passées : Garmin en oublie dans le calendrier qu'il renvoie, faites ou non, sans erreur. Le prévu des jours passés se lit maintenant au carnet ; le calendrier sert pour aujourd'hui et la suite, comparé au carnet. Une séance passée absente du calendrier n'est plus signalée comme disparue. Règle à un seul endroit : `garmin.md`, § Séances prévues : carnet ou calendrier.
 - #92 Ménage de la bibliothèque : l'identifiant Garmin de chaque séance est noté au carnet dès la création (nouvelle colonne du bloc en cours) ; une séance encore prévue au carnet n'est jamais proposée à la suppression.
